@@ -23,4 +23,14 @@ if ! command -v protoc >/dev/null 2>&1; then
 fi
 
 # Install protoc go plugin.
-go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.6
+for attempt in 1 2 3; do
+    if go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.6; then
+        exit 0
+    fi
+    if [ "$attempt" -eq 3 ]; then
+        echo "Error: failed to install protoc-gen-go after $attempt attempts" >&2
+        exit 1
+    fi
+    echo "protoc-gen-go install failed (attempt $attempt/3); retrying in 15s..." >&2
+    sleep 15
+done
