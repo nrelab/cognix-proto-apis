@@ -1098,7 +1098,7 @@ type ResponseEvent_StreamInit_builder struct {
 	// This is mainly used for logging and analytics, so we can join client
 	// telemetry events on this ID.
 	RequestId *string
-	// A stable Oz run identifier for this conversation.
+	// A stable run identifier for this conversation.
 	//
 	// This always identifies the ai_tasks row backing the run.
 	// If a local conversation enters agent mode for the first time, that row is

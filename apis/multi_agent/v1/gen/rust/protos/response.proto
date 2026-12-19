@@ -46,7 +46,7 @@ message ResponseEvent {
     // telemetry events on this ID.
     string request_id = 2;
 
-    // A stable Oz run identifier for this conversation.
+    // A stable run identifier for this conversation.
     //
     // This always identifies the ai_tasks row backing the run.
     // If a local conversation enters agent mode for the first time, that row is
