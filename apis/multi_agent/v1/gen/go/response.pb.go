@@ -80,6 +80,62 @@ func (x LLMProvider) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
+type ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType int32
+
+const (
+	ResponseEvent_StreamFinished_ConversationUsageMetadata_UNKNOWN              ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType = 0
+	ResponseEvent_StreamFinished_ConversationUsageMetadata_SYSTEM_PROMPT        ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType = 1
+	ResponseEvent_StreamFinished_ConversationUsageMetadata_TOOL_DEFINITIONS     ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType = 2
+	ResponseEvent_StreamFinished_ConversationUsageMetadata_CONVERSATION_HISTORY ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType = 3
+	ResponseEvent_StreamFinished_ConversationUsageMetadata_LATEST_INPUT         ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType = 4
+	ResponseEvent_StreamFinished_ConversationUsageMetadata_IMAGES               ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType = 5
+	ResponseEvent_StreamFinished_ConversationUsageMetadata_OTHER                ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType = 6
+)
+
+// Enum value maps for ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType.
+var (
+	ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "SYSTEM_PROMPT",
+		2: "TOOL_DEFINITIONS",
+		3: "CONVERSATION_HISTORY",
+		4: "LATEST_INPUT",
+		5: "IMAGES",
+		6: "OTHER",
+	}
+	ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType_value = map[string]int32{
+		"UNKNOWN":              0,
+		"SYSTEM_PROMPT":        1,
+		"TOOL_DEFINITIONS":     2,
+		"CONVERSATION_HISTORY": 3,
+		"LATEST_INPUT":         4,
+		"IMAGES":               5,
+		"OTHER":                6,
+	}
+)
+
+func (x ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType) Enum() *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType {
+	p := new(ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType)
+	*p = x
+	return p
+}
+
+func (x ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType) Descriptor() protoreflect.EnumDescriptor {
+	return file_response_proto_enumTypes[1].Descriptor()
+}
+
+func (ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType) Type() protoreflect.EnumType {
+	return &file_response_proto_enumTypes[1]
+}
+
+func (x ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 // A single streamed event returned by the multi-agent API.
 type ResponseEvent struct {
 	state           protoimpl.MessageState `protogen:"opaque.v1"`
@@ -1193,6 +1249,7 @@ type ResponseEvent_StreamFinished struct {
 	xxx_hidden_ShouldRefreshModelConfig  bool                                                    `protobuf:"varint,9,opt,name=should_refresh_model_config,json=shouldRefreshModelConfig"`
 	xxx_hidden_RequestCost               *ResponseEvent_StreamFinished_RequestCost               `protobuf:"bytes,10,opt,name=request_cost,json=requestCost"`
 	xxx_hidden_ConversationUsageMetadata *ResponseEvent_StreamFinished_ConversationUsageMetadata `protobuf:"bytes,11,opt,name=conversation_usage_metadata,json=conversationUsageMetadata"`
+	xxx_hidden_RequestCharges            *RequestCharges                                         `protobuf:"bytes,13,opt,name=request_charges,json=requestCharges"`
 	XXX_raceDetectHookData               protoimpl.RaceDetectHookData
 	XXX_presence                         [1]uint32
 	unknownFields                        protoimpl.UnknownFields
@@ -1326,6 +1383,13 @@ func (x *ResponseEvent_StreamFinished) GetConversationUsageMetadata() *ResponseE
 	return nil
 }
 
+func (x *ResponseEvent_StreamFinished) GetRequestCharges() *RequestCharges {
+	if x != nil {
+		return x.xxx_hidden_RequestCharges
+	}
+	return nil
+}
+
 func (x *ResponseEvent_StreamFinished) SetOther(v *ResponseEvent_StreamFinished_Other) {
 	if v == nil {
 		x.xxx_hidden_Reason = nil
@@ -1396,7 +1460,7 @@ func (x *ResponseEvent_StreamFinished) SetTokenUsage(v []*ResponseEvent_StreamFi
 
 func (x *ResponseEvent_StreamFinished) SetShouldRefreshModelConfig(v bool) {
 	x.xxx_hidden_ShouldRefreshModelConfig = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
 }
 
 func (x *ResponseEvent_StreamFinished) SetRequestCost(v *ResponseEvent_StreamFinished_RequestCost) {
@@ -1405,6 +1469,10 @@ func (x *ResponseEvent_StreamFinished) SetRequestCost(v *ResponseEvent_StreamFin
 
 func (x *ResponseEvent_StreamFinished) SetConversationUsageMetadata(v *ResponseEvent_StreamFinished_ConversationUsageMetadata) {
 	x.xxx_hidden_ConversationUsageMetadata = v
+}
+
+func (x *ResponseEvent_StreamFinished) SetRequestCharges(v *RequestCharges) {
+	x.xxx_hidden_RequestCharges = v
 }
 
 func (x *ResponseEvent_StreamFinished) HasReason() bool {
@@ -1499,6 +1567,13 @@ func (x *ResponseEvent_StreamFinished) HasConversationUsageMetadata() bool {
 	return x.xxx_hidden_ConversationUsageMetadata != nil
 }
 
+func (x *ResponseEvent_StreamFinished) HasRequestCharges() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_RequestCharges != nil
+}
+
 func (x *ResponseEvent_StreamFinished) ClearReason() {
 	x.xxx_hidden_Reason = nil
 }
@@ -1564,6 +1639,10 @@ func (x *ResponseEvent_StreamFinished) ClearConversationUsageMetadata() {
 	x.xxx_hidden_ConversationUsageMetadata = nil
 }
 
+func (x *ResponseEvent_StreamFinished) ClearRequestCharges() {
+	x.xxx_hidden_RequestCharges = nil
+}
+
 const ResponseEvent_StreamFinished_Reason_not_set_case case_ResponseEvent_StreamFinished_Reason = 0
 const ResponseEvent_StreamFinished_Other_case case_ResponseEvent_StreamFinished_Reason = 1
 const ResponseEvent_StreamFinished_Done_case case_ResponseEvent_StreamFinished_Reason = 2
@@ -1623,6 +1702,8 @@ type ResponseEvent_StreamFinished_builder struct {
 	RequestCost *ResponseEvent_StreamFinished_RequestCost
 	// Aggregated usage metadata for a given conversation.
 	ConversationUsageMetadata *ResponseEvent_StreamFinished_ConversationUsageMetadata
+	// The charges incurred by this request.
+	RequestCharges *RequestCharges
 }
 
 func (b0 ResponseEvent_StreamFinished_builder) Build() *ResponseEvent_StreamFinished {
@@ -1655,11 +1736,12 @@ func (b0 ResponseEvent_StreamFinished_builder) Build() *ResponseEvent_StreamFini
 	}
 	x.xxx_hidden_TokenUsage = &b.TokenUsage
 	if b.ShouldRefreshModelConfig != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
 		x.xxx_hidden_ShouldRefreshModelConfig = *b.ShouldRefreshModelConfig
 	}
 	x.xxx_hidden_RequestCost = b.RequestCost
 	x.xxx_hidden_ConversationUsageMetadata = b.ConversationUsageMetadata
+	x.xxx_hidden_RequestCharges = b.RequestCharges
 	return m0
 }
 
@@ -1726,18 +1808,23 @@ func (*responseEvent_StreamFinished_InternalError_) isResponseEvent_StreamFinish
 func (*responseEvent_StreamFinished_InvalidApiKey_) isResponseEvent_StreamFinished_Reason() {}
 
 type ResponseEvent_StreamFinished_ConversationUsageMetadata struct {
-	state                         protoimpl.MessageState                                   `protogen:"opaque.v1"`
-	xxx_hidden_ContextWindowUsage float32                                                  `protobuf:"fixed32,1,opt,name=context_window_usage,json=contextWindowUsage"`
-	xxx_hidden_Summarized         bool                                                     `protobuf:"varint,2,opt,name=summarized"`
-	xxx_hidden_CreditsSpent       float32                                                  `protobuf:"fixed32,3,opt,name=credits_spent,json=creditsSpent"`
-	xxx_hidden_TokenUsage         *[]*ResponseEvent_StreamFinished_ModelTokenUsage         `protobuf:"bytes,4,rep,name=token_usage,json=tokenUsage"`
-	xxx_hidden_ToolUsageMetadata  *ResponseEvent_StreamFinished_ToolUsageMetadata          `protobuf:"bytes,5,opt,name=tool_usage_metadata,json=toolUsageMetadata"`
-	xxx_hidden_CognixTokenUsage   map[string]*ResponseEvent_StreamFinished_ModelTokenUsage `protobuf:"bytes,6,rep,name=cognix_token_usage,json=cognixTokenUsage" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	xxx_hidden_ByokTokenUsage     map[string]*ResponseEvent_StreamFinished_ModelTokenUsage `protobuf:"bytes,7,rep,name=byok_token_usage,json=byokTokenUsage" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	XXX_raceDetectHookData        protoimpl.RaceDetectHookData
-	XXX_presence                  [1]uint32
-	unknownFields                 protoimpl.UnknownFields
-	sizeCache                     protoimpl.SizeCache
+	state                               protoimpl.MessageState                                                          `protogen:"opaque.v1"`
+	xxx_hidden_ContextWindowUsage       float32                                                                         `protobuf:"fixed32,1,opt,name=context_window_usage,json=contextWindowUsage"`
+	xxx_hidden_Summarized               bool                                                                            `protobuf:"varint,2,opt,name=summarized"`
+	xxx_hidden_CreditsSpent             float32                                                                         `protobuf:"fixed32,3,opt,name=credits_spent,json=creditsSpent"`
+	xxx_hidden_TokenUsage               *[]*ResponseEvent_StreamFinished_ModelTokenUsage                                `protobuf:"bytes,4,rep,name=token_usage,json=tokenUsage"`
+	xxx_hidden_ToolUsageMetadata        *ResponseEvent_StreamFinished_ToolUsageMetadata                                 `protobuf:"bytes,5,opt,name=tool_usage_metadata,json=toolUsageMetadata"`
+	xxx_hidden_CognixTokenUsage         map[string]*ResponseEvent_StreamFinished_ModelTokenUsage                        `protobuf:"bytes,6,rep,name=cognix_token_usage,json=cognixTokenUsage" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	xxx_hidden_ByokTokenUsage           map[string]*ResponseEvent_StreamFinished_ModelTokenUsage                        `protobuf:"bytes,7,rep,name=byok_token_usage,json=byokTokenUsage" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	xxx_hidden_CustomEndpointTokenUsage map[string]*ResponseEvent_StreamFinished_ModelTokenUsage                        `protobuf:"bytes,8,rep,name=custom_endpoint_token_usage,json=customEndpointTokenUsage" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	xxx_hidden_ContextWindowSegments    *[]*ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment `protobuf:"bytes,9,rep,name=context_window_segments,json=contextWindowSegments"`
+	xxx_hidden_TotalCharges             *RequestCharges                                                                 `protobuf:"bytes,10,opt,name=total_charges,json=totalCharges"`
+	xxx_hidden_TotalInputTokens         uint64                                                                          `protobuf:"varint,11,opt,name=total_input_tokens,json=totalInputTokens"`
+	xxx_hidden_PlatformCreditsSpent     float32                                                                         `protobuf:"fixed32,12,opt,name=platform_credits_spent,json=platformCreditsSpent"`
+	XXX_raceDetectHookData              protoimpl.RaceDetectHookData
+	XXX_presence                        [1]uint32
+	unknownFields                       protoimpl.UnknownFields
+	sizeCache                           protoimpl.SizeCache
 }
 
 func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) Reset() {
@@ -1817,19 +1904,56 @@ func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) GetByokTokenUsa
 	return nil
 }
 
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) GetCustomEndpointTokenUsage() map[string]*ResponseEvent_StreamFinished_ModelTokenUsage {
+	if x != nil {
+		return x.xxx_hidden_CustomEndpointTokenUsage
+	}
+	return nil
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) GetContextWindowSegments() []*ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment {
+	if x != nil {
+		if x.xxx_hidden_ContextWindowSegments != nil {
+			return *x.xxx_hidden_ContextWindowSegments
+		}
+	}
+	return nil
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) GetTotalCharges() *RequestCharges {
+	if x != nil {
+		return x.xxx_hidden_TotalCharges
+	}
+	return nil
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) GetTotalInputTokens() uint64 {
+	if x != nil {
+		return x.xxx_hidden_TotalInputTokens
+	}
+	return 0
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) GetPlatformCreditsSpent() float32 {
+	if x != nil {
+		return x.xxx_hidden_PlatformCreditsSpent
+	}
+	return 0
+}
+
 func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) SetContextWindowUsage(v float32) {
 	x.xxx_hidden_ContextWindowUsage = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 12)
 }
 
 func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) SetSummarized(v bool) {
 	x.xxx_hidden_Summarized = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 12)
 }
 
 func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) SetCreditsSpent(v float32) {
 	x.xxx_hidden_CreditsSpent = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 12)
 }
 
 // Deprecated: Marked as deprecated in response.proto.
@@ -1847,6 +1971,28 @@ func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) SetCognixTokenU
 
 func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) SetByokTokenUsage(v map[string]*ResponseEvent_StreamFinished_ModelTokenUsage) {
 	x.xxx_hidden_ByokTokenUsage = v
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) SetCustomEndpointTokenUsage(v map[string]*ResponseEvent_StreamFinished_ModelTokenUsage) {
+	x.xxx_hidden_CustomEndpointTokenUsage = v
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) SetContextWindowSegments(v []*ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) {
+	x.xxx_hidden_ContextWindowSegments = &v
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) SetTotalCharges(v *RequestCharges) {
+	x.xxx_hidden_TotalCharges = v
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) SetTotalInputTokens(v uint64) {
+	x.xxx_hidden_TotalInputTokens = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 12)
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) SetPlatformCreditsSpent(v float32) {
+	x.xxx_hidden_PlatformCreditsSpent = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 11, 12)
 }
 
 func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) HasContextWindowUsage() bool {
@@ -1877,6 +2023,27 @@ func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) HasToolUsageMet
 	return x.xxx_hidden_ToolUsageMetadata != nil
 }
 
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) HasTotalCharges() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_TotalCharges != nil
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) HasTotalInputTokens() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 10)
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) HasPlatformCreditsSpent() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 11)
+}
+
 func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) ClearContextWindowUsage() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_ContextWindowUsage = 0
@@ -1894,6 +2061,20 @@ func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) ClearCreditsSpe
 
 func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) ClearToolUsageMetadata() {
 	x.xxx_hidden_ToolUsageMetadata = nil
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) ClearTotalCharges() {
+	x.xxx_hidden_TotalCharges = nil
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) ClearTotalInputTokens() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 10)
+	x.xxx_hidden_TotalInputTokens = 0
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata) ClearPlatformCreditsSpent() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 11)
+	x.xxx_hidden_PlatformCreditsSpent = 0
 }
 
 type ResponseEvent_StreamFinished_ConversationUsageMetadata_builder struct {
@@ -1916,6 +2097,14 @@ type ResponseEvent_StreamFinished_ConversationUsageMetadata_builder struct {
 	CognixTokenUsage map[string]*ResponseEvent_StreamFinished_ModelTokenUsage
 	// Token usage using a user's API key.
 	ByokTokenUsage map[string]*ResponseEvent_StreamFinished_ModelTokenUsage
+	// Token usage using a user's custom inference endpoint.
+	CustomEndpointTokenUsage map[string]*ResponseEvent_StreamFinished_ModelTokenUsage
+	// Breakdown of the context window by content category.
+	ContextWindowSegments []*ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment
+	// Cumulative charges across the conversation.
+	TotalCharges         *RequestCharges
+	TotalInputTokens     *uint64
+	PlatformCreditsSpent *float32
 }
 
 func (b0 ResponseEvent_StreamFinished_ConversationUsageMetadata_builder) Build() *ResponseEvent_StreamFinished_ConversationUsageMetadata {
@@ -1923,21 +2112,32 @@ func (b0 ResponseEvent_StreamFinished_ConversationUsageMetadata_builder) Build()
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.ContextWindowUsage != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 12)
 		x.xxx_hidden_ContextWindowUsage = *b.ContextWindowUsage
 	}
 	if b.Summarized != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 12)
 		x.xxx_hidden_Summarized = *b.Summarized
 	}
 	if b.CreditsSpent != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 12)
 		x.xxx_hidden_CreditsSpent = *b.CreditsSpent
 	}
 	x.xxx_hidden_TokenUsage = &b.TokenUsage
 	x.xxx_hidden_ToolUsageMetadata = b.ToolUsageMetadata
 	x.xxx_hidden_CognixTokenUsage = b.CognixTokenUsage
 	x.xxx_hidden_ByokTokenUsage = b.ByokTokenUsage
+	x.xxx_hidden_CustomEndpointTokenUsage = b.CustomEndpointTokenUsage
+	x.xxx_hidden_ContextWindowSegments = &b.ContextWindowSegments
+	x.xxx_hidden_TotalCharges = b.TotalCharges
+	if b.TotalInputTokens != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 12)
+		x.xxx_hidden_TotalInputTokens = *b.TotalInputTokens
+	}
+	if b.PlatformCreditsSpent != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 11, 12)
+		x.xxx_hidden_PlatformCreditsSpent = *b.PlatformCreditsSpent
+	}
 	return m0
 }
 
@@ -1948,8 +2148,8 @@ func (b0 ResponseEvent_StreamFinished_ConversationUsageMetadata_builder) Build()
 type ResponseEvent_StreamFinished_ModelTokenUsage struct {
 	state                           protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_ModelId              *string                `protobuf:"bytes,1,opt,name=model_id,json=modelId"`
-	xxx_hidden_TotalTokens          uint32                 `protobuf:"varint,2,opt,name=total_tokens,json=totalTokens"`
-	xxx_hidden_TokenUsageByCategory map[string]uint32      `protobuf:"bytes,3,rep,name=token_usage_by_category,json=tokenUsageByCategory" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	xxx_hidden_TotalTokens          uint64                 `protobuf:"varint,2,opt,name=total_tokens,json=totalTokens"`
+	xxx_hidden_TokenUsageByCategory map[string]uint64      `protobuf:"bytes,3,rep,name=token_usage_by_category,json=tokenUsageByCategory" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
 	XXX_raceDetectHookData          protoimpl.RaceDetectHookData
 	XXX_presence                    [1]uint32
 	unknownFields                   protoimpl.UnknownFields
@@ -1992,14 +2192,14 @@ func (x *ResponseEvent_StreamFinished_ModelTokenUsage) GetModelId() string {
 	return ""
 }
 
-func (x *ResponseEvent_StreamFinished_ModelTokenUsage) GetTotalTokens() uint32 {
+func (x *ResponseEvent_StreamFinished_ModelTokenUsage) GetTotalTokens() uint64 {
 	if x != nil {
 		return x.xxx_hidden_TotalTokens
 	}
 	return 0
 }
 
-func (x *ResponseEvent_StreamFinished_ModelTokenUsage) GetTokenUsageByCategory() map[string]uint32 {
+func (x *ResponseEvent_StreamFinished_ModelTokenUsage) GetTokenUsageByCategory() map[string]uint64 {
 	if x != nil {
 		return x.xxx_hidden_TokenUsageByCategory
 	}
@@ -2012,12 +2212,12 @@ func (x *ResponseEvent_StreamFinished_ModelTokenUsage) SetModelId(v string) {
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
 }
 
-func (x *ResponseEvent_StreamFinished_ModelTokenUsage) SetTotalTokens(v uint32) {
+func (x *ResponseEvent_StreamFinished_ModelTokenUsage) SetTotalTokens(v uint64) {
 	x.xxx_hidden_TotalTokens = v
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
 }
 
-func (x *ResponseEvent_StreamFinished_ModelTokenUsage) SetTokenUsageByCategory(v map[string]uint32) {
+func (x *ResponseEvent_StreamFinished_ModelTokenUsage) SetTokenUsageByCategory(v map[string]uint64) {
 	x.xxx_hidden_TokenUsageByCategory = v
 }
 
@@ -2056,9 +2256,9 @@ type ResponseEvent_StreamFinished_ModelTokenUsage_builder struct {
 	// Deprecated: Marked as deprecated in response.proto.
 	ModelId *string
 	// The total tokens that we have used with the given model in this conversation.
-	TotalTokens *uint32
+	TotalTokens *uint64
 	// Breakdown of total_tokens by usage category (e.g. "primary_agent", "compaction", etc.).
-	TokenUsageByCategory map[string]uint32
+	TokenUsageByCategory map[string]uint64
 }
 
 func (b0 ResponseEvent_StreamFinished_ModelTokenUsage_builder) Build() *ResponseEvent_StreamFinished_ModelTokenUsage {
@@ -3560,6 +3760,113 @@ func (b0 ResponseEvent_StreamFinished_InternalError_builder) Build() *ResponseEv
 	return m0
 }
 
+type ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment struct {
+	state                  protoimpl.MessageState                                                          `protogen:"opaque.v1"`
+	xxx_hidden_SegmentType ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType `protobuf:"varint,1,opt,name=segment_type,json=segmentType,enum=cognix.multi_agent.v1.ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType"`
+	xxx_hidden_TokenCount  uint32                                                                          `protobuf:"varint,2,opt,name=token_count,json=tokenCount"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) Reset() {
+	*x = ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment{}
+	mi := &file_response_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) ProtoMessage() {}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) ProtoReflect() protoreflect.Message {
+	mi := &file_response_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) GetSegmentType() ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 0) {
+			return x.xxx_hidden_SegmentType
+		}
+	}
+	return ResponseEvent_StreamFinished_ConversationUsageMetadata_UNKNOWN
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) GetTokenCount() uint32 {
+	if x != nil {
+		return x.xxx_hidden_TokenCount
+	}
+	return 0
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) SetSegmentType(v ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType) {
+	x.xxx_hidden_SegmentType = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) SetTokenCount(v uint32) {
+	x.xxx_hidden_TokenCount = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) HasSegmentType() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) HasTokenCount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) ClearSegmentType() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_SegmentType = ResponseEvent_StreamFinished_ConversationUsageMetadata_UNKNOWN
+}
+
+func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) ClearTokenCount() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_TokenCount = 0
+}
+
+type ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	SegmentType *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType
+	TokenCount  *uint32
+}
+
+func (b0 ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment_builder) Build() *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment {
+	m0 := &ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.SegmentType != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_SegmentType = *b.SegmentType
+	}
+	if b.TokenCount != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_TokenCount = *b.TokenCount
+	}
+	return m0
+}
+
 // Create task action
 type ClientAction_CreateTask struct {
 	state           protoimpl.MessageState `protogen:"opaque.v1"`
@@ -3570,7 +3877,7 @@ type ClientAction_CreateTask struct {
 
 func (x *ClientAction_CreateTask) Reset() {
 	*x = ClientAction_CreateTask{}
-	mi := &file_response_proto_msgTypes[24]
+	mi := &file_response_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3582,7 +3889,7 @@ func (x *ClientAction_CreateTask) String() string {
 func (*ClientAction_CreateTask) ProtoMessage() {}
 
 func (x *ClientAction_CreateTask) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[24]
+	mi := &file_response_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3641,7 +3948,7 @@ type ClientAction_UpdateTaskServerData struct {
 
 func (x *ClientAction_UpdateTaskServerData) Reset() {
 	*x = ClientAction_UpdateTaskServerData{}
-	mi := &file_response_proto_msgTypes[25]
+	mi := &file_response_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3653,7 +3960,7 @@ func (x *ClientAction_UpdateTaskServerData) String() string {
 func (*ClientAction_UpdateTaskServerData) ProtoMessage() {}
 
 func (x *ClientAction_UpdateTaskServerData) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[25]
+	mi := &file_response_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3753,7 +4060,7 @@ type ClientAction_UpdateTaskDescription struct {
 
 func (x *ClientAction_UpdateTaskDescription) Reset() {
 	*x = ClientAction_UpdateTaskDescription{}
-	mi := &file_response_proto_msgTypes[26]
+	mi := &file_response_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3765,7 +4072,7 @@ func (x *ClientAction_UpdateTaskDescription) String() string {
 func (*ClientAction_UpdateTaskDescription) ProtoMessage() {}
 
 func (x *ClientAction_UpdateTaskDescription) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[26]
+	mi := &file_response_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3865,7 +4172,7 @@ type ClientAction_AddMessagesToTask struct {
 
 func (x *ClientAction_AddMessagesToTask) Reset() {
 	*x = ClientAction_AddMessagesToTask{}
-	mi := &file_response_proto_msgTypes[27]
+	mi := &file_response_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3877,7 +4184,7 @@ func (x *ClientAction_AddMessagesToTask) String() string {
 func (*ClientAction_AddMessagesToTask) ProtoMessage() {}
 
 func (x *ClientAction_AddMessagesToTask) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[27]
+	mi := &file_response_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3961,7 +4268,7 @@ type ClientAction_UpdateTaskMessage struct {
 
 func (x *ClientAction_UpdateTaskMessage) Reset() {
 	*x = ClientAction_UpdateTaskMessage{}
-	mi := &file_response_proto_msgTypes[28]
+	mi := &file_response_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3973,7 +4280,7 @@ func (x *ClientAction_UpdateTaskMessage) String() string {
 func (*ClientAction_UpdateTaskMessage) ProtoMessage() {}
 
 func (x *ClientAction_UpdateTaskMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[28]
+	mi := &file_response_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4091,7 +4398,7 @@ type ClientAction_AppendToMessageContent struct {
 
 func (x *ClientAction_AppendToMessageContent) Reset() {
 	*x = ClientAction_AppendToMessageContent{}
-	mi := &file_response_proto_msgTypes[29]
+	mi := &file_response_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4103,7 +4410,7 @@ func (x *ClientAction_AppendToMessageContent) String() string {
 func (*ClientAction_AppendToMessageContent) ProtoMessage() {}
 
 func (x *ClientAction_AppendToMessageContent) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[29]
+	mi := &file_response_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4221,7 +4528,7 @@ type ClientAction_UpdateTaskSummary struct {
 
 func (x *ClientAction_UpdateTaskSummary) Reset() {
 	*x = ClientAction_UpdateTaskSummary{}
-	mi := &file_response_proto_msgTypes[30]
+	mi := &file_response_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4233,7 +4540,7 @@ func (x *ClientAction_UpdateTaskSummary) String() string {
 func (*ClientAction_UpdateTaskSummary) ProtoMessage() {}
 
 func (x *ClientAction_UpdateTaskSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[30]
+	mi := &file_response_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4331,7 +4638,7 @@ type ClientAction_BeginTransaction struct {
 
 func (x *ClientAction_BeginTransaction) Reset() {
 	*x = ClientAction_BeginTransaction{}
-	mi := &file_response_proto_msgTypes[31]
+	mi := &file_response_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4343,7 +4650,7 @@ func (x *ClientAction_BeginTransaction) String() string {
 func (*ClientAction_BeginTransaction) ProtoMessage() {}
 
 func (x *ClientAction_BeginTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[31]
+	mi := &file_response_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4375,7 +4682,7 @@ type ClientAction_CommitTransaction struct {
 
 func (x *ClientAction_CommitTransaction) Reset() {
 	*x = ClientAction_CommitTransaction{}
-	mi := &file_response_proto_msgTypes[32]
+	mi := &file_response_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4387,7 +4694,7 @@ func (x *ClientAction_CommitTransaction) String() string {
 func (*ClientAction_CommitTransaction) ProtoMessage() {}
 
 func (x *ClientAction_CommitTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[32]
+	mi := &file_response_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4419,7 +4726,7 @@ type ClientAction_RollbackTransaction struct {
 
 func (x *ClientAction_RollbackTransaction) Reset() {
 	*x = ClientAction_RollbackTransaction{}
-	mi := &file_response_proto_msgTypes[33]
+	mi := &file_response_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4431,7 +4738,7 @@ func (x *ClientAction_RollbackTransaction) String() string {
 func (*ClientAction_RollbackTransaction) ProtoMessage() {}
 
 func (x *ClientAction_RollbackTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[33]
+	mi := &file_response_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4466,7 +4773,7 @@ type ClientAction_StartNewConversation struct {
 
 func (x *ClientAction_StartNewConversation) Reset() {
 	*x = ClientAction_StartNewConversation{}
-	mi := &file_response_proto_msgTypes[34]
+	mi := &file_response_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4478,7 +4785,7 @@ func (x *ClientAction_StartNewConversation) String() string {
 func (*ClientAction_StartNewConversation) ProtoMessage() {}
 
 func (x *ClientAction_StartNewConversation) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[34]
+	mi := &file_response_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4551,7 +4858,7 @@ type ClientAction_MoveMessagesToNewTask struct {
 
 func (x *ClientAction_MoveMessagesToNewTask) Reset() {
 	*x = ClientAction_MoveMessagesToNewTask{}
-	mi := &file_response_proto_msgTypes[35]
+	mi := &file_response_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4563,7 +4870,7 @@ func (x *ClientAction_MoveMessagesToNewTask) String() string {
 func (*ClientAction_MoveMessagesToNewTask) ProtoMessage() {}
 
 func (x *ClientAction_MoveMessagesToNewTask) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[35]
+	mi := &file_response_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4763,7 +5070,7 @@ var File_response_proto protoreflect.FileDescriptor
 const file_response_proto_rawDesc = "" +
 	"\n" +
 	"\x0eresponse.proto\x12\x15cognix.multi_agent.v1\x1a google/protobuf/field_mask.proto\x1a!google/protobuf/go_features.proto\x1a\roptions.proto\x1a\x11suggestions.proto\x1a\n" +
-	"task.proto\"\xe3)\n" +
+	"task.proto\x1a\vusage.proto\"\x9c2\n" +
 	"\rResponseEvent\x12E\n" +
 	"\x04init\x18\x01 \x01(\v2/.cognix.multi_agent.v1.ResponseEvent.StreamInitH\x00R\x04init\x12[\n" +
 	"\x0eclient_actions\x18\x02 \x01(\v22.cognix.multi_agent.v1.ResponseEvent.ClientActionsH\x00R\rclientActions\x12Q\n" +
@@ -4775,7 +5082,7 @@ const file_response_proto_rawDesc = "" +
 	"request_id\x18\x02 \x01(\tR\trequestId\x12\x15\n" +
 	"\x06run_id\x18\x03 \x01(\tR\x05runId\x1aN\n" +
 	"\rClientActions\x12=\n" +
-	"\aactions\x18\x01 \x03(\v2#.cognix.multi_agent.v1.ClientActionR\aactions\x1a\x95&\n" +
+	"\aactions\x18\x01 \x03(\v2#.cognix.multi_agent.v1.ClientActionR\aactions\x1a\xce.\n" +
 	"\x0eStreamFinished\x12Q\n" +
 	"\x05other\x18\x01 \x01(\v29.cognix.multi_agent.v1.ResponseEvent.StreamFinished.OtherH\x00R\x05other\x12N\n" +
 	"\x04done\x18\x02 \x01(\v28.cognix.multi_agent.v1.ResponseEvent.StreamFinished.DoneH\x00R\x04done\x12r\n" +
@@ -4791,7 +5098,8 @@ const file_response_proto_rawDesc = "" +
 	"\x1bshould_refresh_model_config\x18\t \x01(\bR\x18shouldRefreshModelConfig\x12b\n" +
 	"\frequest_cost\x18\n" +
 	" \x01(\v2?.cognix.multi_agent.v1.ResponseEvent.StreamFinished.RequestCostR\vrequestCost\x12\x8d\x01\n" +
-	"\x1bconversation_usage_metadata\x18\v \x01(\v2M.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadataR\x19conversationUsageMetadata\x1a\xa9\a\n" +
+	"\x1bconversation_usage_metadata\x18\v \x01(\v2M.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadataR\x19conversationUsageMetadata\x12N\n" +
+	"\x0frequest_charges\x18\r \x01(\v2%.cognix.multi_agent.v1.RequestChargesR\x0erequestCharges\x1a\x92\x0f\n" +
 	"\x19ConversationUsageMetadata\x120\n" +
 	"\x14context_window_usage\x18\x01 \x01(\x02R\x12contextWindowUsage\x12\x1e\n" +
 	"\n" +
@@ -4802,20 +5110,42 @@ const file_response_proto_rawDesc = "" +
 	"tokenUsage\x12u\n" +
 	"\x13tool_usage_metadata\x18\x05 \x01(\v2E.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadataR\x11toolUsageMetadata\x12\x91\x01\n" +
 	"\x12cognix_token_usage\x18\x06 \x03(\v2c.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntryR\x10cognixTokenUsage\x12\x8b\x01\n" +
-	"\x10byok_token_usage\x18\a \x03(\v2a.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntryR\x0ebyokTokenUsage\x1a\x88\x01\n" +
+	"\x10byok_token_usage\x18\a \x03(\v2a.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntryR\x0ebyokTokenUsage\x12\xaa\x01\n" +
+	"\x1bcustom_endpoint_token_usage\x18\b \x03(\v2k.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CustomEndpointTokenUsageEntryR\x18customEndpointTokenUsage\x12\x9a\x01\n" +
+	"\x17context_window_segments\x18\t \x03(\v2b.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegmentR\x15contextWindowSegments\x12J\n" +
+	"\rtotal_charges\x18\n" +
+	" \x01(\v2%.cognix.multi_agent.v1.RequestChargesR\ftotalCharges\x12,\n" +
+	"\x12total_input_tokens\x18\v \x01(\x04R\x10totalInputTokens\x124\n" +
+	"\x16platform_credits_spent\x18\f \x01(\x02R\x14platformCreditsSpent\x1a\x88\x01\n" +
 	"\x15CognixTokenUsageEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12Y\n" +
 	"\x05value\x18\x02 \x01(\v2C.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsageR\x05value:\x028\x01\x1a\x86\x01\n" +
 	"\x13ByokTokenUsageEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12Y\n" +
-	"\x05value\x18\x02 \x01(\v2C.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsageR\x05value:\x028\x01\x1a\xb3\x02\n" +
+	"\x05value\x18\x02 \x01(\v2C.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsageR\x05value:\x028\x01\x1a\x90\x01\n" +
+	"\x1dCustomEndpointTokenUsageEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12Y\n" +
+	"\x05value\x18\x02 \x01(\v2C.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsageR\x05value:\x028\x01\x1a\xc3\x01\n" +
+	"\x14ContextWindowSegment\x12\x89\x01\n" +
+	"\fsegment_type\x18\x01 \x01(\x0e2f.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegmentTypeR\vsegmentType\x12\x1f\n" +
+	"\vtoken_count\x18\x02 \x01(\rR\n" +
+	"tokenCount\"\x93\x01\n" +
+	"\x18ContextWindowSegmentType\x12\v\n" +
+	"\aUNKNOWN\x10\x00\x12\x11\n" +
+	"\rSYSTEM_PROMPT\x10\x01\x12\x14\n" +
+	"\x10TOOL_DEFINITIONS\x10\x02\x12\x18\n" +
+	"\x14CONVERSATION_HISTORY\x10\x03\x12\x10\n" +
+	"\fLATEST_INPUT\x10\x04\x12\n" +
+	"\n" +
+	"\x06IMAGES\x10\x05\x12\t\n" +
+	"\x05OTHER\x10\x06\x1a\xb3\x02\n" +
 	"\x0fModelTokenUsage\x12\x1d\n" +
 	"\bmodel_id\x18\x01 \x01(\tB\x02\x18\x01R\amodelId\x12!\n" +
-	"\ftotal_tokens\x18\x02 \x01(\rR\vtotalTokens\x12\x94\x01\n" +
+	"\ftotal_tokens\x18\x02 \x01(\x04R\vtotalTokens\x12\x94\x01\n" +
 	"\x17token_usage_by_category\x18\x03 \x03(\v2].cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.TokenUsageByCategoryEntryR\x14tokenUsageByCategory\x1aG\n" +
 	"\x19TokenUsageByCategoryEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\rR\x05value:\x028\x01\x1a\xa2\f\n" +
+	"\x05value\x18\x02 \x01(\x04R\x05value:\x028\x01\x1a\xa2\f\n" +
 	"\x11ToolUsageMetadata\x12o\n" +
 	"\x11run_command_stats\x18\x01 \x01(\v2C.cognix.multi_agent.v1.ResponseEvent.StreamFinished.RunCommandStatsR\x0frunCommandStats\x12k\n" +
 	"\x10read_files_stats\x18\x02 \x01(\v2A.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStatsR\x0ereadFilesStats\x12u\n" +
@@ -4931,114 +5261,124 @@ const file_response_proto_rawDesc = "" +
 	"\x17LLM_PROVIDER_OPENROUTER\x10\x05\x12\x1c\n" +
 	"\x18LLM_PROVIDER_AWS_BEDROCK\x10\x06BKZAgithub.com/nrelab/cognix-proto-apis/apis/multi_agent/v1/gen/go;v1\x92\x03\x05\xd2>\x02\x10\x03b\beditionsp\xe8\a"
 
-var file_response_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_response_proto_msgTypes = make([]protoimpl.MessageInfo, 36)
+var file_response_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_response_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
 var file_response_proto_goTypes = []any{
-	(LLMProvider)(0),                                               // 0: cognix.multi_agent.v1.LLMProvider
-	(*ResponseEvent)(nil),                                          // 1: cognix.multi_agent.v1.ResponseEvent
-	(*ClientAction)(nil),                                           // 2: cognix.multi_agent.v1.ClientAction
-	(*ResponseEvent_StreamInit)(nil),                               // 3: cognix.multi_agent.v1.ResponseEvent.StreamInit
-	(*ResponseEvent_ClientActions)(nil),                            // 4: cognix.multi_agent.v1.ResponseEvent.ClientActions
-	(*ResponseEvent_StreamFinished)(nil),                           // 5: cognix.multi_agent.v1.ResponseEvent.StreamFinished
-	(*ResponseEvent_StreamFinished_ConversationUsageMetadata)(nil), // 6: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata
-	(*ResponseEvent_StreamFinished_ModelTokenUsage)(nil),           // 7: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
-	(*ResponseEvent_StreamFinished_ToolUsageMetadata)(nil),         // 8: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata
-	(*ResponseEvent_StreamFinished_ToolCallStats)(nil),             // 9: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	(*ResponseEvent_StreamFinished_ApplyFileDiffStats)(nil),        // 10: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ApplyFileDiffStats
-	(*ResponseEvent_StreamFinished_RunCommandStats)(nil),           // 11: cognix.multi_agent.v1.ResponseEvent.StreamFinished.RunCommandStats
-	(*ResponseEvent_StreamFinished_RequestCost)(nil),               // 12: cognix.multi_agent.v1.ResponseEvent.StreamFinished.RequestCost
-	(*ResponseEvent_StreamFinished_TokenUsage)(nil),                // 13: cognix.multi_agent.v1.ResponseEvent.StreamFinished.TokenUsage
-	(*ResponseEvent_StreamFinished_Other)(nil),                     // 14: cognix.multi_agent.v1.ResponseEvent.StreamFinished.Other
-	(*ResponseEvent_StreamFinished_Done)(nil),                      // 15: cognix.multi_agent.v1.ResponseEvent.StreamFinished.Done
-	(*ResponseEvent_StreamFinished_ReachedMaxTokenLimit)(nil),      // 16: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ReachedMaxTokenLimit
-	(*ResponseEvent_StreamFinished_QuotaLimit)(nil),                // 17: cognix.multi_agent.v1.ResponseEvent.StreamFinished.QuotaLimit
-	(*ResponseEvent_StreamFinished_ContextWindowExceeded)(nil),     // 18: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ContextWindowExceeded
-	(*ResponseEvent_StreamFinished_LLMUnavailable)(nil),            // 19: cognix.multi_agent.v1.ResponseEvent.StreamFinished.LLMUnavailable
-	(*ResponseEvent_StreamFinished_InvalidApiKey)(nil),             // 20: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey
-	(*ResponseEvent_StreamFinished_InternalError)(nil),             // 21: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InternalError
-	nil,                             // 22: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry
-	nil,                             // 23: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry
-	nil,                             // 24: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.TokenUsageByCategoryEntry
-	(*ClientAction_CreateTask)(nil), // 25: cognix.multi_agent.v1.ClientAction.CreateTask
-	(*ClientAction_UpdateTaskServerData)(nil),   // 26: cognix.multi_agent.v1.ClientAction.UpdateTaskServerData
-	(*ClientAction_UpdateTaskDescription)(nil),  // 27: cognix.multi_agent.v1.ClientAction.UpdateTaskDescription
-	(*ClientAction_AddMessagesToTask)(nil),      // 28: cognix.multi_agent.v1.ClientAction.AddMessagesToTask
-	(*ClientAction_UpdateTaskMessage)(nil),      // 29: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage
-	(*ClientAction_AppendToMessageContent)(nil), // 30: cognix.multi_agent.v1.ClientAction.AppendToMessageContent
-	(*ClientAction_UpdateTaskSummary)(nil),      // 31: cognix.multi_agent.v1.ClientAction.UpdateTaskSummary
-	(*ClientAction_BeginTransaction)(nil),       // 32: cognix.multi_agent.v1.ClientAction.BeginTransaction
-	(*ClientAction_CommitTransaction)(nil),      // 33: cognix.multi_agent.v1.ClientAction.CommitTransaction
-	(*ClientAction_RollbackTransaction)(nil),    // 34: cognix.multi_agent.v1.ClientAction.RollbackTransaction
-	(*ClientAction_StartNewConversation)(nil),   // 35: cognix.multi_agent.v1.ClientAction.StartNewConversation
-	(*ClientAction_MoveMessagesToNewTask)(nil),  // 36: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask
-	(*Suggestions)(nil),                         // 37: cognix.multi_agent.v1.Suggestions
-	(*Task)(nil),                                // 38: cognix.multi_agent.v1.Task
-	(*Message)(nil),                             // 39: cognix.multi_agent.v1.Message
-	(*fieldmaskpb.FieldMask)(nil),               // 40: google.protobuf.FieldMask
+	(LLMProvider)(0), // 0: cognix.multi_agent.v1.LLMProvider
+	(ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType)(0), // 1: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegmentType
+	(*ResponseEvent)(nil),                                          // 2: cognix.multi_agent.v1.ResponseEvent
+	(*ClientAction)(nil),                                           // 3: cognix.multi_agent.v1.ClientAction
+	(*ResponseEvent_StreamInit)(nil),                               // 4: cognix.multi_agent.v1.ResponseEvent.StreamInit
+	(*ResponseEvent_ClientActions)(nil),                            // 5: cognix.multi_agent.v1.ResponseEvent.ClientActions
+	(*ResponseEvent_StreamFinished)(nil),                           // 6: cognix.multi_agent.v1.ResponseEvent.StreamFinished
+	(*ResponseEvent_StreamFinished_ConversationUsageMetadata)(nil), // 7: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata
+	(*ResponseEvent_StreamFinished_ModelTokenUsage)(nil),           // 8: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
+	(*ResponseEvent_StreamFinished_ToolUsageMetadata)(nil),         // 9: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata
+	(*ResponseEvent_StreamFinished_ToolCallStats)(nil),             // 10: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	(*ResponseEvent_StreamFinished_ApplyFileDiffStats)(nil),        // 11: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ApplyFileDiffStats
+	(*ResponseEvent_StreamFinished_RunCommandStats)(nil),           // 12: cognix.multi_agent.v1.ResponseEvent.StreamFinished.RunCommandStats
+	(*ResponseEvent_StreamFinished_RequestCost)(nil),               // 13: cognix.multi_agent.v1.ResponseEvent.StreamFinished.RequestCost
+	(*ResponseEvent_StreamFinished_TokenUsage)(nil),                // 14: cognix.multi_agent.v1.ResponseEvent.StreamFinished.TokenUsage
+	(*ResponseEvent_StreamFinished_Other)(nil),                     // 15: cognix.multi_agent.v1.ResponseEvent.StreamFinished.Other
+	(*ResponseEvent_StreamFinished_Done)(nil),                      // 16: cognix.multi_agent.v1.ResponseEvent.StreamFinished.Done
+	(*ResponseEvent_StreamFinished_ReachedMaxTokenLimit)(nil),      // 17: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ReachedMaxTokenLimit
+	(*ResponseEvent_StreamFinished_QuotaLimit)(nil),                // 18: cognix.multi_agent.v1.ResponseEvent.StreamFinished.QuotaLimit
+	(*ResponseEvent_StreamFinished_ContextWindowExceeded)(nil),     // 19: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ContextWindowExceeded
+	(*ResponseEvent_StreamFinished_LLMUnavailable)(nil),            // 20: cognix.multi_agent.v1.ResponseEvent.StreamFinished.LLMUnavailable
+	(*ResponseEvent_StreamFinished_InvalidApiKey)(nil),             // 21: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey
+	(*ResponseEvent_StreamFinished_InternalError)(nil),             // 22: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InternalError
+	nil, // 23: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry
+	nil, // 24: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry
+	nil, // 25: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CustomEndpointTokenUsageEntry
+	(*ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment)(nil), // 26: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegment
+	nil,                             // 27: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.TokenUsageByCategoryEntry
+	(*ClientAction_CreateTask)(nil), // 28: cognix.multi_agent.v1.ClientAction.CreateTask
+	(*ClientAction_UpdateTaskServerData)(nil),   // 29: cognix.multi_agent.v1.ClientAction.UpdateTaskServerData
+	(*ClientAction_UpdateTaskDescription)(nil),  // 30: cognix.multi_agent.v1.ClientAction.UpdateTaskDescription
+	(*ClientAction_AddMessagesToTask)(nil),      // 31: cognix.multi_agent.v1.ClientAction.AddMessagesToTask
+	(*ClientAction_UpdateTaskMessage)(nil),      // 32: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage
+	(*ClientAction_AppendToMessageContent)(nil), // 33: cognix.multi_agent.v1.ClientAction.AppendToMessageContent
+	(*ClientAction_UpdateTaskSummary)(nil),      // 34: cognix.multi_agent.v1.ClientAction.UpdateTaskSummary
+	(*ClientAction_BeginTransaction)(nil),       // 35: cognix.multi_agent.v1.ClientAction.BeginTransaction
+	(*ClientAction_CommitTransaction)(nil),      // 36: cognix.multi_agent.v1.ClientAction.CommitTransaction
+	(*ClientAction_RollbackTransaction)(nil),    // 37: cognix.multi_agent.v1.ClientAction.RollbackTransaction
+	(*ClientAction_StartNewConversation)(nil),   // 38: cognix.multi_agent.v1.ClientAction.StartNewConversation
+	(*ClientAction_MoveMessagesToNewTask)(nil),  // 39: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask
+	(*Suggestions)(nil),                         // 40: cognix.multi_agent.v1.Suggestions
+	(*RequestCharges)(nil),                      // 41: cognix.multi_agent.v1.RequestCharges
+	(*Task)(nil),                                // 42: cognix.multi_agent.v1.Task
+	(*Message)(nil),                             // 43: cognix.multi_agent.v1.Message
+	(*fieldmaskpb.FieldMask)(nil),               // 44: google.protobuf.FieldMask
 }
 var file_response_proto_depIdxs = []int32{
-	3,  // 0: cognix.multi_agent.v1.ResponseEvent.init:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamInit
-	4,  // 1: cognix.multi_agent.v1.ResponseEvent.client_actions:type_name -> cognix.multi_agent.v1.ResponseEvent.ClientActions
-	5,  // 2: cognix.multi_agent.v1.ResponseEvent.finished:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished
-	25, // 3: cognix.multi_agent.v1.ClientAction.create_task:type_name -> cognix.multi_agent.v1.ClientAction.CreateTask
-	28, // 4: cognix.multi_agent.v1.ClientAction.add_messages_to_task:type_name -> cognix.multi_agent.v1.ClientAction.AddMessagesToTask
-	29, // 5: cognix.multi_agent.v1.ClientAction.update_task_message:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskMessage
-	30, // 6: cognix.multi_agent.v1.ClientAction.append_to_message_content:type_name -> cognix.multi_agent.v1.ClientAction.AppendToMessageContent
-	37, // 7: cognix.multi_agent.v1.ClientAction.show_suggestions:type_name -> cognix.multi_agent.v1.Suggestions
-	31, // 8: cognix.multi_agent.v1.ClientAction.update_task_summary:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskSummary
-	27, // 9: cognix.multi_agent.v1.ClientAction.update_task_description:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskDescription
-	32, // 10: cognix.multi_agent.v1.ClientAction.begin_transaction:type_name -> cognix.multi_agent.v1.ClientAction.BeginTransaction
-	33, // 11: cognix.multi_agent.v1.ClientAction.commit_transaction:type_name -> cognix.multi_agent.v1.ClientAction.CommitTransaction
-	34, // 12: cognix.multi_agent.v1.ClientAction.rollback_transaction:type_name -> cognix.multi_agent.v1.ClientAction.RollbackTransaction
-	35, // 13: cognix.multi_agent.v1.ClientAction.start_new_conversation:type_name -> cognix.multi_agent.v1.ClientAction.StartNewConversation
-	26, // 14: cognix.multi_agent.v1.ClientAction.update_task_server_data:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskServerData
-	36, // 15: cognix.multi_agent.v1.ClientAction.move_messages_to_new_task:type_name -> cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask
-	2,  // 16: cognix.multi_agent.v1.ResponseEvent.ClientActions.actions:type_name -> cognix.multi_agent.v1.ClientAction
-	14, // 17: cognix.multi_agent.v1.ResponseEvent.StreamFinished.other:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.Other
-	15, // 18: cognix.multi_agent.v1.ResponseEvent.StreamFinished.done:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.Done
-	16, // 19: cognix.multi_agent.v1.ResponseEvent.StreamFinished.max_token_limit:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ReachedMaxTokenLimit
-	17, // 20: cognix.multi_agent.v1.ResponseEvent.StreamFinished.quota_limit:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.QuotaLimit
-	18, // 21: cognix.multi_agent.v1.ResponseEvent.StreamFinished.context_window_exceeded:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ContextWindowExceeded
-	19, // 22: cognix.multi_agent.v1.ResponseEvent.StreamFinished.llm_unavailable:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.LLMUnavailable
-	21, // 23: cognix.multi_agent.v1.ResponseEvent.StreamFinished.internal_error:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.InternalError
-	20, // 24: cognix.multi_agent.v1.ResponseEvent.StreamFinished.invalid_api_key:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey
-	13, // 25: cognix.multi_agent.v1.ResponseEvent.StreamFinished.token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.TokenUsage
-	12, // 26: cognix.multi_agent.v1.ResponseEvent.StreamFinished.request_cost:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.RequestCost
-	6,  // 27: cognix.multi_agent.v1.ResponseEvent.StreamFinished.conversation_usage_metadata:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata
-	7,  // 28: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
-	8,  // 29: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.tool_usage_metadata:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata
-	22, // 30: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.cognix_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry
-	23, // 31: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.byok_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry
-	24, // 32: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.token_usage_by_category:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.TokenUsageByCategoryEntry
-	11, // 33: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.run_command_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.RunCommandStats
-	9,  // 34: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_files_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	9,  // 35: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.search_codebase_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	9,  // 36: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.grep_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	9,  // 37: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.file_glob_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	10, // 38: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.apply_file_diff_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ApplyFileDiffStats
-	9,  // 39: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.write_to_long_running_shell_command_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	9,  // 40: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_mcp_resource_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	9,  // 41: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.call_mcp_tool_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	9,  // 42: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.suggest_plan_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	9,  // 43: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.suggest_create_plan_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	9,  // 44: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_shell_command_output_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	9,  // 45: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.use_computer_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	0,  // 46: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey.provider:type_name -> cognix.multi_agent.v1.LLMProvider
-	7,  // 47: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
-	7,  // 48: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
-	38, // 49: cognix.multi_agent.v1.ClientAction.CreateTask.task:type_name -> cognix.multi_agent.v1.Task
-	39, // 50: cognix.multi_agent.v1.ClientAction.AddMessagesToTask.messages:type_name -> cognix.multi_agent.v1.Message
-	39, // 51: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage.message:type_name -> cognix.multi_agent.v1.Message
-	40, // 52: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage.mask:type_name -> google.protobuf.FieldMask
-	39, // 53: cognix.multi_agent.v1.ClientAction.AppendToMessageContent.message:type_name -> cognix.multi_agent.v1.Message
-	40, // 54: cognix.multi_agent.v1.ClientAction.AppendToMessageContent.mask:type_name -> google.protobuf.FieldMask
-	38, // 55: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask.new_task:type_name -> cognix.multi_agent.v1.Task
-	39, // 56: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask.replacement_messages:type_name -> cognix.multi_agent.v1.Message
-	57, // [57:57] is the sub-list for method output_type
-	57, // [57:57] is the sub-list for method input_type
-	57, // [57:57] is the sub-list for extension type_name
-	57, // [57:57] is the sub-list for extension extendee
-	0,  // [0:57] is the sub-list for field type_name
+	4,  // 0: cognix.multi_agent.v1.ResponseEvent.init:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamInit
+	5,  // 1: cognix.multi_agent.v1.ResponseEvent.client_actions:type_name -> cognix.multi_agent.v1.ResponseEvent.ClientActions
+	6,  // 2: cognix.multi_agent.v1.ResponseEvent.finished:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished
+	28, // 3: cognix.multi_agent.v1.ClientAction.create_task:type_name -> cognix.multi_agent.v1.ClientAction.CreateTask
+	31, // 4: cognix.multi_agent.v1.ClientAction.add_messages_to_task:type_name -> cognix.multi_agent.v1.ClientAction.AddMessagesToTask
+	32, // 5: cognix.multi_agent.v1.ClientAction.update_task_message:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskMessage
+	33, // 6: cognix.multi_agent.v1.ClientAction.append_to_message_content:type_name -> cognix.multi_agent.v1.ClientAction.AppendToMessageContent
+	40, // 7: cognix.multi_agent.v1.ClientAction.show_suggestions:type_name -> cognix.multi_agent.v1.Suggestions
+	34, // 8: cognix.multi_agent.v1.ClientAction.update_task_summary:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskSummary
+	30, // 9: cognix.multi_agent.v1.ClientAction.update_task_description:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskDescription
+	35, // 10: cognix.multi_agent.v1.ClientAction.begin_transaction:type_name -> cognix.multi_agent.v1.ClientAction.BeginTransaction
+	36, // 11: cognix.multi_agent.v1.ClientAction.commit_transaction:type_name -> cognix.multi_agent.v1.ClientAction.CommitTransaction
+	37, // 12: cognix.multi_agent.v1.ClientAction.rollback_transaction:type_name -> cognix.multi_agent.v1.ClientAction.RollbackTransaction
+	38, // 13: cognix.multi_agent.v1.ClientAction.start_new_conversation:type_name -> cognix.multi_agent.v1.ClientAction.StartNewConversation
+	29, // 14: cognix.multi_agent.v1.ClientAction.update_task_server_data:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskServerData
+	39, // 15: cognix.multi_agent.v1.ClientAction.move_messages_to_new_task:type_name -> cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask
+	3,  // 16: cognix.multi_agent.v1.ResponseEvent.ClientActions.actions:type_name -> cognix.multi_agent.v1.ClientAction
+	15, // 17: cognix.multi_agent.v1.ResponseEvent.StreamFinished.other:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.Other
+	16, // 18: cognix.multi_agent.v1.ResponseEvent.StreamFinished.done:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.Done
+	17, // 19: cognix.multi_agent.v1.ResponseEvent.StreamFinished.max_token_limit:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ReachedMaxTokenLimit
+	18, // 20: cognix.multi_agent.v1.ResponseEvent.StreamFinished.quota_limit:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.QuotaLimit
+	19, // 21: cognix.multi_agent.v1.ResponseEvent.StreamFinished.context_window_exceeded:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ContextWindowExceeded
+	20, // 22: cognix.multi_agent.v1.ResponseEvent.StreamFinished.llm_unavailable:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.LLMUnavailable
+	22, // 23: cognix.multi_agent.v1.ResponseEvent.StreamFinished.internal_error:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.InternalError
+	21, // 24: cognix.multi_agent.v1.ResponseEvent.StreamFinished.invalid_api_key:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey
+	14, // 25: cognix.multi_agent.v1.ResponseEvent.StreamFinished.token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.TokenUsage
+	13, // 26: cognix.multi_agent.v1.ResponseEvent.StreamFinished.request_cost:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.RequestCost
+	7,  // 27: cognix.multi_agent.v1.ResponseEvent.StreamFinished.conversation_usage_metadata:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata
+	41, // 28: cognix.multi_agent.v1.ResponseEvent.StreamFinished.request_charges:type_name -> cognix.multi_agent.v1.RequestCharges
+	8,  // 29: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
+	9,  // 30: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.tool_usage_metadata:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata
+	23, // 31: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.cognix_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry
+	24, // 32: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.byok_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry
+	25, // 33: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.custom_endpoint_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CustomEndpointTokenUsageEntry
+	26, // 34: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.context_window_segments:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegment
+	41, // 35: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.total_charges:type_name -> cognix.multi_agent.v1.RequestCharges
+	27, // 36: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.token_usage_by_category:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.TokenUsageByCategoryEntry
+	12, // 37: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.run_command_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.RunCommandStats
+	10, // 38: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_files_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 39: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.search_codebase_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 40: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.grep_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 41: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.file_glob_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	11, // 42: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.apply_file_diff_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ApplyFileDiffStats
+	10, // 43: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.write_to_long_running_shell_command_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 44: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_mcp_resource_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 45: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.call_mcp_tool_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 46: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.suggest_plan_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 47: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.suggest_create_plan_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 48: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_shell_command_output_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 49: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.use_computer_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	0,  // 50: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey.provider:type_name -> cognix.multi_agent.v1.LLMProvider
+	8,  // 51: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
+	8,  // 52: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
+	8,  // 53: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CustomEndpointTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
+	1,  // 54: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegment.segment_type:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegmentType
+	42, // 55: cognix.multi_agent.v1.ClientAction.CreateTask.task:type_name -> cognix.multi_agent.v1.Task
+	43, // 56: cognix.multi_agent.v1.ClientAction.AddMessagesToTask.messages:type_name -> cognix.multi_agent.v1.Message
+	43, // 57: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage.message:type_name -> cognix.multi_agent.v1.Message
+	44, // 58: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage.mask:type_name -> google.protobuf.FieldMask
+	43, // 59: cognix.multi_agent.v1.ClientAction.AppendToMessageContent.message:type_name -> cognix.multi_agent.v1.Message
+	44, // 60: cognix.multi_agent.v1.ClientAction.AppendToMessageContent.mask:type_name -> google.protobuf.FieldMask
+	42, // 61: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask.new_task:type_name -> cognix.multi_agent.v1.Task
+	43, // 62: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask.replacement_messages:type_name -> cognix.multi_agent.v1.Message
+	63, // [63:63] is the sub-list for method output_type
+	63, // [63:63] is the sub-list for method input_type
+	63, // [63:63] is the sub-list for extension type_name
+	63, // [63:63] is the sub-list for extension extendee
+	0,  // [0:63] is the sub-list for field type_name
 }
 
 func init() { file_response_proto_init() }
@@ -5049,6 +5389,7 @@ func file_response_proto_init() {
 	file_options_proto_init()
 	file_suggestions_proto_init()
 	file_task_proto_init()
+	file_usage_proto_init()
 	file_response_proto_msgTypes[0].OneofWrappers = []any{
 		(*responseEvent_Init)(nil),
 		(*responseEvent_ClientActions_)(nil),
@@ -5084,8 +5425,8 @@ func file_response_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_response_proto_rawDesc), len(file_response_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   36,
+			NumEnums:      2,
+			NumMessages:   38,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

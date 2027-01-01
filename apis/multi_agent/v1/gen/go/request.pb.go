@@ -112,6 +112,50 @@ func (x IsolationLevel) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
+type Request_Settings_CustomModelProviders_CustomEndpointSchema int32
+
+const (
+	Request_Settings_CustomModelProviders_OPENAI_CHAT_COMPLETIONS Request_Settings_CustomModelProviders_CustomEndpointSchema = 0
+	Request_Settings_CustomModelProviders_OPENAI_RESPONSES        Request_Settings_CustomModelProviders_CustomEndpointSchema = 1
+	Request_Settings_CustomModelProviders_ANTHROPIC_MESSAGES      Request_Settings_CustomModelProviders_CustomEndpointSchema = 2
+)
+
+// Enum value maps for Request_Settings_CustomModelProviders_CustomEndpointSchema.
+var (
+	Request_Settings_CustomModelProviders_CustomEndpointSchema_name = map[int32]string{
+		0: "OPENAI_CHAT_COMPLETIONS",
+		1: "OPENAI_RESPONSES",
+		2: "ANTHROPIC_MESSAGES",
+	}
+	Request_Settings_CustomModelProviders_CustomEndpointSchema_value = map[string]int32{
+		"OPENAI_CHAT_COMPLETIONS": 0,
+		"OPENAI_RESPONSES":        1,
+		"ANTHROPIC_MESSAGES":      2,
+	}
+)
+
+func (x Request_Settings_CustomModelProviders_CustomEndpointSchema) Enum() *Request_Settings_CustomModelProviders_CustomEndpointSchema {
+	p := new(Request_Settings_CustomModelProviders_CustomEndpointSchema)
+	*p = x
+	return p
+}
+
+func (x Request_Settings_CustomModelProviders_CustomEndpointSchema) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Request_Settings_CustomModelProviders_CustomEndpointSchema) Descriptor() protoreflect.EnumDescriptor {
+	return file_request_proto_enumTypes[2].Descriptor()
+}
+
+func (Request_Settings_CustomModelProviders_CustomEndpointSchema) Type() protoreflect.EnumType {
+	return &file_request_proto_enumTypes[2]
+}
+
+func (x Request_Settings_CustomModelProviders_CustomEndpointSchema) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 // The main request type. Every multi-agent API call begins with a `Request`.
 type Request struct {
 	state                          protoimpl.MessageState `protogen:"opaque.v1"`
@@ -1444,34 +1488,35 @@ func (b0 Request_Metadata_builder) Build() *Request_Metadata {
 }
 
 type Request_Settings struct {
-	state                                                 protoimpl.MessageState        `protogen:"opaque.v1"`
-	xxx_hidden_ModelConfig                                *Request_Settings_ModelConfig `protobuf:"bytes,1,opt,name=model_config,json=modelConfig"`
-	xxx_hidden_RulesEnabled                               bool                          `protobuf:"varint,2,opt,name=rules_enabled,json=rulesEnabled"`
-	xxx_hidden_WebContextRetrievalEnabled                 bool                          `protobuf:"varint,3,opt,name=web_context_retrieval_enabled,json=webContextRetrievalEnabled"`
-	xxx_hidden_SupportsParallelToolCalls                  bool                          `protobuf:"varint,4,opt,name=supports_parallel_tool_calls,json=supportsParallelToolCalls"`
-	xxx_hidden_UseAnthropicTextEditorTools                bool                          `protobuf:"varint,5,opt,name=use_anthropic_text_editor_tools,json=useAnthropicTextEditorTools"`
-	xxx_hidden_PlanningEnabled                            bool                          `protobuf:"varint,6,opt,name=planning_enabled,json=planningEnabled"`
-	xxx_hidden_CognixDriveContextEnabled                  bool                          `protobuf:"varint,7,opt,name=cognix_drive_context_enabled,json=cognixDriveContextEnabled"`
-	xxx_hidden_SupportsCreateFiles                        bool                          `protobuf:"varint,8,opt,name=supports_create_files,json=supportsCreateFiles"`
-	xxx_hidden_SupportedTools                             []ToolType                    `protobuf:"varint,9,rep,packed,name=supported_tools,json=supportedTools,enum=cognix.multi_agent.v1.ToolType"`
-	xxx_hidden_SupportsLongRunningCommands                bool                          `protobuf:"varint,10,opt,name=supports_long_running_commands,json=supportsLongRunningCommands"`
-	xxx_hidden_ShouldPreserveFileContentInHistory         bool                          `protobuf:"varint,11,opt,name=should_preserve_file_content_in_history,json=shouldPreserveFileContentInHistory"`
-	xxx_hidden_SupportsTodosUi                            bool                          `protobuf:"varint,12,opt,name=supports_todos_ui,json=supportsTodosUi"`
-	xxx_hidden_SupportsLinkedCodeBlocks                   bool                          `protobuf:"varint,13,opt,name=supports_linked_code_blocks,json=supportsLinkedCodeBlocks"`
-	xxx_hidden_SupportsStartedChildTaskMessage            bool                          `protobuf:"varint,14,opt,name=supports_started_child_task_message,json=supportsStartedChildTaskMessage"`
-	xxx_hidden_SupportsSuggestPrompt                      bool                          `protobuf:"varint,15,opt,name=supports_suggest_prompt,json=supportsSuggestPrompt"`
-	xxx_hidden_SupportsReadImageFiles                     bool                          `protobuf:"varint,16,opt,name=supports_read_image_files,json=supportsReadImageFiles"`
-	xxx_hidden_SupportsReasoningMessage                   bool                          `protobuf:"varint,17,opt,name=supports_reasoning_message,json=supportsReasoningMessage"`
-	xxx_hidden_ApiKeys                                    *Request_Settings_ApiKeys     `protobuf:"bytes,18,opt,name=api_keys,json=apiKeys"`
-	xxx_hidden_AutonomyLevel                              AutonomyLevel                 `protobuf:"varint,19,opt,name=autonomy_level,json=autonomyLevel,enum=cognix.multi_agent.v1.AutonomyLevel"`
-	xxx_hidden_IsolationLevel                             IsolationLevel                `protobuf:"varint,20,opt,name=isolation_level,json=isolationLevel,enum=cognix.multi_agent.v1.IsolationLevel"`
-	xxx_hidden_WebSearchEnabled                           bool                          `protobuf:"varint,21,opt,name=web_search_enabled,json=webSearchEnabled"`
-	xxx_hidden_SupportedCliAgentTools                     []ToolType                    `protobuf:"varint,22,rep,packed,name=supported_cli_agent_tools,json=supportedCliAgentTools,enum=cognix.multi_agent.v1.ToolType"`
-	xxx_hidden_SupportsV4AFileDiffs                       bool                          `protobuf:"varint,23,opt,name=supports_v4a_file_diffs,json=supportsV4aFileDiffs"`
-	xxx_hidden_SupportsSummarizationViaMessageReplacement bool                          `protobuf:"varint,24,opt,name=supports_summarization_via_message_replacement,json=supportsSummarizationViaMessageReplacement"`
-	xxx_hidden_SupportsBundledSkills                      bool                          `protobuf:"varint,25,opt,name=supports_bundled_skills,json=supportsBundledSkills"`
-	xxx_hidden_SupportsResearchAgent                      bool                          `protobuf:"varint,26,opt,name=supports_research_agent,json=supportsResearchAgent"`
-	xxx_hidden_SupportsOrchestrationV2                    bool                          `protobuf:"varint,27,opt,name=supports_orchestration_v2,json=supportsOrchestrationV2"`
+	state                                                 protoimpl.MessageState                 `protogen:"opaque.v1"`
+	xxx_hidden_ModelConfig                                *Request_Settings_ModelConfig          `protobuf:"bytes,1,opt,name=model_config,json=modelConfig"`
+	xxx_hidden_RulesEnabled                               bool                                   `protobuf:"varint,2,opt,name=rules_enabled,json=rulesEnabled"`
+	xxx_hidden_WebContextRetrievalEnabled                 bool                                   `protobuf:"varint,3,opt,name=web_context_retrieval_enabled,json=webContextRetrievalEnabled"`
+	xxx_hidden_SupportsParallelToolCalls                  bool                                   `protobuf:"varint,4,opt,name=supports_parallel_tool_calls,json=supportsParallelToolCalls"`
+	xxx_hidden_UseAnthropicTextEditorTools                bool                                   `protobuf:"varint,5,opt,name=use_anthropic_text_editor_tools,json=useAnthropicTextEditorTools"`
+	xxx_hidden_PlanningEnabled                            bool                                   `protobuf:"varint,6,opt,name=planning_enabled,json=planningEnabled"`
+	xxx_hidden_CognixDriveContextEnabled                  bool                                   `protobuf:"varint,7,opt,name=cognix_drive_context_enabled,json=cognixDriveContextEnabled"`
+	xxx_hidden_SupportsCreateFiles                        bool                                   `protobuf:"varint,8,opt,name=supports_create_files,json=supportsCreateFiles"`
+	xxx_hidden_SupportedTools                             []ToolType                             `protobuf:"varint,9,rep,packed,name=supported_tools,json=supportedTools,enum=cognix.multi_agent.v1.ToolType"`
+	xxx_hidden_SupportsLongRunningCommands                bool                                   `protobuf:"varint,10,opt,name=supports_long_running_commands,json=supportsLongRunningCommands"`
+	xxx_hidden_ShouldPreserveFileContentInHistory         bool                                   `protobuf:"varint,11,opt,name=should_preserve_file_content_in_history,json=shouldPreserveFileContentInHistory"`
+	xxx_hidden_SupportsTodosUi                            bool                                   `protobuf:"varint,12,opt,name=supports_todos_ui,json=supportsTodosUi"`
+	xxx_hidden_SupportsLinkedCodeBlocks                   bool                                   `protobuf:"varint,13,opt,name=supports_linked_code_blocks,json=supportsLinkedCodeBlocks"`
+	xxx_hidden_SupportsStartedChildTaskMessage            bool                                   `protobuf:"varint,14,opt,name=supports_started_child_task_message,json=supportsStartedChildTaskMessage"`
+	xxx_hidden_SupportsSuggestPrompt                      bool                                   `protobuf:"varint,15,opt,name=supports_suggest_prompt,json=supportsSuggestPrompt"`
+	xxx_hidden_SupportsReadImageFiles                     bool                                   `protobuf:"varint,16,opt,name=supports_read_image_files,json=supportsReadImageFiles"`
+	xxx_hidden_SupportsReasoningMessage                   bool                                   `protobuf:"varint,17,opt,name=supports_reasoning_message,json=supportsReasoningMessage"`
+	xxx_hidden_ApiKeys                                    *Request_Settings_ApiKeys              `protobuf:"bytes,18,opt,name=api_keys,json=apiKeys"`
+	xxx_hidden_AutonomyLevel                              AutonomyLevel                          `protobuf:"varint,19,opt,name=autonomy_level,json=autonomyLevel,enum=cognix.multi_agent.v1.AutonomyLevel"`
+	xxx_hidden_IsolationLevel                             IsolationLevel                         `protobuf:"varint,20,opt,name=isolation_level,json=isolationLevel,enum=cognix.multi_agent.v1.IsolationLevel"`
+	xxx_hidden_WebSearchEnabled                           bool                                   `protobuf:"varint,21,opt,name=web_search_enabled,json=webSearchEnabled"`
+	xxx_hidden_SupportedCliAgentTools                     []ToolType                             `protobuf:"varint,22,rep,packed,name=supported_cli_agent_tools,json=supportedCliAgentTools,enum=cognix.multi_agent.v1.ToolType"`
+	xxx_hidden_SupportsV4AFileDiffs                       bool                                   `protobuf:"varint,23,opt,name=supports_v4a_file_diffs,json=supportsV4aFileDiffs"`
+	xxx_hidden_SupportsSummarizationViaMessageReplacement bool                                   `protobuf:"varint,24,opt,name=supports_summarization_via_message_replacement,json=supportsSummarizationViaMessageReplacement"`
+	xxx_hidden_SupportsBundledSkills                      bool                                   `protobuf:"varint,25,opt,name=supports_bundled_skills,json=supportsBundledSkills"`
+	xxx_hidden_SupportsResearchAgent                      bool                                   `protobuf:"varint,26,opt,name=supports_research_agent,json=supportsResearchAgent"`
+	xxx_hidden_SupportsOrchestrationV2                    bool                                   `protobuf:"varint,27,opt,name=supports_orchestration_v2,json=supportsOrchestrationV2"`
+	xxx_hidden_CustomModelProviders                       *Request_Settings_CustomModelProviders `protobuf:"bytes,28,opt,name=custom_model_providers,json=customModelProviders"`
 	XXX_raceDetectHookData                                protoimpl.RaceDetectHookData
 	XXX_presence                                          [1]uint32
 	unknownFields                                         protoimpl.UnknownFields
@@ -1696,43 +1741,50 @@ func (x *Request_Settings) GetSupportsOrchestrationV2() bool {
 	return false
 }
 
+func (x *Request_Settings) GetCustomModelProviders() *Request_Settings_CustomModelProviders {
+	if x != nil {
+		return x.xxx_hidden_CustomModelProviders
+	}
+	return nil
+}
+
 func (x *Request_Settings) SetModelConfig(v *Request_Settings_ModelConfig) {
 	x.xxx_hidden_ModelConfig = v
 }
 
 func (x *Request_Settings) SetRulesEnabled(v bool) {
 	x.xxx_hidden_RulesEnabled = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 28)
 }
 
 func (x *Request_Settings) SetWebContextRetrievalEnabled(v bool) {
 	x.xxx_hidden_WebContextRetrievalEnabled = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 28)
 }
 
 func (x *Request_Settings) SetSupportsParallelToolCalls(v bool) {
 	x.xxx_hidden_SupportsParallelToolCalls = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 28)
 }
 
 func (x *Request_Settings) SetUseAnthropicTextEditorTools(v bool) {
 	x.xxx_hidden_UseAnthropicTextEditorTools = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 28)
 }
 
 func (x *Request_Settings) SetPlanningEnabled(v bool) {
 	x.xxx_hidden_PlanningEnabled = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 28)
 }
 
 func (x *Request_Settings) SetCognixDriveContextEnabled(v bool) {
 	x.xxx_hidden_CognixDriveContextEnabled = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 28)
 }
 
 func (x *Request_Settings) SetSupportsCreateFiles(v bool) {
 	x.xxx_hidden_SupportsCreateFiles = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 28)
 }
 
 func (x *Request_Settings) SetSupportedTools(v []ToolType) {
@@ -1741,42 +1793,42 @@ func (x *Request_Settings) SetSupportedTools(v []ToolType) {
 
 func (x *Request_Settings) SetSupportsLongRunningCommands(v bool) {
 	x.xxx_hidden_SupportsLongRunningCommands = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 28)
 }
 
 func (x *Request_Settings) SetShouldPreserveFileContentInHistory(v bool) {
 	x.xxx_hidden_ShouldPreserveFileContentInHistory = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 10, 28)
 }
 
 func (x *Request_Settings) SetSupportsTodosUi(v bool) {
 	x.xxx_hidden_SupportsTodosUi = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 11, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 11, 28)
 }
 
 func (x *Request_Settings) SetSupportsLinkedCodeBlocks(v bool) {
 	x.xxx_hidden_SupportsLinkedCodeBlocks = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 12, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 12, 28)
 }
 
 func (x *Request_Settings) SetSupportsStartedChildTaskMessage(v bool) {
 	x.xxx_hidden_SupportsStartedChildTaskMessage = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 13, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 13, 28)
 }
 
 func (x *Request_Settings) SetSupportsSuggestPrompt(v bool) {
 	x.xxx_hidden_SupportsSuggestPrompt = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 14, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 14, 28)
 }
 
 func (x *Request_Settings) SetSupportsReadImageFiles(v bool) {
 	x.xxx_hidden_SupportsReadImageFiles = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 15, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 15, 28)
 }
 
 func (x *Request_Settings) SetSupportsReasoningMessage(v bool) {
 	x.xxx_hidden_SupportsReasoningMessage = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 16, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 16, 28)
 }
 
 func (x *Request_Settings) SetApiKeys(v *Request_Settings_ApiKeys) {
@@ -1785,17 +1837,17 @@ func (x *Request_Settings) SetApiKeys(v *Request_Settings_ApiKeys) {
 
 func (x *Request_Settings) SetAutonomyLevel(v AutonomyLevel) {
 	x.xxx_hidden_AutonomyLevel = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 18, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 18, 28)
 }
 
 func (x *Request_Settings) SetIsolationLevel(v IsolationLevel) {
 	x.xxx_hidden_IsolationLevel = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 19, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 19, 28)
 }
 
 func (x *Request_Settings) SetWebSearchEnabled(v bool) {
 	x.xxx_hidden_WebSearchEnabled = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 20, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 20, 28)
 }
 
 func (x *Request_Settings) SetSupportedCliAgentTools(v []ToolType) {
@@ -1804,27 +1856,31 @@ func (x *Request_Settings) SetSupportedCliAgentTools(v []ToolType) {
 
 func (x *Request_Settings) SetSupportsV4AFileDiffs(v bool) {
 	x.xxx_hidden_SupportsV4AFileDiffs = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 22, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 22, 28)
 }
 
 func (x *Request_Settings) SetSupportsSummarizationViaMessageReplacement(v bool) {
 	x.xxx_hidden_SupportsSummarizationViaMessageReplacement = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 23, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 23, 28)
 }
 
 func (x *Request_Settings) SetSupportsBundledSkills(v bool) {
 	x.xxx_hidden_SupportsBundledSkills = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 24, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 24, 28)
 }
 
 func (x *Request_Settings) SetSupportsResearchAgent(v bool) {
 	x.xxx_hidden_SupportsResearchAgent = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 25, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 25, 28)
 }
 
 func (x *Request_Settings) SetSupportsOrchestrationV2(v bool) {
 	x.xxx_hidden_SupportsOrchestrationV2 = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 26, 27)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 26, 28)
+}
+
+func (x *Request_Settings) SetCustomModelProviders(v *Request_Settings_CustomModelProviders) {
+	x.xxx_hidden_CustomModelProviders = v
 }
 
 func (x *Request_Settings) HasModelConfig() bool {
@@ -2002,6 +2058,13 @@ func (x *Request_Settings) HasSupportsOrchestrationV2() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 26)
 }
 
+func (x *Request_Settings) HasCustomModelProviders() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_CustomModelProviders != nil
+}
+
 func (x *Request_Settings) ClearModelConfig() {
 	x.xxx_hidden_ModelConfig = nil
 }
@@ -2125,6 +2188,10 @@ func (x *Request_Settings) ClearSupportsOrchestrationV2() {
 	x.xxx_hidden_SupportsOrchestrationV2 = false
 }
 
+func (x *Request_Settings) ClearCustomModelProviders() {
+	x.xxx_hidden_CustomModelProviders = nil
+}
+
 type Request_Settings_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -2195,6 +2262,7 @@ type Request_Settings_builder struct {
 	SupportsResearchAgent *bool
 	// If `true`, the client supports orchestration v2 durable messaging.
 	SupportsOrchestrationV2 *bool
+	CustomModelProviders    *Request_Settings_CustomModelProviders
 }
 
 func (b0 Request_Settings_builder) Build() *Request_Settings {
@@ -2203,100 +2271,101 @@ func (b0 Request_Settings_builder) Build() *Request_Settings {
 	_, _ = b, x
 	x.xxx_hidden_ModelConfig = b.ModelConfig
 	if b.RulesEnabled != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 28)
 		x.xxx_hidden_RulesEnabled = *b.RulesEnabled
 	}
 	if b.WebContextRetrievalEnabled != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 28)
 		x.xxx_hidden_WebContextRetrievalEnabled = *b.WebContextRetrievalEnabled
 	}
 	if b.SupportsParallelToolCalls != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 28)
 		x.xxx_hidden_SupportsParallelToolCalls = *b.SupportsParallelToolCalls
 	}
 	if b.UseAnthropicTextEditorTools != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 28)
 		x.xxx_hidden_UseAnthropicTextEditorTools = *b.UseAnthropicTextEditorTools
 	}
 	if b.PlanningEnabled != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 28)
 		x.xxx_hidden_PlanningEnabled = *b.PlanningEnabled
 	}
 	if b.CognixDriveContextEnabled != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 28)
 		x.xxx_hidden_CognixDriveContextEnabled = *b.CognixDriveContextEnabled
 	}
 	if b.SupportsCreateFiles != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 28)
 		x.xxx_hidden_SupportsCreateFiles = *b.SupportsCreateFiles
 	}
 	x.xxx_hidden_SupportedTools = b.SupportedTools
 	if b.SupportsLongRunningCommands != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 28)
 		x.xxx_hidden_SupportsLongRunningCommands = *b.SupportsLongRunningCommands
 	}
 	if b.ShouldPreserveFileContentInHistory != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 10, 28)
 		x.xxx_hidden_ShouldPreserveFileContentInHistory = *b.ShouldPreserveFileContentInHistory
 	}
 	if b.SupportsTodosUi != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 11, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 11, 28)
 		x.xxx_hidden_SupportsTodosUi = *b.SupportsTodosUi
 	}
 	if b.SupportsLinkedCodeBlocks != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 12, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 12, 28)
 		x.xxx_hidden_SupportsLinkedCodeBlocks = *b.SupportsLinkedCodeBlocks
 	}
 	if b.SupportsStartedChildTaskMessage != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 13, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 13, 28)
 		x.xxx_hidden_SupportsStartedChildTaskMessage = *b.SupportsStartedChildTaskMessage
 	}
 	if b.SupportsSuggestPrompt != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 14, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 14, 28)
 		x.xxx_hidden_SupportsSuggestPrompt = *b.SupportsSuggestPrompt
 	}
 	if b.SupportsReadImageFiles != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 15, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 15, 28)
 		x.xxx_hidden_SupportsReadImageFiles = *b.SupportsReadImageFiles
 	}
 	if b.SupportsReasoningMessage != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 16, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 16, 28)
 		x.xxx_hidden_SupportsReasoningMessage = *b.SupportsReasoningMessage
 	}
 	x.xxx_hidden_ApiKeys = b.ApiKeys
 	if b.AutonomyLevel != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 18, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 18, 28)
 		x.xxx_hidden_AutonomyLevel = *b.AutonomyLevel
 	}
 	if b.IsolationLevel != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 19, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 19, 28)
 		x.xxx_hidden_IsolationLevel = *b.IsolationLevel
 	}
 	if b.WebSearchEnabled != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 20, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 20, 28)
 		x.xxx_hidden_WebSearchEnabled = *b.WebSearchEnabled
 	}
 	x.xxx_hidden_SupportedCliAgentTools = b.SupportedCliAgentTools
 	if b.SupportsV4AFileDiffs != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 22, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 22, 28)
 		x.xxx_hidden_SupportsV4AFileDiffs = *b.SupportsV4AFileDiffs
 	}
 	if b.SupportsSummarizationViaMessageReplacement != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 23, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 23, 28)
 		x.xxx_hidden_SupportsSummarizationViaMessageReplacement = *b.SupportsSummarizationViaMessageReplacement
 	}
 	if b.SupportsBundledSkills != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 24, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 24, 28)
 		x.xxx_hidden_SupportsBundledSkills = *b.SupportsBundledSkills
 	}
 	if b.SupportsResearchAgent != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 25, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 25, 28)
 		x.xxx_hidden_SupportsResearchAgent = *b.SupportsResearchAgent
 	}
 	if b.SupportsOrchestrationV2 != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 26, 27)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 26, 28)
 		x.xxx_hidden_SupportsOrchestrationV2 = *b.SupportsOrchestrationV2
 	}
+	x.xxx_hidden_CustomModelProviders = b.CustomModelProviders
 	return m0
 }
 
@@ -3078,6 +3147,51 @@ func (x *Request_Input_ToolCallResult) GetUploadFileArtifact() *UploadFileArtifa
 	return nil
 }
 
+func (x *Request_Input_ToolCallResult) GetRunAgentsResult() *RunAgentsResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_RunAgentsResult); ok {
+			return x.RunAgentsResult
+		}
+	}
+	return nil
+}
+
+func (x *Request_Input_ToolCallResult) GetStartRecording() *StartRecordingResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_StartRecording); ok {
+			return x.StartRecording
+		}
+	}
+	return nil
+}
+
+func (x *Request_Input_ToolCallResult) GetStopRecording() *StopRecordingResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_StopRecording); ok {
+			return x.StopRecording
+		}
+	}
+	return nil
+}
+
+func (x *Request_Input_ToolCallResult) GetNarrate() *NarrateResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_Narrate); ok {
+			return x.Narrate
+		}
+	}
+	return nil
+}
+
+func (x *Request_Input_ToolCallResult) GetWaitForEvents() *WaitForEventsResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_WaitForEvents); ok {
+			return x.WaitForEvents
+		}
+	}
+	return nil
+}
+
 func (x *Request_Input_ToolCallResult) SetToolCallId(v string) {
 	x.xxx_hidden_ToolCallId = &v
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
@@ -3329,6 +3443,46 @@ func (x *Request_Input_ToolCallResult) SetUploadFileArtifact(v *UploadFileArtifa
 		return
 	}
 	x.xxx_hidden_Result = &request_Input_ToolCallResult_UploadFileArtifact{v}
+}
+
+func (x *Request_Input_ToolCallResult) SetRunAgentsResult(v *RunAgentsResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &request_Input_ToolCallResult_RunAgentsResult{v}
+}
+
+func (x *Request_Input_ToolCallResult) SetStartRecording(v *StartRecordingResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &request_Input_ToolCallResult_StartRecording{v}
+}
+
+func (x *Request_Input_ToolCallResult) SetStopRecording(v *StopRecordingResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &request_Input_ToolCallResult_StopRecording{v}
+}
+
+func (x *Request_Input_ToolCallResult) SetNarrate(v *NarrateResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &request_Input_ToolCallResult_Narrate{v}
+}
+
+func (x *Request_Input_ToolCallResult) SetWaitForEvents(v *WaitForEventsResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &request_Input_ToolCallResult_WaitForEvents{v}
 }
 
 func (x *Request_Input_ToolCallResult) HasToolCallId() bool {
@@ -3593,6 +3747,46 @@ func (x *Request_Input_ToolCallResult) HasUploadFileArtifact() bool {
 	return ok
 }
 
+func (x *Request_Input_ToolCallResult) HasRunAgentsResult() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_RunAgentsResult)
+	return ok
+}
+
+func (x *Request_Input_ToolCallResult) HasStartRecording() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_StartRecording)
+	return ok
+}
+
+func (x *Request_Input_ToolCallResult) HasStopRecording() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_StopRecording)
+	return ok
+}
+
+func (x *Request_Input_ToolCallResult) HasNarrate() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_Narrate)
+	return ok
+}
+
+func (x *Request_Input_ToolCallResult) HasWaitForEvents() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_WaitForEvents)
+	return ok
+}
+
 func (x *Request_Input_ToolCallResult) ClearToolCallId() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_ToolCallId = nil
@@ -3788,6 +3982,36 @@ func (x *Request_Input_ToolCallResult) ClearUploadFileArtifact() {
 	}
 }
 
+func (x *Request_Input_ToolCallResult) ClearRunAgentsResult() {
+	if _, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_RunAgentsResult); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *Request_Input_ToolCallResult) ClearStartRecording() {
+	if _, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_StartRecording); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *Request_Input_ToolCallResult) ClearStopRecording() {
+	if _, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_StopRecording); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *Request_Input_ToolCallResult) ClearNarrate() {
+	if _, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_Narrate); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *Request_Input_ToolCallResult) ClearWaitForEvents() {
+	if _, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_WaitForEvents); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
 const Request_Input_ToolCallResult_Result_not_set_case case_Request_Input_ToolCallResult_Result = 0
 const Request_Input_ToolCallResult_RunShellCommand_case case_Request_Input_ToolCallResult_Result = 2
 const Request_Input_ToolCallResult_ReadFiles_case case_Request_Input_ToolCallResult_Result = 3
@@ -3820,6 +4044,11 @@ const Request_Input_ToolCallResult_TransferShellCommandControlToUser_case case_R
 const Request_Input_ToolCallResult_AskUserQuestion_case case_Request_Input_ToolCallResult_Result = 31
 const Request_Input_ToolCallResult_StartAgentV2_case case_Request_Input_ToolCallResult_Result = 32
 const Request_Input_ToolCallResult_UploadFileArtifact_case case_Request_Input_ToolCallResult_Result = 33
+const Request_Input_ToolCallResult_RunAgentsResult_case case_Request_Input_ToolCallResult_Result = 34
+const Request_Input_ToolCallResult_StartRecording_case case_Request_Input_ToolCallResult_Result = 35
+const Request_Input_ToolCallResult_StopRecording_case case_Request_Input_ToolCallResult_Result = 36
+const Request_Input_ToolCallResult_Narrate_case case_Request_Input_ToolCallResult_Result = 37
+const Request_Input_ToolCallResult_WaitForEvents_case case_Request_Input_ToolCallResult_Result = 38
 
 func (x *Request_Input_ToolCallResult) WhichResult() case_Request_Input_ToolCallResult_Result {
 	if x == nil {
@@ -3888,6 +4117,16 @@ func (x *Request_Input_ToolCallResult) WhichResult() case_Request_Input_ToolCall
 		return Request_Input_ToolCallResult_StartAgentV2_case
 	case *request_Input_ToolCallResult_UploadFileArtifact:
 		return Request_Input_ToolCallResult_UploadFileArtifact_case
+	case *request_Input_ToolCallResult_RunAgentsResult:
+		return Request_Input_ToolCallResult_RunAgentsResult_case
+	case *request_Input_ToolCallResult_StartRecording:
+		return Request_Input_ToolCallResult_StartRecording_case
+	case *request_Input_ToolCallResult_StopRecording:
+		return Request_Input_ToolCallResult_StopRecording_case
+	case *request_Input_ToolCallResult_Narrate:
+		return Request_Input_ToolCallResult_Narrate_case
+	case *request_Input_ToolCallResult_WaitForEvents:
+		return Request_Input_ToolCallResult_WaitForEvents_case
 	default:
 		return Request_Input_ToolCallResult_Result_not_set_case
 	}
@@ -3929,6 +4168,11 @@ type Request_Input_ToolCallResult_builder struct {
 	AskUserQuestion                   *AskUserQuestionResult
 	StartAgentV2                      *StartAgentV2Result
 	UploadFileArtifact                *UploadFileArtifactResult
+	RunAgentsResult                   *RunAgentsResult
+	StartRecording                    *StartRecordingResult
+	StopRecording                     *StopRecordingResult
+	Narrate                           *NarrateResult
+	WaitForEvents                     *WaitForEventsResult
 	// -- end of xxx_hidden_Result
 }
 
@@ -4032,6 +4276,21 @@ func (b0 Request_Input_ToolCallResult_builder) Build() *Request_Input_ToolCallRe
 	}
 	if b.UploadFileArtifact != nil {
 		x.xxx_hidden_Result = &request_Input_ToolCallResult_UploadFileArtifact{b.UploadFileArtifact}
+	}
+	if b.RunAgentsResult != nil {
+		x.xxx_hidden_Result = &request_Input_ToolCallResult_RunAgentsResult{b.RunAgentsResult}
+	}
+	if b.StartRecording != nil {
+		x.xxx_hidden_Result = &request_Input_ToolCallResult_StartRecording{b.StartRecording}
+	}
+	if b.StopRecording != nil {
+		x.xxx_hidden_Result = &request_Input_ToolCallResult_StopRecording{b.StopRecording}
+	}
+	if b.Narrate != nil {
+		x.xxx_hidden_Result = &request_Input_ToolCallResult_Narrate{b.Narrate}
+	}
+	if b.WaitForEvents != nil {
+		x.xxx_hidden_Result = &request_Input_ToolCallResult_WaitForEvents{b.WaitForEvents}
 	}
 	return m0
 }
@@ -4174,6 +4433,26 @@ type request_Input_ToolCallResult_UploadFileArtifact struct {
 	UploadFileArtifact *UploadFileArtifactResult `protobuf:"bytes,33,opt,name=upload_file_artifact,json=uploadFileArtifact,oneof"`
 }
 
+type request_Input_ToolCallResult_RunAgentsResult struct {
+	RunAgentsResult *RunAgentsResult `protobuf:"bytes,34,opt,name=run_agents_result,json=runAgentsResult,oneof"`
+}
+
+type request_Input_ToolCallResult_StartRecording struct {
+	StartRecording *StartRecordingResult `protobuf:"bytes,35,opt,name=start_recording,json=startRecording,oneof"`
+}
+
+type request_Input_ToolCallResult_StopRecording struct {
+	StopRecording *StopRecordingResult `protobuf:"bytes,36,opt,name=stop_recording,json=stopRecording,oneof"`
+}
+
+type request_Input_ToolCallResult_Narrate struct {
+	Narrate *NarrateResult `protobuf:"bytes,37,opt,name=narrate,oneof"`
+}
+
+type request_Input_ToolCallResult_WaitForEvents struct {
+	WaitForEvents *WaitForEventsResult `protobuf:"bytes,38,opt,name=wait_for_events,json=waitForEvents,oneof"`
+}
+
 func (*request_Input_ToolCallResult_RunShellCommand) isRequest_Input_ToolCallResult_Result() {}
 
 func (*request_Input_ToolCallResult_ReadFiles) isRequest_Input_ToolCallResult_Result() {}
@@ -4237,6 +4516,16 @@ func (*request_Input_ToolCallResult_AskUserQuestion) isRequest_Input_ToolCallRes
 func (*request_Input_ToolCallResult_StartAgentV2) isRequest_Input_ToolCallResult_Result() {}
 
 func (*request_Input_ToolCallResult_UploadFileArtifact) isRequest_Input_ToolCallResult_Result() {}
+
+func (*request_Input_ToolCallResult_RunAgentsResult) isRequest_Input_ToolCallResult_Result() {}
+
+func (*request_Input_ToolCallResult_StartRecording) isRequest_Input_ToolCallResult_Result() {}
+
+func (*request_Input_ToolCallResult_StopRecording) isRequest_Input_ToolCallResult_Result() {}
+
+func (*request_Input_ToolCallResult_Narrate) isRequest_Input_ToolCallResult_Result() {}
+
+func (*request_Input_ToolCallResult_WaitForEvents) isRequest_Input_ToolCallResult_Result() {}
 
 // Canned responses correspond to hardcoded predefined responses from
 // Agent Mode e.g. the zero-state chip for "Install" has a predefined
@@ -7400,13 +7689,15 @@ func (b0 Request_Settings_ModelConfig_builder) Build() *Request_Settings_ModelCo
 }
 
 type Request_Settings_ApiKeys struct {
-	state                              protoimpl.MessageState                   `protogen:"opaque.v1"`
-	xxx_hidden_Anthropic               *string                                  `protobuf:"bytes,1,opt,name=anthropic"`
-	xxx_hidden_Openai                  *string                                  `protobuf:"bytes,2,opt,name=openai"`
-	xxx_hidden_Google                  *string                                  `protobuf:"bytes,3,opt,name=google"`
-	xxx_hidden_OpenRouter              *string                                  `protobuf:"bytes,4,opt,name=open_router,json=openRouter"`
-	xxx_hidden_AllowUseOfCognixCredits bool                                     `protobuf:"varint,5,opt,name=allow_use_of_cognix_credits,json=allowUseOfCognixCredits"`
-	xxx_hidden_AwsCredentials          *Request_Settings_ApiKeys_AWSCredentials `protobuf:"bytes,6,opt,name=aws_credentials,json=awsCredentials"`
+	state                              protoimpl.MessageState                           `protogen:"opaque.v1"`
+	xxx_hidden_Anthropic               *string                                          `protobuf:"bytes,1,opt,name=anthropic"`
+	xxx_hidden_Openai                  *string                                          `protobuf:"bytes,2,opt,name=openai"`
+	xxx_hidden_Google                  *string                                          `protobuf:"bytes,3,opt,name=google"`
+	xxx_hidden_OpenRouter              *string                                          `protobuf:"bytes,4,opt,name=open_router,json=openRouter"`
+	xxx_hidden_AllowUseOfCognixCredits bool                                             `protobuf:"varint,5,opt,name=allow_use_of_cognix_credits,json=allowUseOfCognixCredits"`
+	xxx_hidden_AwsCredentials          *Request_Settings_ApiKeys_AWSCredentials         `protobuf:"bytes,6,opt,name=aws_credentials,json=awsCredentials"`
+	xxx_hidden_GrokOauthAccessToken    *string                                          `protobuf:"bytes,7,opt,name=grok_oauth_access_token,json=grokOauthAccessToken"`
+	xxx_hidden_GoogleCloudCredentials  *Request_Settings_ApiKeys_GoogleCloudCredentials `protobuf:"bytes,8,opt,name=google_cloud_credentials,json=googleCloudCredentials"`
 	XXX_raceDetectHookData             protoimpl.RaceDetectHookData
 	XXX_presence                       [1]uint32
 	unknownFields                      protoimpl.UnknownFields
@@ -7492,33 +7783,59 @@ func (x *Request_Settings_ApiKeys) GetAwsCredentials() *Request_Settings_ApiKeys
 	return nil
 }
 
+func (x *Request_Settings_ApiKeys) GetGrokOauthAccessToken() string {
+	if x != nil {
+		if x.xxx_hidden_GrokOauthAccessToken != nil {
+			return *x.xxx_hidden_GrokOauthAccessToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Request_Settings_ApiKeys) GetGoogleCloudCredentials() *Request_Settings_ApiKeys_GoogleCloudCredentials {
+	if x != nil {
+		return x.xxx_hidden_GoogleCloudCredentials
+	}
+	return nil
+}
+
 func (x *Request_Settings_ApiKeys) SetAnthropic(v string) {
 	x.xxx_hidden_Anthropic = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 8)
 }
 
 func (x *Request_Settings_ApiKeys) SetOpenai(v string) {
 	x.xxx_hidden_Openai = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 8)
 }
 
 func (x *Request_Settings_ApiKeys) SetGoogle(v string) {
 	x.xxx_hidden_Google = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 8)
 }
 
 func (x *Request_Settings_ApiKeys) SetOpenRouter(v string) {
 	x.xxx_hidden_OpenRouter = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 8)
 }
 
 func (x *Request_Settings_ApiKeys) SetAllowUseOfCognixCredits(v bool) {
 	x.xxx_hidden_AllowUseOfCognixCredits = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 6)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 8)
 }
 
 func (x *Request_Settings_ApiKeys) SetAwsCredentials(v *Request_Settings_ApiKeys_AWSCredentials) {
 	x.xxx_hidden_AwsCredentials = v
+}
+
+func (x *Request_Settings_ApiKeys) SetGrokOauthAccessToken(v string) {
+	x.xxx_hidden_GrokOauthAccessToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 8)
+}
+
+func (x *Request_Settings_ApiKeys) SetGoogleCloudCredentials(v *Request_Settings_ApiKeys_GoogleCloudCredentials) {
+	x.xxx_hidden_GoogleCloudCredentials = v
 }
 
 func (x *Request_Settings_ApiKeys) HasAnthropic() bool {
@@ -7563,6 +7880,20 @@ func (x *Request_Settings_ApiKeys) HasAwsCredentials() bool {
 	return x.xxx_hidden_AwsCredentials != nil
 }
 
+func (x *Request_Settings_ApiKeys) HasGrokOauthAccessToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *Request_Settings_ApiKeys) HasGoogleCloudCredentials() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_GoogleCloudCredentials != nil
+}
+
 func (x *Request_Settings_ApiKeys) ClearAnthropic() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Anthropic = nil
@@ -7592,6 +7923,15 @@ func (x *Request_Settings_ApiKeys) ClearAwsCredentials() {
 	x.xxx_hidden_AwsCredentials = nil
 }
 
+func (x *Request_Settings_ApiKeys) ClearGrokOauthAccessToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_GrokOauthAccessToken = nil
+}
+
+func (x *Request_Settings_ApiKeys) ClearGoogleCloudCredentials() {
+	x.xxx_hidden_GoogleCloudCredentials = nil
+}
+
 type Request_Settings_ApiKeys_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -7603,7 +7943,9 @@ type Request_Settings_ApiKeys_builder struct {
 	// keys are provided.
 	AllowUseOfCognixCredits *bool
 	// Optional AWS credentials (e.g. for Bedrock).
-	AwsCredentials *Request_Settings_ApiKeys_AWSCredentials
+	AwsCredentials         *Request_Settings_ApiKeys_AWSCredentials
+	GrokOauthAccessToken   *string
+	GoogleCloudCredentials *Request_Settings_ApiKeys_GoogleCloudCredentials
 }
 
 func (b0 Request_Settings_ApiKeys_builder) Build() *Request_Settings_ApiKeys {
@@ -7611,26 +7953,90 @@ func (b0 Request_Settings_ApiKeys_builder) Build() *Request_Settings_ApiKeys {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Anthropic != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 8)
 		x.xxx_hidden_Anthropic = b.Anthropic
 	}
 	if b.Openai != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 8)
 		x.xxx_hidden_Openai = b.Openai
 	}
 	if b.Google != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 8)
 		x.xxx_hidden_Google = b.Google
 	}
 	if b.OpenRouter != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 8)
 		x.xxx_hidden_OpenRouter = b.OpenRouter
 	}
 	if b.AllowUseOfCognixCredits != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 6)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 8)
 		x.xxx_hidden_AllowUseOfCognixCredits = *b.AllowUseOfCognixCredits
 	}
 	x.xxx_hidden_AwsCredentials = b.AwsCredentials
+	if b.GrokOauthAccessToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 8)
+		x.xxx_hidden_GrokOauthAccessToken = b.GrokOauthAccessToken
+	}
+	x.xxx_hidden_GoogleCloudCredentials = b.GoogleCloudCredentials
+	return m0
+}
+
+type Request_Settings_CustomModelProviders struct {
+	state                protoimpl.MessageState                                        `protogen:"opaque.v1"`
+	xxx_hidden_Providers *[]*Request_Settings_CustomModelProviders_CustomModelProvider `protobuf:"bytes,1,rep,name=providers"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *Request_Settings_CustomModelProviders) Reset() {
+	*x = Request_Settings_CustomModelProviders{}
+	mi := &file_request_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Request_Settings_CustomModelProviders) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Request_Settings_CustomModelProviders) ProtoMessage() {}
+
+func (x *Request_Settings_CustomModelProviders) ProtoReflect() protoreflect.Message {
+	mi := &file_request_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Request_Settings_CustomModelProviders) GetProviders() []*Request_Settings_CustomModelProviders_CustomModelProvider {
+	if x != nil {
+		if x.xxx_hidden_Providers != nil {
+			return *x.xxx_hidden_Providers
+		}
+	}
+	return nil
+}
+
+func (x *Request_Settings_CustomModelProviders) SetProviders(v []*Request_Settings_CustomModelProviders_CustomModelProvider) {
+	x.xxx_hidden_Providers = &v
+}
+
+type Request_Settings_CustomModelProviders_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Providers []*Request_Settings_CustomModelProviders_CustomModelProvider
+}
+
+func (b0 Request_Settings_CustomModelProviders_builder) Build() *Request_Settings_CustomModelProviders {
+	m0 := &Request_Settings_CustomModelProviders{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Providers = &b.Providers
 	return m0
 }
 
@@ -7648,7 +8054,7 @@ type Request_Settings_ApiKeys_AWSCredentials struct {
 
 func (x *Request_Settings_ApiKeys_AWSCredentials) Reset() {
 	*x = Request_Settings_ApiKeys_AWSCredentials{}
-	mi := &file_request_proto_msgTypes[42]
+	mi := &file_request_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7660,7 +8066,7 @@ func (x *Request_Settings_ApiKeys_AWSCredentials) String() string {
 func (*Request_Settings_ApiKeys_AWSCredentials) ProtoMessage() {}
 
 func (x *Request_Settings_ApiKeys_AWSCredentials) ProtoReflect() protoreflect.Message {
-	mi := &file_request_proto_msgTypes[42]
+	mi := &file_request_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7811,6 +8217,387 @@ func (b0 Request_Settings_ApiKeys_AWSCredentials_builder) Build() *Request_Setti
 	return m0
 }
 
+type Request_Settings_ApiKeys_GoogleCloudCredentials struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_AccessToken *string                `protobuf:"bytes,1,opt,name=access_token,json=accessToken"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Request_Settings_ApiKeys_GoogleCloudCredentials) Reset() {
+	*x = Request_Settings_ApiKeys_GoogleCloudCredentials{}
+	mi := &file_request_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Request_Settings_ApiKeys_GoogleCloudCredentials) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Request_Settings_ApiKeys_GoogleCloudCredentials) ProtoMessage() {}
+
+func (x *Request_Settings_ApiKeys_GoogleCloudCredentials) ProtoReflect() protoreflect.Message {
+	mi := &file_request_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Request_Settings_ApiKeys_GoogleCloudCredentials) GetAccessToken() string {
+	if x != nil {
+		if x.xxx_hidden_AccessToken != nil {
+			return *x.xxx_hidden_AccessToken
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Request_Settings_ApiKeys_GoogleCloudCredentials) SetAccessToken(v string) {
+	x.xxx_hidden_AccessToken = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Request_Settings_ApiKeys_GoogleCloudCredentials) HasAccessToken() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Request_Settings_ApiKeys_GoogleCloudCredentials) ClearAccessToken() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_AccessToken = nil
+}
+
+type Request_Settings_ApiKeys_GoogleCloudCredentials_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	AccessToken *string
+}
+
+func (b0 Request_Settings_ApiKeys_GoogleCloudCredentials_builder) Build() *Request_Settings_ApiKeys_GoogleCloudCredentials {
+	m0 := &Request_Settings_ApiKeys_GoogleCloudCredentials{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.AccessToken != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_AccessToken = b.AccessToken
+	}
+	return m0
+}
+
+type Request_Settings_CustomModelProviders_CustomModelProvider struct {
+	state                  protoimpl.MessageState                                     `protogen:"opaque.v1"`
+	xxx_hidden_BaseUrl     *string                                                    `protobuf:"bytes,1,opt,name=base_url,json=baseUrl"`
+	xxx_hidden_ApiKey      *string                                                    `protobuf:"bytes,2,opt,name=api_key,json=apiKey"`
+	xxx_hidden_Schema      Request_Settings_CustomModelProviders_CustomEndpointSchema `protobuf:"varint,3,opt,name=schema,enum=cognix.multi_agent.v1.Request_Settings_CustomModelProviders_CustomEndpointSchema"`
+	xxx_hidden_Models      *[]*Request_Settings_CustomModelProviders_CustomModel      `protobuf:"bytes,4,rep,name=models"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) Reset() {
+	*x = Request_Settings_CustomModelProviders_CustomModelProvider{}
+	mi := &file_request_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Request_Settings_CustomModelProviders_CustomModelProvider) ProtoMessage() {}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) ProtoReflect() protoreflect.Message {
+	mi := &file_request_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) GetBaseUrl() string {
+	if x != nil {
+		if x.xxx_hidden_BaseUrl != nil {
+			return *x.xxx_hidden_BaseUrl
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) GetApiKey() string {
+	if x != nil {
+		if x.xxx_hidden_ApiKey != nil {
+			return *x.xxx_hidden_ApiKey
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) GetSchema() Request_Settings_CustomModelProviders_CustomEndpointSchema {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 2) {
+			return x.xxx_hidden_Schema
+		}
+	}
+	return Request_Settings_CustomModelProviders_OPENAI_CHAT_COMPLETIONS
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) GetModels() []*Request_Settings_CustomModelProviders_CustomModel {
+	if x != nil {
+		if x.xxx_hidden_Models != nil {
+			return *x.xxx_hidden_Models
+		}
+	}
+	return nil
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) SetBaseUrl(v string) {
+	x.xxx_hidden_BaseUrl = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) SetApiKey(v string) {
+	x.xxx_hidden_ApiKey = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) SetSchema(v Request_Settings_CustomModelProviders_CustomEndpointSchema) {
+	x.xxx_hidden_Schema = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) SetModels(v []*Request_Settings_CustomModelProviders_CustomModel) {
+	x.xxx_hidden_Models = &v
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) HasBaseUrl() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) HasApiKey() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) HasSchema() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) ClearBaseUrl() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_BaseUrl = nil
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) ClearApiKey() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_ApiKey = nil
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModelProvider) ClearSchema() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Schema = Request_Settings_CustomModelProviders_OPENAI_CHAT_COMPLETIONS
+}
+
+type Request_Settings_CustomModelProviders_CustomModelProvider_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	BaseUrl *string
+	ApiKey  *string
+	Schema  *Request_Settings_CustomModelProviders_CustomEndpointSchema
+	Models  []*Request_Settings_CustomModelProviders_CustomModel
+}
+
+func (b0 Request_Settings_CustomModelProviders_CustomModelProvider_builder) Build() *Request_Settings_CustomModelProviders_CustomModelProvider {
+	m0 := &Request_Settings_CustomModelProviders_CustomModelProvider{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.BaseUrl != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		x.xxx_hidden_BaseUrl = b.BaseUrl
+	}
+	if b.ApiKey != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_ApiKey = b.ApiKey
+	}
+	if b.Schema != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_Schema = *b.Schema
+	}
+	x.xxx_hidden_Models = &b.Models
+	return m0
+}
+
+type Request_Settings_CustomModelProviders_CustomModel struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Alias       *string                `protobuf:"bytes,2,opt,name=alias"`
+	xxx_hidden_ConfigKey   *string                `protobuf:"bytes,3,opt,name=config_key,json=configKey"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) Reset() {
+	*x = Request_Settings_CustomModelProviders_CustomModel{}
+	mi := &file_request_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Request_Settings_CustomModelProviders_CustomModel) ProtoMessage() {}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) ProtoReflect() protoreflect.Message {
+	mi := &file_request_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) GetAlias() string {
+	if x != nil {
+		if x.xxx_hidden_Alias != nil {
+			return *x.xxx_hidden_Alias
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) GetConfigKey() string {
+	if x != nil {
+		if x.xxx_hidden_ConfigKey != nil {
+			return *x.xxx_hidden_ConfigKey
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) SetAlias(v string) {
+	x.xxx_hidden_Alias = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) SetConfigKey(v string) {
+	x.xxx_hidden_ConfigKey = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) HasAlias() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) HasConfigKey() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) ClearAlias() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Alias = nil
+}
+
+func (x *Request_Settings_CustomModelProviders_CustomModel) ClearConfigKey() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_ConfigKey = nil
+}
+
+type Request_Settings_CustomModelProviders_CustomModel_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Name      *string
+	Alias     *string
+	ConfigKey *string
+}
+
+func (b0 Request_Settings_CustomModelProviders_CustomModel_builder) Build() *Request_Settings_CustomModelProviders_CustomModel {
+	m0 := &Request_Settings_CustomModelProviders_CustomModel{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.Alias != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_Alias = b.Alias
+	}
+	if b.ConfigKey != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_ConfigKey = b.ConfigKey
+	}
+	return m0
+}
+
 type Request_MCPContext_MCPResource struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Uri         *string                `protobuf:"bytes,1,opt,name=uri"`
@@ -7825,7 +8612,7 @@ type Request_MCPContext_MCPResource struct {
 
 func (x *Request_MCPContext_MCPResource) Reset() {
 	*x = Request_MCPContext_MCPResource{}
-	mi := &file_request_proto_msgTypes[43]
+	mi := &file_request_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7837,7 +8624,7 @@ func (x *Request_MCPContext_MCPResource) String() string {
 func (*Request_MCPContext_MCPResource) ProtoMessage() {}
 
 func (x *Request_MCPContext_MCPResource) ProtoReflect() protoreflect.Message {
-	mi := &file_request_proto_msgTypes[43]
+	mi := &file_request_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8001,7 +8788,7 @@ type Request_MCPContext_MCPTool struct {
 
 func (x *Request_MCPContext_MCPTool) Reset() {
 	*x = Request_MCPContext_MCPTool{}
-	mi := &file_request_proto_msgTypes[44]
+	mi := &file_request_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8013,7 +8800,7 @@ func (x *Request_MCPContext_MCPTool) String() string {
 func (*Request_MCPContext_MCPTool) ProtoMessage() {}
 
 func (x *Request_MCPContext_MCPTool) ProtoReflect() protoreflect.Message {
-	mi := &file_request_proto_msgTypes[44]
+	mi := &file_request_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8141,7 +8928,7 @@ type Request_MCPContext_MCPServer struct {
 
 func (x *Request_MCPContext_MCPServer) Reset() {
 	*x = Request_MCPContext_MCPServer{}
-	mi := &file_request_proto_msgTypes[45]
+	mi := &file_request_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8153,7 +8940,7 @@ func (x *Request_MCPContext_MCPServer) String() string {
 func (*Request_MCPContext_MCPServer) ProtoMessage() {}
 
 func (x *Request_MCPContext_MCPServer) ProtoReflect() protoreflect.Message {
-	mi := &file_request_proto_msgTypes[45]
+	mi := &file_request_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8312,7 +9099,7 @@ var File_request_proto protoreflect.FileDescriptor
 const file_request_proto_rawDesc = "" +
 	"\n" +
 	"\rrequest.proto\x12\x15cognix.multi_agent.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a!google/protobuf/go_features.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13input_context.proto\x1a\x10attachment.proto\x1a\x12file_content.proto\x1a\roptions.proto\x1a\x11suggestions.proto\x1a\n" +
-	"task.proto\x1a\vskill.proto\"\xdaj\n" +
+	"task.proto\x1a\vskill.proto\"\xd5u\n" +
 	"\aRequest\x12M\n" +
 	"\ftask_context\x18\x01 \x01(\v2*.cognix.multi_agent.v1.Request.TaskContextR\vtaskContext\x12:\n" +
 	"\x05input\x18\x02 \x01(\v2$.cognix.multi_agent.v1.Request.InputR\x05input\x12C\n" +
@@ -8322,7 +9109,7 @@ const file_request_proto_rawDesc = "" +
 	"\vmcp_context\x18\x06 \x01(\v2).cognix.multi_agent.v1.Request.MCPContextR\n" +
 	"mcpContext\x1aV\n" +
 	"\vTaskContext\x121\n" +
-	"\x05tasks\x18\x01 \x03(\v2\x1b.cognix.multi_agent.v1.TaskR\x05tasksJ\x04\b\x02\x10\x03R\x0eactive_task_id\x1a\xcfI\n" +
+	"\x05tasks\x18\x01 \x03(\v2\x1b.cognix.multi_agent.v1.TaskR\x05tasksJ\x04\b\x02\x10\x03R\x0eactive_task_id\x1a\xeaL\n" +
 	"\x05Input\x12=\n" +
 	"\acontext\x18\x01 \x01(\v2#.cognix.multi_agent.v1.InputContextR\acontext\x12R\n" +
 	"\vuser_inputs\x18\x06 \x01(\v2/.cognix.multi_agent.v1.Request.Input.UserInputsH\x00R\n" +
@@ -8383,7 +9170,7 @@ const file_request_proto_rawDesc = "" +
 	"\x10EventsFromAgents\x12D\n" +
 	"\fagent_events\x18\x01 \x03(\v2!.cognix.multi_agent.v1.AgentEventR\vagentEvents\x1aj\n" +
 	"\x1cPassiveSuggestionResultInput\x12J\n" +
-	"\x06result\x18\x01 \x01(\v22.cognix.multi_agent.v1.PassiveSuggestionResultTypeR\x06result\x1a\xe0\x16\n" +
+	"\x06result\x18\x01 \x01(\v22.cognix.multi_agent.v1.PassiveSuggestionResultTypeR\x06result\x1a\xfb\x19\n" +
 	"\x0eToolCallResult\x12 \n" +
 	"\ftool_call_id\x18\x01 \x01(\tR\n" +
 	"toolCallId\x12Z\n" +
@@ -8421,7 +9208,12 @@ const file_request_proto_rawDesc = "" +
 	"&transfer_shell_command_control_to_user\x18\x1e \x01(\v2>.cognix.multi_agent.v1.TransferShellCommandControlToUserResultH\x00R!transferShellCommandControlToUser\x12Z\n" +
 	"\x11ask_user_question\x18\x1f \x01(\v2,.cognix.multi_agent.v1.AskUserQuestionResultH\x00R\x0faskUserQuestion\x12Q\n" +
 	"\x0estart_agent_v2\x18  \x01(\v2).cognix.multi_agent.v1.StartAgentV2ResultH\x00R\fstartAgentV2\x12c\n" +
-	"\x14upload_file_artifact\x18! \x01(\v2/.cognix.multi_agent.v1.UploadFileArtifactResultH\x00R\x12uploadFileArtifactB\b\n" +
+	"\x14upload_file_artifact\x18! \x01(\v2/.cognix.multi_agent.v1.UploadFileArtifactResultH\x00R\x12uploadFileArtifact\x12T\n" +
+	"\x11run_agents_result\x18\" \x01(\v2&.cognix.multi_agent.v1.RunAgentsResultH\x00R\x0frunAgentsResult\x12V\n" +
+	"\x0fstart_recording\x18# \x01(\v2+.cognix.multi_agent.v1.StartRecordingResultH\x00R\x0estartRecording\x12S\n" +
+	"\x0estop_recording\x18$ \x01(\v2*.cognix.multi_agent.v1.StopRecordingResultH\x00R\rstopRecording\x12@\n" +
+	"\anarrate\x18% \x01(\v2$.cognix.multi_agent.v1.NarrateResultH\x00R\anarrate\x12T\n" +
+	"\x0fwait_for_events\x18& \x01(\v2*.cognix.multi_agent.v1.WaitForEventsResultH\x00R\rwaitForEventsB\b\n" +
 	"\x06resultJ\x04\b\n" +
 	"\x10\vR\x06refine\x1a\xd8\x06\n" +
 	"\x17QueryWithCannedResponse\x12\x14\n" +
@@ -8495,7 +9287,7 @@ const file_request_proto_rawDesc = "" +
 	"agent_name\x18\x06 \x01(\tB\x04\x80\xb5\x18\x01R\tagentName\x1aR\n" +
 	"\fLoggingEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
-	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01\x1a\xc0\x13\n" +
+	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01\x1a\xa0\x1b\n" +
 	"\bSettings\x12V\n" +
 	"\fmodel_config\x18\x01 \x01(\v23.cognix.multi_agent.v1.Request.Settings.ModelConfigR\vmodelConfig\x12#\n" +
 	"\rrules_enabled\x18\x02 \x01(\bR\frulesEnabled\x12A\n" +
@@ -8524,14 +9316,15 @@ const file_request_proto_rawDesc = "" +
 	".supports_summarization_via_message_replacement\x18\x18 \x01(\bR*supportsSummarizationViaMessageReplacement\x126\n" +
 	"\x17supports_bundled_skills\x18\x19 \x01(\bR\x15supportsBundledSkills\x126\n" +
 	"\x17supports_research_agent\x18\x1a \x01(\bR\x15supportsResearchAgent\x12:\n" +
-	"\x19supports_orchestration_v2\x18\x1b \x01(\bR\x17supportsOrchestrationV2\x1a\xea\x01\n" +
+	"\x19supports_orchestration_v2\x18\x1b \x01(\bR\x17supportsOrchestrationV2\x12r\n" +
+	"\x16custom_model_providers\x18\x1c \x01(\v2<.cognix.multi_agent.v1.Request.Settings.CustomModelProvidersR\x14customModelProviders\x1a\xea\x01\n" +
 	"\vModelConfig\x12\x12\n" +
 	"\x04base\x18\x01 \x01(\tR\x04base\x12\x1e\n" +
 	"\bplanning\x18\x02 \x01(\tB\x02\x18\x01R\bplanning\x12\x16\n" +
 	"\x06coding\x18\x03 \x01(\tR\x06coding\x12\x1b\n" +
 	"\tcli_agent\x18\x04 \x01(\tR\bcliAgent\x12,\n" +
 	"\x12computer_use_agent\x18\x05 \x01(\tR\x10computerUseAgent\x12D\n" +
-	"\x1fbase_model_context_window_limit\x18\x06 \x01(\x05R\x1bbaseModelContextWindowLimit\x1a\xd7\x03\n" +
+	"\x1fbase_model_context_window_limit\x18\x06 \x01(\x05R\x1bbaseModelContextWindowLimit\x1a\xda\x05\n" +
 	"\aApiKeys\x12\"\n" +
 	"\tanthropic\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\tanthropic\x12\x1c\n" +
 	"\x06openai\x18\x02 \x01(\tB\x04\x80\xb5\x18\x01R\x06openai\x12\x1c\n" +
@@ -8539,14 +9332,34 @@ const file_request_proto_rawDesc = "" +
 	"\vopen_router\x18\x04 \x01(\tB\x04\x80\xb5\x18\x01R\n" +
 	"openRouter\x12<\n" +
 	"\x1ballow_use_of_cognix_credits\x18\x05 \x01(\bR\x17allowUseOfCognixCredits\x12g\n" +
-	"\x0faws_credentials\x18\x06 \x01(\v2>.cognix.multi_agent.v1.Request.Settings.ApiKeys.AWSCredentialsR\x0eawsCredentials\x1a\x9d\x01\n" +
+	"\x0faws_credentials\x18\x06 \x01(\v2>.cognix.multi_agent.v1.Request.Settings.ApiKeys.AWSCredentialsR\x0eawsCredentials\x12;\n" +
+	"\x17grok_oauth_access_token\x18\a \x01(\tB\x04\x80\xb5\x18\x01R\x14grokOauthAccessToken\x12\x80\x01\n" +
+	"\x18google_cloud_credentials\x18\b \x01(\v2F.cognix.multi_agent.v1.Request.Settings.ApiKeys.GoogleCloudCredentialsR\x16googleCloudCredentials\x1a\x9d\x01\n" +
 	"\x0eAWSCredentials\x12#\n" +
 	"\n" +
 	"access_key\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\taccessKey\x12#\n" +
 	"\n" +
 	"secret_key\x18\x02 \x01(\tB\x04\x80\xb5\x18\x01R\tsecretKey\x12)\n" +
 	"\rsession_token\x18\x03 \x01(\tB\x04\x80\xb5\x18\x01R\fsessionToken\x12\x16\n" +
-	"\x06region\x18\x04 \x01(\tR\x06region\x1a\x90\x06\n" +
+	"\x06region\x18\x04 \x01(\tR\x06region\x1aA\n" +
+	"\x16GoogleCloudCredentials\x12'\n" +
+	"\faccess_token\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\vaccessToken\x1a\xe6\x04\n" +
+	"\x14CustomModelProviders\x12n\n" +
+	"\tproviders\x18\x01 \x03(\v2P.cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProviderR\tproviders\x1a\xa2\x02\n" +
+	"\x13CustomModelProvider\x12\x1f\n" +
+	"\bbase_url\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\abaseUrl\x12\x1d\n" +
+	"\aapi_key\x18\x02 \x01(\tB\x04\x80\xb5\x18\x01R\x06apiKey\x12i\n" +
+	"\x06schema\x18\x03 \x01(\x0e2Q.cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomEndpointSchemaR\x06schema\x12`\n" +
+	"\x06models\x18\x04 \x03(\v2H.cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelR\x06models\x1aV\n" +
+	"\vCustomModel\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
+	"\x05alias\x18\x02 \x01(\tR\x05alias\x12\x1d\n" +
+	"\n" +
+	"config_key\x18\x03 \x01(\tR\tconfigKey\"a\n" +
+	"\x14CustomEndpointSchema\x12\x1b\n" +
+	"\x17OPENAI_CHAT_COMPLETIONS\x10\x00\x12\x14\n" +
+	"\x10OPENAI_RESPONSES\x10\x01\x12\x16\n" +
+	"\x12ANTHROPIC_MESSAGES\x10\x02\x1a\x90\x06\n" +
 	"\n" +
 	"MCPContext\x12W\n" +
 	"\tresources\x18\x01 \x03(\v25.cognix.multi_agent.v1.Request.MCPContext.MCPResourceB\x02\x18\x01R\tresources\x12K\n" +
@@ -8575,218 +9388,238 @@ const file_request_proto_rawDesc = "" +
 	"\x04NONE\x10\x00\x12\v\n" +
 	"\aSANDBOX\x10\x01BKZAgithub.com/nrelab/cognix-proto-apis/apis/multi_agent/v1/gen/go;v1\x92\x03\x05\xd2>\x02\x10\x03b\beditionsp\xe8\a"
 
-var file_request_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_request_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
+var file_request_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_request_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
 var file_request_proto_goTypes = []any{
-	(AutonomyLevel)(0),                                                          // 0: cognix.multi_agent.v1.AutonomyLevel
-	(IsolationLevel)(0),                                                         // 1: cognix.multi_agent.v1.IsolationLevel
-	(*Request)(nil),                                                             // 2: cognix.multi_agent.v1.Request
-	(*Request_TaskContext)(nil),                                                 // 3: cognix.multi_agent.v1.Request.TaskContext
-	(*Request_Input)(nil),                                                       // 4: cognix.multi_agent.v1.Request.Input
-	(*Request_Metadata)(nil),                                                    // 5: cognix.multi_agent.v1.Request.Metadata
-	(*Request_Settings)(nil),                                                    // 6: cognix.multi_agent.v1.Request.Settings
-	(*Request_MCPContext)(nil),                                                  // 7: cognix.multi_agent.v1.Request.MCPContext
-	(*Request_Input_UserQuery)(nil),                                             // 8: cognix.multi_agent.v1.Request.Input.UserQuery
-	(*Request_Input_CLIAgentUserQuery)(nil),                                     // 9: cognix.multi_agent.v1.Request.Input.CLIAgentUserQuery
-	(*Request_Input_UserInputs)(nil),                                            // 10: cognix.multi_agent.v1.Request.Input.UserInputs
-	(*Request_Input_ToolCallResult)(nil),                                        // 11: cognix.multi_agent.v1.Request.Input.ToolCallResult
-	(*Request_Input_QueryWithCannedResponse)(nil),                               // 12: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse
-	(*Request_Input_AutoCodeDiffQuery)(nil),                                     // 13: cognix.multi_agent.v1.Request.Input.AutoCodeDiffQuery
-	(*Request_Input_ResumeConversation)(nil),                                    // 14: cognix.multi_agent.v1.Request.Input.ResumeConversation
-	(*Request_Input_InitProjectRules)(nil),                                      // 15: cognix.multi_agent.v1.Request.Input.InitProjectRules
-	(*Request_Input_CreateNewProject)(nil),                                      // 16: cognix.multi_agent.v1.Request.Input.CreateNewProject
-	(*Request_Input_CloneRepository)(nil),                                       // 17: cognix.multi_agent.v1.Request.Input.CloneRepository
-	(*Request_Input_CreateEnvironment)(nil),                                     // 18: cognix.multi_agent.v1.Request.Input.CreateEnvironment
-	(*Request_Input_GeneratePassiveSuggestions)(nil),                            // 19: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions
-	(*Request_Input_OnShellCommandCompletion)(nil),                              // 20: cognix.multi_agent.v1.Request.Input.OnShellCommandCompletion
-	(*Request_Input_CodeReview)(nil),                                            // 21: cognix.multi_agent.v1.Request.Input.CodeReview
-	(*Request_Input_FetchReviewComments)(nil),                                   // 22: cognix.multi_agent.v1.Request.Input.FetchReviewComments
-	(*Request_Input_SummarizeConversation)(nil),                                 // 23: cognix.multi_agent.v1.Request.Input.SummarizeConversation
-	(*Request_Input_StartFromAmbientRunPrompt)(nil),                             // 24: cognix.multi_agent.v1.Request.Input.StartFromAmbientRunPrompt
-	(*Request_Input_InvokeSkill)(nil),                                           // 25: cognix.multi_agent.v1.Request.Input.InvokeSkill
-	nil,                                                                         // 26: cognix.multi_agent.v1.Request.Input.UserQuery.ReferencedAttachmentsEntry
-	(*Request_Input_UserInputs_UserInput)(nil),                                  // 27: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput
-	(*Request_Input_UserInputs_MessagesReceivedFromAgents)(nil),                 // 28: cognix.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents
-	(*Request_Input_UserInputs_EventsFromAgents)(nil),                           // 29: cognix.multi_agent.v1.Request.Input.UserInputs.EventsFromAgents
-	(*Request_Input_UserInputs_PassiveSuggestionResultInput)(nil),               // 30: cognix.multi_agent.v1.Request.Input.UserInputs.PassiveSuggestionResultInput
-	(*Request_Input_UserInputs_MessagesReceivedFromAgents_ReceivedMessage)(nil), // 31: cognix.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents.ReceivedMessage
-	(*Request_Input_QueryWithCannedResponse_Install)(nil),                       // 32: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Install
-	(*Request_Input_QueryWithCannedResponse_Code)(nil),                          // 33: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Code
-	(*Request_Input_QueryWithCannedResponse_Deploy)(nil),                        // 34: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Deploy
-	(*Request_Input_QueryWithCannedResponse_SomethingElse)(nil),                 // 35: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.SomethingElse
-	(*Request_Input_QueryWithCannedResponse_CustomOnboardingRequest)(nil),       // 36: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.CustomOnboardingRequest
-	(*Request_Input_QueryWithCannedResponse_AgenticOnboardingKickoff)(nil),      // 37: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.AgenticOnboardingKickoff
-	(*Request_Input_GeneratePassiveSuggestions_ShellCommandCompleted)(nil),      // 38: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted
-	(*Request_Input_GeneratePassiveSuggestions_AgentResponseCompleted)(nil),     // 39: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.AgentResponseCompleted
-	(*Request_Input_CodeReview_InitialReviewComments)(nil),                      // 40: cognix.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments
-	nil,                                  // 41: cognix.multi_agent.v1.Request.Metadata.LoggingEntry
-	(*Request_Settings_ModelConfig)(nil), // 42: cognix.multi_agent.v1.Request.Settings.ModelConfig
-	(*Request_Settings_ApiKeys)(nil),     // 43: cognix.multi_agent.v1.Request.Settings.ApiKeys
-	(*Request_Settings_ApiKeys_AWSCredentials)(nil), // 44: cognix.multi_agent.v1.Request.Settings.ApiKeys.AWSCredentials
-	(*Request_MCPContext_MCPResource)(nil),          // 45: cognix.multi_agent.v1.Request.MCPContext.MCPResource
-	(*Request_MCPContext_MCPTool)(nil),              // 46: cognix.multi_agent.v1.Request.MCPContext.MCPTool
-	(*Request_MCPContext_MCPServer)(nil),            // 47: cognix.multi_agent.v1.Request.MCPContext.MCPServer
-	(*Suggestions)(nil),                             // 48: cognix.multi_agent.v1.Suggestions
-	(*Task)(nil),                                    // 49: cognix.multi_agent.v1.Task
-	(*InputContext)(nil),                            // 50: cognix.multi_agent.v1.InputContext
-	(ToolType)(0),                                   // 51: cognix.multi_agent.v1.ToolType
-	(*UserQueryMode)(nil),                           // 52: cognix.multi_agent.v1.UserQueryMode
-	(AgentType)(0),                                  // 53: cognix.multi_agent.v1.AgentType
-	(*RunningShellCommand)(nil),                     // 54: cognix.multi_agent.v1.RunningShellCommand
-	(*RunShellCommandResult)(nil),                   // 55: cognix.multi_agent.v1.RunShellCommandResult
-	(*ReadFilesResult)(nil),                         // 56: cognix.multi_agent.v1.ReadFilesResult
-	(*SearchCodebaseResult)(nil),                    // 57: cognix.multi_agent.v1.SearchCodebaseResult
-	(*ApplyFileDiffsResult)(nil),                    // 58: cognix.multi_agent.v1.ApplyFileDiffsResult
-	(*SuggestPlanResult)(nil),                       // 59: cognix.multi_agent.v1.SuggestPlanResult
-	(*SuggestCreatePlanResult)(nil),                 // 60: cognix.multi_agent.v1.SuggestCreatePlanResult
-	(*GrepResult)(nil),                              // 61: cognix.multi_agent.v1.GrepResult
-	(*FileGlobResult)(nil),                          // 62: cognix.multi_agent.v1.FileGlobResult
-	(*ReadMCPResourceResult)(nil),                   // 63: cognix.multi_agent.v1.ReadMCPResourceResult
-	(*CallMCPToolResult)(nil),                       // 64: cognix.multi_agent.v1.CallMCPToolResult
-	(*WriteToLongRunningShellCommandResult)(nil),    // 65: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult
-	(*SuggestNewConversationResult)(nil),            // 66: cognix.multi_agent.v1.SuggestNewConversationResult
-	(*FileGlobV2Result)(nil),                        // 67: cognix.multi_agent.v1.FileGlobV2Result
-	(*SuggestPromptResult)(nil),                     // 68: cognix.multi_agent.v1.SuggestPromptResult
-	(*OpenCodeReviewResult)(nil),                    // 69: cognix.multi_agent.v1.OpenCodeReviewResult
-	(*InitProjectResult)(nil),                       // 70: cognix.multi_agent.v1.InitProjectResult
-	(*ReadDocumentsResult)(nil),                     // 71: cognix.multi_agent.v1.ReadDocumentsResult
-	(*EditDocumentsResult)(nil),                     // 72: cognix.multi_agent.v1.EditDocumentsResult
-	(*CreateDocumentsResult)(nil),                   // 73: cognix.multi_agent.v1.CreateDocumentsResult
-	(*ReadShellCommandOutputResult)(nil),            // 74: cognix.multi_agent.v1.ReadShellCommandOutputResult
-	(*UseComputerResult)(nil),                       // 75: cognix.multi_agent.v1.UseComputerResult
-	(*InsertReviewCommentsResult)(nil),              // 76: cognix.multi_agent.v1.InsertReviewCommentsResult
-	(*RequestComputerUseResult)(nil),                // 77: cognix.multi_agent.v1.RequestComputerUseResult
-	(*ReadSkillResult)(nil),                         // 78: cognix.multi_agent.v1.ReadSkillResult
-	(*FetchConversationResult)(nil),                 // 79: cognix.multi_agent.v1.FetchConversationResult
-	(*StartAgentResult)(nil),                        // 80: cognix.multi_agent.v1.StartAgentResult
-	(*SendMessageToAgentResult)(nil),                // 81: cognix.multi_agent.v1.SendMessageToAgentResult
-	(*TransferShellCommandControlToUserResult)(nil), // 82: cognix.multi_agent.v1.TransferShellCommandControlToUserResult
-	(*AskUserQuestionResult)(nil),                   // 83: cognix.multi_agent.v1.AskUserQuestionResult
-	(*StartAgentV2Result)(nil),                      // 84: cognix.multi_agent.v1.StartAgentV2Result
-	(*UploadFileArtifactResult)(nil),                // 85: cognix.multi_agent.v1.UploadFileArtifactResult
-	(*Attachment)(nil),                              // 86: cognix.multi_agent.v1.Attachment
-	(*emptypb.Empty)(nil),                           // 87: google.protobuf.Empty
-	(*Skill)(nil),                                   // 88: cognix.multi_agent.v1.Skill
-	(*AgentEvent)(nil),                              // 89: cognix.multi_agent.v1.AgentEvent
-	(*PassiveSuggestionResultType)(nil),             // 90: cognix.multi_agent.v1.PassiveSuggestionResultType
-	(*ExecutedShellCommand)(nil),                    // 91: cognix.multi_agent.v1.ExecutedShellCommand
-	(*AnyFileContent)(nil),                          // 92: cognix.multi_agent.v1.AnyFileContent
-	(*ReviewComment)(nil),                           // 93: cognix.multi_agent.v1.ReviewComment
-	(*DiffSet)(nil),                                 // 94: cognix.multi_agent.v1.DiffSet
-	(*structpb.Value)(nil),                          // 95: google.protobuf.Value
-	(*structpb.Struct)(nil),                         // 96: google.protobuf.Struct
+	(AutonomyLevel)(0),  // 0: cognix.multi_agent.v1.AutonomyLevel
+	(IsolationLevel)(0), // 1: cognix.multi_agent.v1.IsolationLevel
+	(Request_Settings_CustomModelProviders_CustomEndpointSchema)(0), // 2: cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomEndpointSchema
+	(*Request)(nil),                                                             // 3: cognix.multi_agent.v1.Request
+	(*Request_TaskContext)(nil),                                                 // 4: cognix.multi_agent.v1.Request.TaskContext
+	(*Request_Input)(nil),                                                       // 5: cognix.multi_agent.v1.Request.Input
+	(*Request_Metadata)(nil),                                                    // 6: cognix.multi_agent.v1.Request.Metadata
+	(*Request_Settings)(nil),                                                    // 7: cognix.multi_agent.v1.Request.Settings
+	(*Request_MCPContext)(nil),                                                  // 8: cognix.multi_agent.v1.Request.MCPContext
+	(*Request_Input_UserQuery)(nil),                                             // 9: cognix.multi_agent.v1.Request.Input.UserQuery
+	(*Request_Input_CLIAgentUserQuery)(nil),                                     // 10: cognix.multi_agent.v1.Request.Input.CLIAgentUserQuery
+	(*Request_Input_UserInputs)(nil),                                            // 11: cognix.multi_agent.v1.Request.Input.UserInputs
+	(*Request_Input_ToolCallResult)(nil),                                        // 12: cognix.multi_agent.v1.Request.Input.ToolCallResult
+	(*Request_Input_QueryWithCannedResponse)(nil),                               // 13: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse
+	(*Request_Input_AutoCodeDiffQuery)(nil),                                     // 14: cognix.multi_agent.v1.Request.Input.AutoCodeDiffQuery
+	(*Request_Input_ResumeConversation)(nil),                                    // 15: cognix.multi_agent.v1.Request.Input.ResumeConversation
+	(*Request_Input_InitProjectRules)(nil),                                      // 16: cognix.multi_agent.v1.Request.Input.InitProjectRules
+	(*Request_Input_CreateNewProject)(nil),                                      // 17: cognix.multi_agent.v1.Request.Input.CreateNewProject
+	(*Request_Input_CloneRepository)(nil),                                       // 18: cognix.multi_agent.v1.Request.Input.CloneRepository
+	(*Request_Input_CreateEnvironment)(nil),                                     // 19: cognix.multi_agent.v1.Request.Input.CreateEnvironment
+	(*Request_Input_GeneratePassiveSuggestions)(nil),                            // 20: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions
+	(*Request_Input_OnShellCommandCompletion)(nil),                              // 21: cognix.multi_agent.v1.Request.Input.OnShellCommandCompletion
+	(*Request_Input_CodeReview)(nil),                                            // 22: cognix.multi_agent.v1.Request.Input.CodeReview
+	(*Request_Input_FetchReviewComments)(nil),                                   // 23: cognix.multi_agent.v1.Request.Input.FetchReviewComments
+	(*Request_Input_SummarizeConversation)(nil),                                 // 24: cognix.multi_agent.v1.Request.Input.SummarizeConversation
+	(*Request_Input_StartFromAmbientRunPrompt)(nil),                             // 25: cognix.multi_agent.v1.Request.Input.StartFromAmbientRunPrompt
+	(*Request_Input_InvokeSkill)(nil),                                           // 26: cognix.multi_agent.v1.Request.Input.InvokeSkill
+	nil,                                                                         // 27: cognix.multi_agent.v1.Request.Input.UserQuery.ReferencedAttachmentsEntry
+	(*Request_Input_UserInputs_UserInput)(nil),                                  // 28: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput
+	(*Request_Input_UserInputs_MessagesReceivedFromAgents)(nil),                 // 29: cognix.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents
+	(*Request_Input_UserInputs_EventsFromAgents)(nil),                           // 30: cognix.multi_agent.v1.Request.Input.UserInputs.EventsFromAgents
+	(*Request_Input_UserInputs_PassiveSuggestionResultInput)(nil),               // 31: cognix.multi_agent.v1.Request.Input.UserInputs.PassiveSuggestionResultInput
+	(*Request_Input_UserInputs_MessagesReceivedFromAgents_ReceivedMessage)(nil), // 32: cognix.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents.ReceivedMessage
+	(*Request_Input_QueryWithCannedResponse_Install)(nil),                       // 33: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Install
+	(*Request_Input_QueryWithCannedResponse_Code)(nil),                          // 34: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Code
+	(*Request_Input_QueryWithCannedResponse_Deploy)(nil),                        // 35: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Deploy
+	(*Request_Input_QueryWithCannedResponse_SomethingElse)(nil),                 // 36: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.SomethingElse
+	(*Request_Input_QueryWithCannedResponse_CustomOnboardingRequest)(nil),       // 37: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.CustomOnboardingRequest
+	(*Request_Input_QueryWithCannedResponse_AgenticOnboardingKickoff)(nil),      // 38: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.AgenticOnboardingKickoff
+	(*Request_Input_GeneratePassiveSuggestions_ShellCommandCompleted)(nil),      // 39: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted
+	(*Request_Input_GeneratePassiveSuggestions_AgentResponseCompleted)(nil),     // 40: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.AgentResponseCompleted
+	(*Request_Input_CodeReview_InitialReviewComments)(nil),                      // 41: cognix.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments
+	nil,                                  // 42: cognix.multi_agent.v1.Request.Metadata.LoggingEntry
+	(*Request_Settings_ModelConfig)(nil), // 43: cognix.multi_agent.v1.Request.Settings.ModelConfig
+	(*Request_Settings_ApiKeys)(nil),     // 44: cognix.multi_agent.v1.Request.Settings.ApiKeys
+	(*Request_Settings_CustomModelProviders)(nil),                     // 45: cognix.multi_agent.v1.Request.Settings.CustomModelProviders
+	(*Request_Settings_ApiKeys_AWSCredentials)(nil),                   // 46: cognix.multi_agent.v1.Request.Settings.ApiKeys.AWSCredentials
+	(*Request_Settings_ApiKeys_GoogleCloudCredentials)(nil),           // 47: cognix.multi_agent.v1.Request.Settings.ApiKeys.GoogleCloudCredentials
+	(*Request_Settings_CustomModelProviders_CustomModelProvider)(nil), // 48: cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProvider
+	(*Request_Settings_CustomModelProviders_CustomModel)(nil),         // 49: cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModel
+	(*Request_MCPContext_MCPResource)(nil),                            // 50: cognix.multi_agent.v1.Request.MCPContext.MCPResource
+	(*Request_MCPContext_MCPTool)(nil),                                // 51: cognix.multi_agent.v1.Request.MCPContext.MCPTool
+	(*Request_MCPContext_MCPServer)(nil),                              // 52: cognix.multi_agent.v1.Request.MCPContext.MCPServer
+	(*Suggestions)(nil),                                               // 53: cognix.multi_agent.v1.Suggestions
+	(*Task)(nil),                                                      // 54: cognix.multi_agent.v1.Task
+	(*InputContext)(nil),                                              // 55: cognix.multi_agent.v1.InputContext
+	(ToolType)(0),                                                     // 56: cognix.multi_agent.v1.ToolType
+	(*UserQueryMode)(nil),                                             // 57: cognix.multi_agent.v1.UserQueryMode
+	(AgentType)(0),                                                    // 58: cognix.multi_agent.v1.AgentType
+	(*RunningShellCommand)(nil),                                       // 59: cognix.multi_agent.v1.RunningShellCommand
+	(*RunShellCommandResult)(nil),                                     // 60: cognix.multi_agent.v1.RunShellCommandResult
+	(*ReadFilesResult)(nil),                                           // 61: cognix.multi_agent.v1.ReadFilesResult
+	(*SearchCodebaseResult)(nil),                                      // 62: cognix.multi_agent.v1.SearchCodebaseResult
+	(*ApplyFileDiffsResult)(nil),                                      // 63: cognix.multi_agent.v1.ApplyFileDiffsResult
+	(*SuggestPlanResult)(nil),                                         // 64: cognix.multi_agent.v1.SuggestPlanResult
+	(*SuggestCreatePlanResult)(nil),                                   // 65: cognix.multi_agent.v1.SuggestCreatePlanResult
+	(*GrepResult)(nil),                                                // 66: cognix.multi_agent.v1.GrepResult
+	(*FileGlobResult)(nil),                                            // 67: cognix.multi_agent.v1.FileGlobResult
+	(*ReadMCPResourceResult)(nil),                                     // 68: cognix.multi_agent.v1.ReadMCPResourceResult
+	(*CallMCPToolResult)(nil),                                         // 69: cognix.multi_agent.v1.CallMCPToolResult
+	(*WriteToLongRunningShellCommandResult)(nil),                      // 70: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult
+	(*SuggestNewConversationResult)(nil),                              // 71: cognix.multi_agent.v1.SuggestNewConversationResult
+	(*FileGlobV2Result)(nil),                                          // 72: cognix.multi_agent.v1.FileGlobV2Result
+	(*SuggestPromptResult)(nil),                                       // 73: cognix.multi_agent.v1.SuggestPromptResult
+	(*OpenCodeReviewResult)(nil),                                      // 74: cognix.multi_agent.v1.OpenCodeReviewResult
+	(*InitProjectResult)(nil),                                         // 75: cognix.multi_agent.v1.InitProjectResult
+	(*ReadDocumentsResult)(nil),                                       // 76: cognix.multi_agent.v1.ReadDocumentsResult
+	(*EditDocumentsResult)(nil),                                       // 77: cognix.multi_agent.v1.EditDocumentsResult
+	(*CreateDocumentsResult)(nil),                                     // 78: cognix.multi_agent.v1.CreateDocumentsResult
+	(*ReadShellCommandOutputResult)(nil),                              // 79: cognix.multi_agent.v1.ReadShellCommandOutputResult
+	(*UseComputerResult)(nil),                                         // 80: cognix.multi_agent.v1.UseComputerResult
+	(*InsertReviewCommentsResult)(nil),                                // 81: cognix.multi_agent.v1.InsertReviewCommentsResult
+	(*RequestComputerUseResult)(nil),                                  // 82: cognix.multi_agent.v1.RequestComputerUseResult
+	(*ReadSkillResult)(nil),                                           // 83: cognix.multi_agent.v1.ReadSkillResult
+	(*FetchConversationResult)(nil),                                   // 84: cognix.multi_agent.v1.FetchConversationResult
+	(*StartAgentResult)(nil),                                          // 85: cognix.multi_agent.v1.StartAgentResult
+	(*SendMessageToAgentResult)(nil),                                  // 86: cognix.multi_agent.v1.SendMessageToAgentResult
+	(*TransferShellCommandControlToUserResult)(nil),                   // 87: cognix.multi_agent.v1.TransferShellCommandControlToUserResult
+	(*AskUserQuestionResult)(nil),                                     // 88: cognix.multi_agent.v1.AskUserQuestionResult
+	(*StartAgentV2Result)(nil),                                        // 89: cognix.multi_agent.v1.StartAgentV2Result
+	(*UploadFileArtifactResult)(nil),                                  // 90: cognix.multi_agent.v1.UploadFileArtifactResult
+	(*RunAgentsResult)(nil),                                           // 91: cognix.multi_agent.v1.RunAgentsResult
+	(*StartRecordingResult)(nil),                                      // 92: cognix.multi_agent.v1.StartRecordingResult
+	(*StopRecordingResult)(nil),                                       // 93: cognix.multi_agent.v1.StopRecordingResult
+	(*NarrateResult)(nil),                                             // 94: cognix.multi_agent.v1.NarrateResult
+	(*WaitForEventsResult)(nil),                                       // 95: cognix.multi_agent.v1.WaitForEventsResult
+	(*Attachment)(nil),                                                // 96: cognix.multi_agent.v1.Attachment
+	(*emptypb.Empty)(nil),                                             // 97: google.protobuf.Empty
+	(*Skill)(nil),                                                     // 98: cognix.multi_agent.v1.Skill
+	(*AgentEvent)(nil),                                                // 99: cognix.multi_agent.v1.AgentEvent
+	(*PassiveSuggestionResultType)(nil),                               // 100: cognix.multi_agent.v1.PassiveSuggestionResultType
+	(*ExecutedShellCommand)(nil),                                      // 101: cognix.multi_agent.v1.ExecutedShellCommand
+	(*AnyFileContent)(nil),                                            // 102: cognix.multi_agent.v1.AnyFileContent
+	(*ReviewComment)(nil),                                             // 103: cognix.multi_agent.v1.ReviewComment
+	(*DiffSet)(nil),                                                   // 104: cognix.multi_agent.v1.DiffSet
+	(*structpb.Value)(nil),                                            // 105: google.protobuf.Value
+	(*structpb.Struct)(nil),                                           // 106: google.protobuf.Struct
 }
 var file_request_proto_depIdxs = []int32{
-	3,   // 0: cognix.multi_agent.v1.Request.task_context:type_name -> cognix.multi_agent.v1.Request.TaskContext
-	4,   // 1: cognix.multi_agent.v1.Request.input:type_name -> cognix.multi_agent.v1.Request.Input
-	6,   // 2: cognix.multi_agent.v1.Request.settings:type_name -> cognix.multi_agent.v1.Request.Settings
-	5,   // 3: cognix.multi_agent.v1.Request.metadata:type_name -> cognix.multi_agent.v1.Request.Metadata
-	48,  // 4: cognix.multi_agent.v1.Request.existing_suggestions:type_name -> cognix.multi_agent.v1.Suggestions
-	7,   // 5: cognix.multi_agent.v1.Request.mcp_context:type_name -> cognix.multi_agent.v1.Request.MCPContext
-	49,  // 6: cognix.multi_agent.v1.Request.TaskContext.tasks:type_name -> cognix.multi_agent.v1.Task
-	50,  // 7: cognix.multi_agent.v1.Request.Input.context:type_name -> cognix.multi_agent.v1.InputContext
-	10,  // 8: cognix.multi_agent.v1.Request.Input.user_inputs:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs
-	12,  // 9: cognix.multi_agent.v1.Request.Input.query_with_canned_response:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse
-	13,  // 10: cognix.multi_agent.v1.Request.Input.auto_code_diff_query:type_name -> cognix.multi_agent.v1.Request.Input.AutoCodeDiffQuery
-	14,  // 11: cognix.multi_agent.v1.Request.Input.resume_conversation:type_name -> cognix.multi_agent.v1.Request.Input.ResumeConversation
-	15,  // 12: cognix.multi_agent.v1.Request.Input.init_project_rules:type_name -> cognix.multi_agent.v1.Request.Input.InitProjectRules
-	19,  // 13: cognix.multi_agent.v1.Request.Input.generate_passive_suggestions:type_name -> cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions
-	16,  // 14: cognix.multi_agent.v1.Request.Input.create_new_project:type_name -> cognix.multi_agent.v1.Request.Input.CreateNewProject
-	17,  // 15: cognix.multi_agent.v1.Request.Input.clone_repository:type_name -> cognix.multi_agent.v1.Request.Input.CloneRepository
-	21,  // 16: cognix.multi_agent.v1.Request.Input.code_review:type_name -> cognix.multi_agent.v1.Request.Input.CodeReview
-	23,  // 17: cognix.multi_agent.v1.Request.Input.summarize_conversation:type_name -> cognix.multi_agent.v1.Request.Input.SummarizeConversation
-	18,  // 18: cognix.multi_agent.v1.Request.Input.create_environment:type_name -> cognix.multi_agent.v1.Request.Input.CreateEnvironment
-	22,  // 19: cognix.multi_agent.v1.Request.Input.fetch_review_comments:type_name -> cognix.multi_agent.v1.Request.Input.FetchReviewComments
-	24,  // 20: cognix.multi_agent.v1.Request.Input.start_from_ambient_run_prompt:type_name -> cognix.multi_agent.v1.Request.Input.StartFromAmbientRunPrompt
-	25,  // 21: cognix.multi_agent.v1.Request.Input.invoke_skill:type_name -> cognix.multi_agent.v1.Request.Input.InvokeSkill
-	8,   // 22: cognix.multi_agent.v1.Request.Input.user_query:type_name -> cognix.multi_agent.v1.Request.Input.UserQuery
-	11,  // 23: cognix.multi_agent.v1.Request.Input.tool_call_result:type_name -> cognix.multi_agent.v1.Request.Input.ToolCallResult
-	41,  // 24: cognix.multi_agent.v1.Request.Metadata.logging:type_name -> cognix.multi_agent.v1.Request.Metadata.LoggingEntry
-	42,  // 25: cognix.multi_agent.v1.Request.Settings.model_config:type_name -> cognix.multi_agent.v1.Request.Settings.ModelConfig
-	51,  // 26: cognix.multi_agent.v1.Request.Settings.supported_tools:type_name -> cognix.multi_agent.v1.ToolType
-	43,  // 27: cognix.multi_agent.v1.Request.Settings.api_keys:type_name -> cognix.multi_agent.v1.Request.Settings.ApiKeys
+	4,   // 0: cognix.multi_agent.v1.Request.task_context:type_name -> cognix.multi_agent.v1.Request.TaskContext
+	5,   // 1: cognix.multi_agent.v1.Request.input:type_name -> cognix.multi_agent.v1.Request.Input
+	7,   // 2: cognix.multi_agent.v1.Request.settings:type_name -> cognix.multi_agent.v1.Request.Settings
+	6,   // 3: cognix.multi_agent.v1.Request.metadata:type_name -> cognix.multi_agent.v1.Request.Metadata
+	53,  // 4: cognix.multi_agent.v1.Request.existing_suggestions:type_name -> cognix.multi_agent.v1.Suggestions
+	8,   // 5: cognix.multi_agent.v1.Request.mcp_context:type_name -> cognix.multi_agent.v1.Request.MCPContext
+	54,  // 6: cognix.multi_agent.v1.Request.TaskContext.tasks:type_name -> cognix.multi_agent.v1.Task
+	55,  // 7: cognix.multi_agent.v1.Request.Input.context:type_name -> cognix.multi_agent.v1.InputContext
+	11,  // 8: cognix.multi_agent.v1.Request.Input.user_inputs:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs
+	13,  // 9: cognix.multi_agent.v1.Request.Input.query_with_canned_response:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse
+	14,  // 10: cognix.multi_agent.v1.Request.Input.auto_code_diff_query:type_name -> cognix.multi_agent.v1.Request.Input.AutoCodeDiffQuery
+	15,  // 11: cognix.multi_agent.v1.Request.Input.resume_conversation:type_name -> cognix.multi_agent.v1.Request.Input.ResumeConversation
+	16,  // 12: cognix.multi_agent.v1.Request.Input.init_project_rules:type_name -> cognix.multi_agent.v1.Request.Input.InitProjectRules
+	20,  // 13: cognix.multi_agent.v1.Request.Input.generate_passive_suggestions:type_name -> cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions
+	17,  // 14: cognix.multi_agent.v1.Request.Input.create_new_project:type_name -> cognix.multi_agent.v1.Request.Input.CreateNewProject
+	18,  // 15: cognix.multi_agent.v1.Request.Input.clone_repository:type_name -> cognix.multi_agent.v1.Request.Input.CloneRepository
+	22,  // 16: cognix.multi_agent.v1.Request.Input.code_review:type_name -> cognix.multi_agent.v1.Request.Input.CodeReview
+	24,  // 17: cognix.multi_agent.v1.Request.Input.summarize_conversation:type_name -> cognix.multi_agent.v1.Request.Input.SummarizeConversation
+	19,  // 18: cognix.multi_agent.v1.Request.Input.create_environment:type_name -> cognix.multi_agent.v1.Request.Input.CreateEnvironment
+	23,  // 19: cognix.multi_agent.v1.Request.Input.fetch_review_comments:type_name -> cognix.multi_agent.v1.Request.Input.FetchReviewComments
+	25,  // 20: cognix.multi_agent.v1.Request.Input.start_from_ambient_run_prompt:type_name -> cognix.multi_agent.v1.Request.Input.StartFromAmbientRunPrompt
+	26,  // 21: cognix.multi_agent.v1.Request.Input.invoke_skill:type_name -> cognix.multi_agent.v1.Request.Input.InvokeSkill
+	9,   // 22: cognix.multi_agent.v1.Request.Input.user_query:type_name -> cognix.multi_agent.v1.Request.Input.UserQuery
+	12,  // 23: cognix.multi_agent.v1.Request.Input.tool_call_result:type_name -> cognix.multi_agent.v1.Request.Input.ToolCallResult
+	42,  // 24: cognix.multi_agent.v1.Request.Metadata.logging:type_name -> cognix.multi_agent.v1.Request.Metadata.LoggingEntry
+	43,  // 25: cognix.multi_agent.v1.Request.Settings.model_config:type_name -> cognix.multi_agent.v1.Request.Settings.ModelConfig
+	56,  // 26: cognix.multi_agent.v1.Request.Settings.supported_tools:type_name -> cognix.multi_agent.v1.ToolType
+	44,  // 27: cognix.multi_agent.v1.Request.Settings.api_keys:type_name -> cognix.multi_agent.v1.Request.Settings.ApiKeys
 	0,   // 28: cognix.multi_agent.v1.Request.Settings.autonomy_level:type_name -> cognix.multi_agent.v1.AutonomyLevel
 	1,   // 29: cognix.multi_agent.v1.Request.Settings.isolation_level:type_name -> cognix.multi_agent.v1.IsolationLevel
-	51,  // 30: cognix.multi_agent.v1.Request.Settings.supported_cli_agent_tools:type_name -> cognix.multi_agent.v1.ToolType
-	45,  // 31: cognix.multi_agent.v1.Request.MCPContext.resources:type_name -> cognix.multi_agent.v1.Request.MCPContext.MCPResource
-	46,  // 32: cognix.multi_agent.v1.Request.MCPContext.tools:type_name -> cognix.multi_agent.v1.Request.MCPContext.MCPTool
-	47,  // 33: cognix.multi_agent.v1.Request.MCPContext.servers:type_name -> cognix.multi_agent.v1.Request.MCPContext.MCPServer
-	26,  // 34: cognix.multi_agent.v1.Request.Input.UserQuery.referenced_attachments:type_name -> cognix.multi_agent.v1.Request.Input.UserQuery.ReferencedAttachmentsEntry
-	52,  // 35: cognix.multi_agent.v1.Request.Input.UserQuery.mode:type_name -> cognix.multi_agent.v1.UserQueryMode
-	53,  // 36: cognix.multi_agent.v1.Request.Input.UserQuery.intended_agent:type_name -> cognix.multi_agent.v1.AgentType
-	8,   // 37: cognix.multi_agent.v1.Request.Input.CLIAgentUserQuery.user_query:type_name -> cognix.multi_agent.v1.Request.Input.UserQuery
-	54,  // 38: cognix.multi_agent.v1.Request.Input.CLIAgentUserQuery.running_command:type_name -> cognix.multi_agent.v1.RunningShellCommand
-	27,  // 39: cognix.multi_agent.v1.Request.Input.UserInputs.inputs:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs.UserInput
-	55,  // 40: cognix.multi_agent.v1.Request.Input.ToolCallResult.run_shell_command:type_name -> cognix.multi_agent.v1.RunShellCommandResult
-	56,  // 41: cognix.multi_agent.v1.Request.Input.ToolCallResult.read_files:type_name -> cognix.multi_agent.v1.ReadFilesResult
-	57,  // 42: cognix.multi_agent.v1.Request.Input.ToolCallResult.search_codebase:type_name -> cognix.multi_agent.v1.SearchCodebaseResult
-	58,  // 43: cognix.multi_agent.v1.Request.Input.ToolCallResult.apply_file_diffs:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult
-	59,  // 44: cognix.multi_agent.v1.Request.Input.ToolCallResult.suggest_plan:type_name -> cognix.multi_agent.v1.SuggestPlanResult
-	60,  // 45: cognix.multi_agent.v1.Request.Input.ToolCallResult.suggest_create_plan:type_name -> cognix.multi_agent.v1.SuggestCreatePlanResult
-	61,  // 46: cognix.multi_agent.v1.Request.Input.ToolCallResult.grep:type_name -> cognix.multi_agent.v1.GrepResult
-	62,  // 47: cognix.multi_agent.v1.Request.Input.ToolCallResult.file_glob:type_name -> cognix.multi_agent.v1.FileGlobResult
-	63,  // 48: cognix.multi_agent.v1.Request.Input.ToolCallResult.read_mcp_resource:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult
-	64,  // 49: cognix.multi_agent.v1.Request.Input.ToolCallResult.call_mcp_tool:type_name -> cognix.multi_agent.v1.CallMCPToolResult
-	65,  // 50: cognix.multi_agent.v1.Request.Input.ToolCallResult.write_to_long_running_shell_command:type_name -> cognix.multi_agent.v1.WriteToLongRunningShellCommandResult
-	66,  // 51: cognix.multi_agent.v1.Request.Input.ToolCallResult.suggest_new_conversation:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult
-	67,  // 52: cognix.multi_agent.v1.Request.Input.ToolCallResult.file_glob_v2:type_name -> cognix.multi_agent.v1.FileGlobV2Result
-	68,  // 53: cognix.multi_agent.v1.Request.Input.ToolCallResult.suggest_prompt:type_name -> cognix.multi_agent.v1.SuggestPromptResult
-	69,  // 54: cognix.multi_agent.v1.Request.Input.ToolCallResult.open_code_review:type_name -> cognix.multi_agent.v1.OpenCodeReviewResult
-	70,  // 55: cognix.multi_agent.v1.Request.Input.ToolCallResult.init_project:type_name -> cognix.multi_agent.v1.InitProjectResult
-	71,  // 56: cognix.multi_agent.v1.Request.Input.ToolCallResult.read_documents:type_name -> cognix.multi_agent.v1.ReadDocumentsResult
-	72,  // 57: cognix.multi_agent.v1.Request.Input.ToolCallResult.edit_documents:type_name -> cognix.multi_agent.v1.EditDocumentsResult
-	73,  // 58: cognix.multi_agent.v1.Request.Input.ToolCallResult.create_documents:type_name -> cognix.multi_agent.v1.CreateDocumentsResult
-	74,  // 59: cognix.multi_agent.v1.Request.Input.ToolCallResult.read_shell_command_output:type_name -> cognix.multi_agent.v1.ReadShellCommandOutputResult
-	75,  // 60: cognix.multi_agent.v1.Request.Input.ToolCallResult.use_computer:type_name -> cognix.multi_agent.v1.UseComputerResult
-	76,  // 61: cognix.multi_agent.v1.Request.Input.ToolCallResult.insert_review_comments:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult
-	77,  // 62: cognix.multi_agent.v1.Request.Input.ToolCallResult.request_computer_use:type_name -> cognix.multi_agent.v1.RequestComputerUseResult
-	78,  // 63: cognix.multi_agent.v1.Request.Input.ToolCallResult.read_skill:type_name -> cognix.multi_agent.v1.ReadSkillResult
-	79,  // 64: cognix.multi_agent.v1.Request.Input.ToolCallResult.fetch_conversation:type_name -> cognix.multi_agent.v1.FetchConversationResult
-	80,  // 65: cognix.multi_agent.v1.Request.Input.ToolCallResult.start_agent:type_name -> cognix.multi_agent.v1.StartAgentResult
-	81,  // 66: cognix.multi_agent.v1.Request.Input.ToolCallResult.send_message_to_agent:type_name -> cognix.multi_agent.v1.SendMessageToAgentResult
-	82,  // 67: cognix.multi_agent.v1.Request.Input.ToolCallResult.transfer_shell_command_control_to_user:type_name -> cognix.multi_agent.v1.TransferShellCommandControlToUserResult
-	83,  // 68: cognix.multi_agent.v1.Request.Input.ToolCallResult.ask_user_question:type_name -> cognix.multi_agent.v1.AskUserQuestionResult
-	84,  // 69: cognix.multi_agent.v1.Request.Input.ToolCallResult.start_agent_v2:type_name -> cognix.multi_agent.v1.StartAgentV2Result
-	85,  // 70: cognix.multi_agent.v1.Request.Input.ToolCallResult.upload_file_artifact:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult
-	32,  // 71: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.install:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Install
-	33,  // 72: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.code:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Code
-	34,  // 73: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.deploy:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Deploy
-	35,  // 74: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.something_else:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.SomethingElse
-	36,  // 75: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.custom_onboarding_request:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.CustomOnboardingRequest
-	37,  // 76: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.agentic_onboarding_kickoff:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.AgenticOnboardingKickoff
-	86,  // 77: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.attachments:type_name -> cognix.multi_agent.v1.Attachment
-	87,  // 78: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.files_changed:type_name -> google.protobuf.Empty
-	87,  // 79: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.command_run:type_name -> google.protobuf.Empty
-	38,  // 80: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.shell_command_completed:type_name -> cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted
-	39,  // 81: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.agent_response_completed:type_name -> cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.AgentResponseCompleted
-	40,  // 82: cognix.multi_agent.v1.Request.Input.CodeReview.initial_review_comments:type_name -> cognix.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments
-	88,  // 83: cognix.multi_agent.v1.Request.Input.StartFromAmbientRunPrompt.runtime_skill:type_name -> cognix.multi_agent.v1.Skill
-	88,  // 84: cognix.multi_agent.v1.Request.Input.InvokeSkill.skill:type_name -> cognix.multi_agent.v1.Skill
-	8,   // 85: cognix.multi_agent.v1.Request.Input.InvokeSkill.user_query:type_name -> cognix.multi_agent.v1.Request.Input.UserQuery
-	86,  // 86: cognix.multi_agent.v1.Request.Input.UserQuery.ReferencedAttachmentsEntry.value:type_name -> cognix.multi_agent.v1.Attachment
-	8,   // 87: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.user_query:type_name -> cognix.multi_agent.v1.Request.Input.UserQuery
-	11,  // 88: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.tool_call_result:type_name -> cognix.multi_agent.v1.Request.Input.ToolCallResult
-	9,   // 89: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.cli_agent_user_query:type_name -> cognix.multi_agent.v1.Request.Input.CLIAgentUserQuery
-	28,  // 90: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.messages_received_from_agents:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents
-	29,  // 91: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.events_from_agents:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs.EventsFromAgents
-	30,  // 92: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.passive_suggestion_result:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs.PassiveSuggestionResultInput
-	31,  // 93: cognix.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents.messages:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents.ReceivedMessage
-	89,  // 94: cognix.multi_agent.v1.Request.Input.UserInputs.EventsFromAgents.agent_events:type_name -> cognix.multi_agent.v1.AgentEvent
-	90,  // 95: cognix.multi_agent.v1.Request.Input.UserInputs.PassiveSuggestionResultInput.result:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType
-	91,  // 96: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted.executed_shell_command:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
-	92,  // 97: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted.relevant_files:type_name -> cognix.multi_agent.v1.AnyFileContent
-	93,  // 98: cognix.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments.review_comments:type_name -> cognix.multi_agent.v1.ReviewComment
-	94,  // 99: cognix.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments.diff_set:type_name -> cognix.multi_agent.v1.DiffSet
-	95,  // 100: cognix.multi_agent.v1.Request.Metadata.LoggingEntry.value:type_name -> google.protobuf.Value
-	44,  // 101: cognix.multi_agent.v1.Request.Settings.ApiKeys.aws_credentials:type_name -> cognix.multi_agent.v1.Request.Settings.ApiKeys.AWSCredentials
-	96,  // 102: cognix.multi_agent.v1.Request.MCPContext.MCPTool.input_schema:type_name -> google.protobuf.Struct
-	45,  // 103: cognix.multi_agent.v1.Request.MCPContext.MCPServer.resources:type_name -> cognix.multi_agent.v1.Request.MCPContext.MCPResource
-	46,  // 104: cognix.multi_agent.v1.Request.MCPContext.MCPServer.tools:type_name -> cognix.multi_agent.v1.Request.MCPContext.MCPTool
-	105, // [105:105] is the sub-list for method output_type
-	105, // [105:105] is the sub-list for method input_type
-	105, // [105:105] is the sub-list for extension type_name
-	105, // [105:105] is the sub-list for extension extendee
-	0,   // [0:105] is the sub-list for field type_name
+	56,  // 30: cognix.multi_agent.v1.Request.Settings.supported_cli_agent_tools:type_name -> cognix.multi_agent.v1.ToolType
+	45,  // 31: cognix.multi_agent.v1.Request.Settings.custom_model_providers:type_name -> cognix.multi_agent.v1.Request.Settings.CustomModelProviders
+	50,  // 32: cognix.multi_agent.v1.Request.MCPContext.resources:type_name -> cognix.multi_agent.v1.Request.MCPContext.MCPResource
+	51,  // 33: cognix.multi_agent.v1.Request.MCPContext.tools:type_name -> cognix.multi_agent.v1.Request.MCPContext.MCPTool
+	52,  // 34: cognix.multi_agent.v1.Request.MCPContext.servers:type_name -> cognix.multi_agent.v1.Request.MCPContext.MCPServer
+	27,  // 35: cognix.multi_agent.v1.Request.Input.UserQuery.referenced_attachments:type_name -> cognix.multi_agent.v1.Request.Input.UserQuery.ReferencedAttachmentsEntry
+	57,  // 36: cognix.multi_agent.v1.Request.Input.UserQuery.mode:type_name -> cognix.multi_agent.v1.UserQueryMode
+	58,  // 37: cognix.multi_agent.v1.Request.Input.UserQuery.intended_agent:type_name -> cognix.multi_agent.v1.AgentType
+	9,   // 38: cognix.multi_agent.v1.Request.Input.CLIAgentUserQuery.user_query:type_name -> cognix.multi_agent.v1.Request.Input.UserQuery
+	59,  // 39: cognix.multi_agent.v1.Request.Input.CLIAgentUserQuery.running_command:type_name -> cognix.multi_agent.v1.RunningShellCommand
+	28,  // 40: cognix.multi_agent.v1.Request.Input.UserInputs.inputs:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs.UserInput
+	60,  // 41: cognix.multi_agent.v1.Request.Input.ToolCallResult.run_shell_command:type_name -> cognix.multi_agent.v1.RunShellCommandResult
+	61,  // 42: cognix.multi_agent.v1.Request.Input.ToolCallResult.read_files:type_name -> cognix.multi_agent.v1.ReadFilesResult
+	62,  // 43: cognix.multi_agent.v1.Request.Input.ToolCallResult.search_codebase:type_name -> cognix.multi_agent.v1.SearchCodebaseResult
+	63,  // 44: cognix.multi_agent.v1.Request.Input.ToolCallResult.apply_file_diffs:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult
+	64,  // 45: cognix.multi_agent.v1.Request.Input.ToolCallResult.suggest_plan:type_name -> cognix.multi_agent.v1.SuggestPlanResult
+	65,  // 46: cognix.multi_agent.v1.Request.Input.ToolCallResult.suggest_create_plan:type_name -> cognix.multi_agent.v1.SuggestCreatePlanResult
+	66,  // 47: cognix.multi_agent.v1.Request.Input.ToolCallResult.grep:type_name -> cognix.multi_agent.v1.GrepResult
+	67,  // 48: cognix.multi_agent.v1.Request.Input.ToolCallResult.file_glob:type_name -> cognix.multi_agent.v1.FileGlobResult
+	68,  // 49: cognix.multi_agent.v1.Request.Input.ToolCallResult.read_mcp_resource:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult
+	69,  // 50: cognix.multi_agent.v1.Request.Input.ToolCallResult.call_mcp_tool:type_name -> cognix.multi_agent.v1.CallMCPToolResult
+	70,  // 51: cognix.multi_agent.v1.Request.Input.ToolCallResult.write_to_long_running_shell_command:type_name -> cognix.multi_agent.v1.WriteToLongRunningShellCommandResult
+	71,  // 52: cognix.multi_agent.v1.Request.Input.ToolCallResult.suggest_new_conversation:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult
+	72,  // 53: cognix.multi_agent.v1.Request.Input.ToolCallResult.file_glob_v2:type_name -> cognix.multi_agent.v1.FileGlobV2Result
+	73,  // 54: cognix.multi_agent.v1.Request.Input.ToolCallResult.suggest_prompt:type_name -> cognix.multi_agent.v1.SuggestPromptResult
+	74,  // 55: cognix.multi_agent.v1.Request.Input.ToolCallResult.open_code_review:type_name -> cognix.multi_agent.v1.OpenCodeReviewResult
+	75,  // 56: cognix.multi_agent.v1.Request.Input.ToolCallResult.init_project:type_name -> cognix.multi_agent.v1.InitProjectResult
+	76,  // 57: cognix.multi_agent.v1.Request.Input.ToolCallResult.read_documents:type_name -> cognix.multi_agent.v1.ReadDocumentsResult
+	77,  // 58: cognix.multi_agent.v1.Request.Input.ToolCallResult.edit_documents:type_name -> cognix.multi_agent.v1.EditDocumentsResult
+	78,  // 59: cognix.multi_agent.v1.Request.Input.ToolCallResult.create_documents:type_name -> cognix.multi_agent.v1.CreateDocumentsResult
+	79,  // 60: cognix.multi_agent.v1.Request.Input.ToolCallResult.read_shell_command_output:type_name -> cognix.multi_agent.v1.ReadShellCommandOutputResult
+	80,  // 61: cognix.multi_agent.v1.Request.Input.ToolCallResult.use_computer:type_name -> cognix.multi_agent.v1.UseComputerResult
+	81,  // 62: cognix.multi_agent.v1.Request.Input.ToolCallResult.insert_review_comments:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult
+	82,  // 63: cognix.multi_agent.v1.Request.Input.ToolCallResult.request_computer_use:type_name -> cognix.multi_agent.v1.RequestComputerUseResult
+	83,  // 64: cognix.multi_agent.v1.Request.Input.ToolCallResult.read_skill:type_name -> cognix.multi_agent.v1.ReadSkillResult
+	84,  // 65: cognix.multi_agent.v1.Request.Input.ToolCallResult.fetch_conversation:type_name -> cognix.multi_agent.v1.FetchConversationResult
+	85,  // 66: cognix.multi_agent.v1.Request.Input.ToolCallResult.start_agent:type_name -> cognix.multi_agent.v1.StartAgentResult
+	86,  // 67: cognix.multi_agent.v1.Request.Input.ToolCallResult.send_message_to_agent:type_name -> cognix.multi_agent.v1.SendMessageToAgentResult
+	87,  // 68: cognix.multi_agent.v1.Request.Input.ToolCallResult.transfer_shell_command_control_to_user:type_name -> cognix.multi_agent.v1.TransferShellCommandControlToUserResult
+	88,  // 69: cognix.multi_agent.v1.Request.Input.ToolCallResult.ask_user_question:type_name -> cognix.multi_agent.v1.AskUserQuestionResult
+	89,  // 70: cognix.multi_agent.v1.Request.Input.ToolCallResult.start_agent_v2:type_name -> cognix.multi_agent.v1.StartAgentV2Result
+	90,  // 71: cognix.multi_agent.v1.Request.Input.ToolCallResult.upload_file_artifact:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult
+	91,  // 72: cognix.multi_agent.v1.Request.Input.ToolCallResult.run_agents_result:type_name -> cognix.multi_agent.v1.RunAgentsResult
+	92,  // 73: cognix.multi_agent.v1.Request.Input.ToolCallResult.start_recording:type_name -> cognix.multi_agent.v1.StartRecordingResult
+	93,  // 74: cognix.multi_agent.v1.Request.Input.ToolCallResult.stop_recording:type_name -> cognix.multi_agent.v1.StopRecordingResult
+	94,  // 75: cognix.multi_agent.v1.Request.Input.ToolCallResult.narrate:type_name -> cognix.multi_agent.v1.NarrateResult
+	95,  // 76: cognix.multi_agent.v1.Request.Input.ToolCallResult.wait_for_events:type_name -> cognix.multi_agent.v1.WaitForEventsResult
+	33,  // 77: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.install:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Install
+	34,  // 78: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.code:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Code
+	35,  // 79: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.deploy:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.Deploy
+	36,  // 80: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.something_else:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.SomethingElse
+	37,  // 81: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.custom_onboarding_request:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.CustomOnboardingRequest
+	38,  // 82: cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.agentic_onboarding_kickoff:type_name -> cognix.multi_agent.v1.Request.Input.QueryWithCannedResponse.AgenticOnboardingKickoff
+	96,  // 83: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.attachments:type_name -> cognix.multi_agent.v1.Attachment
+	97,  // 84: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.files_changed:type_name -> google.protobuf.Empty
+	97,  // 85: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.command_run:type_name -> google.protobuf.Empty
+	39,  // 86: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.shell_command_completed:type_name -> cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted
+	40,  // 87: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.agent_response_completed:type_name -> cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.AgentResponseCompleted
+	41,  // 88: cognix.multi_agent.v1.Request.Input.CodeReview.initial_review_comments:type_name -> cognix.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments
+	98,  // 89: cognix.multi_agent.v1.Request.Input.StartFromAmbientRunPrompt.runtime_skill:type_name -> cognix.multi_agent.v1.Skill
+	98,  // 90: cognix.multi_agent.v1.Request.Input.InvokeSkill.skill:type_name -> cognix.multi_agent.v1.Skill
+	9,   // 91: cognix.multi_agent.v1.Request.Input.InvokeSkill.user_query:type_name -> cognix.multi_agent.v1.Request.Input.UserQuery
+	96,  // 92: cognix.multi_agent.v1.Request.Input.UserQuery.ReferencedAttachmentsEntry.value:type_name -> cognix.multi_agent.v1.Attachment
+	9,   // 93: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.user_query:type_name -> cognix.multi_agent.v1.Request.Input.UserQuery
+	12,  // 94: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.tool_call_result:type_name -> cognix.multi_agent.v1.Request.Input.ToolCallResult
+	10,  // 95: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.cli_agent_user_query:type_name -> cognix.multi_agent.v1.Request.Input.CLIAgentUserQuery
+	29,  // 96: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.messages_received_from_agents:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents
+	30,  // 97: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.events_from_agents:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs.EventsFromAgents
+	31,  // 98: cognix.multi_agent.v1.Request.Input.UserInputs.UserInput.passive_suggestion_result:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs.PassiveSuggestionResultInput
+	32,  // 99: cognix.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents.messages:type_name -> cognix.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents.ReceivedMessage
+	99,  // 100: cognix.multi_agent.v1.Request.Input.UserInputs.EventsFromAgents.agent_events:type_name -> cognix.multi_agent.v1.AgentEvent
+	100, // 101: cognix.multi_agent.v1.Request.Input.UserInputs.PassiveSuggestionResultInput.result:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType
+	101, // 102: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted.executed_shell_command:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
+	102, // 103: cognix.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted.relevant_files:type_name -> cognix.multi_agent.v1.AnyFileContent
+	103, // 104: cognix.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments.review_comments:type_name -> cognix.multi_agent.v1.ReviewComment
+	104, // 105: cognix.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments.diff_set:type_name -> cognix.multi_agent.v1.DiffSet
+	105, // 106: cognix.multi_agent.v1.Request.Metadata.LoggingEntry.value:type_name -> google.protobuf.Value
+	46,  // 107: cognix.multi_agent.v1.Request.Settings.ApiKeys.aws_credentials:type_name -> cognix.multi_agent.v1.Request.Settings.ApiKeys.AWSCredentials
+	47,  // 108: cognix.multi_agent.v1.Request.Settings.ApiKeys.google_cloud_credentials:type_name -> cognix.multi_agent.v1.Request.Settings.ApiKeys.GoogleCloudCredentials
+	48,  // 109: cognix.multi_agent.v1.Request.Settings.CustomModelProviders.providers:type_name -> cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProvider
+	2,   // 110: cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProvider.schema:type_name -> cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomEndpointSchema
+	49,  // 111: cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProvider.models:type_name -> cognix.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModel
+	106, // 112: cognix.multi_agent.v1.Request.MCPContext.MCPTool.input_schema:type_name -> google.protobuf.Struct
+	50,  // 113: cognix.multi_agent.v1.Request.MCPContext.MCPServer.resources:type_name -> cognix.multi_agent.v1.Request.MCPContext.MCPResource
+	51,  // 114: cognix.multi_agent.v1.Request.MCPContext.MCPServer.tools:type_name -> cognix.multi_agent.v1.Request.MCPContext.MCPTool
+	115, // [115:115] is the sub-list for method output_type
+	115, // [115:115] is the sub-list for method input_type
+	115, // [115:115] is the sub-list for extension type_name
+	115, // [115:115] is the sub-list for extension extendee
+	0,   // [0:115] is the sub-list for field type_name
 }
 
 func init() { file_request_proto_init() }
@@ -8851,6 +9684,11 @@ func file_request_proto_init() {
 		(*request_Input_ToolCallResult_AskUserQuestion)(nil),
 		(*request_Input_ToolCallResult_StartAgentV2)(nil),
 		(*request_Input_ToolCallResult_UploadFileArtifact)(nil),
+		(*request_Input_ToolCallResult_RunAgentsResult)(nil),
+		(*request_Input_ToolCallResult_StartRecording)(nil),
+		(*request_Input_ToolCallResult_StopRecording)(nil),
+		(*request_Input_ToolCallResult_Narrate)(nil),
+		(*request_Input_ToolCallResult_WaitForEvents)(nil),
 	}
 	file_request_proto_msgTypes[10].OneofWrappers = []any{
 		(*request_Input_QueryWithCannedResponse_Install_)(nil),
@@ -8882,8 +9720,8 @@ func file_request_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_request_proto_rawDesc), len(file_request_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   46,
+			NumEnums:      3,
+			NumMessages:   50,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

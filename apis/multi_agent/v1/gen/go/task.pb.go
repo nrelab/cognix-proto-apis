@@ -143,6 +143,11 @@ const (
 	ToolType_ASK_USER_QUESTION                      ToolType = 29
 	ToolType_START_AGENT_V2                         ToolType = 30
 	ToolType_UPLOAD_FILE_ARTIFACT                   ToolType = 31
+	ToolType_RUN_AGENTS                             ToolType = 32
+	ToolType_START_RECORDING                        ToolType = 33
+	ToolType_STOP_RECORDING                         ToolType = 34
+	ToolType_NARRATE                                ToolType = 35
+	ToolType_WAIT_FOR_EVENTS                        ToolType = 36
 )
 
 // Enum value maps for ToolType.
@@ -180,6 +185,11 @@ var (
 		29: "ASK_USER_QUESTION",
 		30: "START_AGENT_V2",
 		31: "UPLOAD_FILE_ARTIFACT",
+		32: "RUN_AGENTS",
+		33: "START_RECORDING",
+		34: "STOP_RECORDING",
+		35: "NARRATE",
+		36: "WAIT_FOR_EVENTS",
 	}
 	ToolType_value = map[string]int32{
 		"RUN_SHELL_COMMAND":                      0,
@@ -214,6 +224,11 @@ var (
 		"ASK_USER_QUESTION":                      29,
 		"START_AGENT_V2":                         30,
 		"UPLOAD_FILE_ARTIFACT":                   31,
+		"RUN_AGENTS":                             32,
+		"START_RECORDING":                        33,
+		"STOP_RECORDING":                         34,
+		"NARRATE":                                35,
+		"WAIT_FOR_EVENTS":                        36,
 	}
 )
 
@@ -337,6 +352,56 @@ func (x RiskCategory) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
+type Message_RequestMetadata_Outcome int32
+
+const (
+	Message_RequestMetadata_UNSPECIFIED Message_RequestMetadata_Outcome = 0
+	Message_RequestMetadata_COMPLETED   Message_RequestMetadata_Outcome = 1
+	Message_RequestMetadata_FAILED      Message_RequestMetadata_Outcome = 2
+	Message_RequestMetadata_CANCELLED   Message_RequestMetadata_Outcome = 3
+	Message_RequestMetadata_INTERRUPTED Message_RequestMetadata_Outcome = 4
+)
+
+// Enum value maps for Message_RequestMetadata_Outcome.
+var (
+	Message_RequestMetadata_Outcome_name = map[int32]string{
+		0: "UNSPECIFIED",
+		1: "COMPLETED",
+		2: "FAILED",
+		3: "CANCELLED",
+		4: "INTERRUPTED",
+	}
+	Message_RequestMetadata_Outcome_value = map[string]int32{
+		"UNSPECIFIED": 0,
+		"COMPLETED":   1,
+		"FAILED":      2,
+		"CANCELLED":   3,
+		"INTERRUPTED": 4,
+	}
+)
+
+func (x Message_RequestMetadata_Outcome) Enum() *Message_RequestMetadata_Outcome {
+	p := new(Message_RequestMetadata_Outcome)
+	*p = x
+	return p
+}
+
+func (x Message_RequestMetadata_Outcome) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Message_RequestMetadata_Outcome) Descriptor() protoreflect.EnumDescriptor {
+	return file_task_proto_enumTypes[4].Descriptor()
+}
+
+func (Message_RequestMetadata_Outcome) Type() protoreflect.EnumType {
+	return &file_task_proto_enumTypes[4]
+}
+
+func (x Message_RequestMetadata_Outcome) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 // The side of the diff the comment is attached to.
 type Message_ToolCall_InsertReviewComments_CommentSide int32
 
@@ -368,11 +433,11 @@ func (x Message_ToolCall_InsertReviewComments_CommentSide) String() string {
 }
 
 func (Message_ToolCall_InsertReviewComments_CommentSide) Descriptor() protoreflect.EnumDescriptor {
-	return file_task_proto_enumTypes[4].Descriptor()
+	return file_task_proto_enumTypes[5].Descriptor()
 }
 
 func (Message_ToolCall_InsertReviewComments_CommentSide) Type() protoreflect.EnumType {
-	return &file_task_proto_enumTypes[4]
+	return &file_task_proto_enumTypes[5]
 }
 
 func (x Message_ToolCall_InsertReviewComments_CommentSide) Number() protoreflect.EnumNumber {
@@ -418,11 +483,11 @@ func (x Message_ToolCall_UseComputer_Action_MouseButton) String() string {
 }
 
 func (Message_ToolCall_UseComputer_Action_MouseButton) Descriptor() protoreflect.EnumDescriptor {
-	return file_task_proto_enumTypes[5].Descriptor()
+	return file_task_proto_enumTypes[6].Descriptor()
 }
 
 func (Message_ToolCall_UseComputer_Action_MouseButton) Type() protoreflect.EnumType {
-	return &file_task_proto_enumTypes[5]
+	return &file_task_proto_enumTypes[6]
 }
 
 func (x Message_ToolCall_UseComputer_Action_MouseButton) Number() protoreflect.EnumNumber {
@@ -465,11 +530,11 @@ func (x Message_ToolCall_UseComputer_Action_MouseWheel_Direction) String() strin
 }
 
 func (Message_ToolCall_UseComputer_Action_MouseWheel_Direction) Descriptor() protoreflect.EnumDescriptor {
-	return file_task_proto_enumTypes[6].Descriptor()
+	return file_task_proto_enumTypes[7].Descriptor()
 }
 
 func (Message_ToolCall_UseComputer_Action_MouseWheel_Direction) Type() protoreflect.EnumType {
-	return &file_task_proto_enumTypes[6]
+	return &file_task_proto_enumTypes[7]
 }
 
 func (x Message_ToolCall_UseComputer_Action_MouseWheel_Direction) Number() protoreflect.EnumNumber {
@@ -512,14 +577,55 @@ func (x RequestComputerUseResult_Approved_Platform) String() string {
 }
 
 func (RequestComputerUseResult_Approved_Platform) Descriptor() protoreflect.EnumDescriptor {
-	return file_task_proto_enumTypes[7].Descriptor()
+	return file_task_proto_enumTypes[8].Descriptor()
 }
 
 func (RequestComputerUseResult_Approved_Platform) Type() protoreflect.EnumType {
-	return &file_task_proto_enumTypes[7]
+	return &file_task_proto_enumTypes[8]
 }
 
 func (x RequestComputerUseResult_Approved_Platform) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+type StopRecordingResult_CompletionStatus int32
+
+const (
+	StopRecordingResult_COMPLETE   StopRecordingResult_CompletionStatus = 0
+	StopRecordingResult_INCOMPLETE StopRecordingResult_CompletionStatus = 1
+)
+
+// Enum value maps for StopRecordingResult_CompletionStatus.
+var (
+	StopRecordingResult_CompletionStatus_name = map[int32]string{
+		0: "COMPLETE",
+		1: "INCOMPLETE",
+	}
+	StopRecordingResult_CompletionStatus_value = map[string]int32{
+		"COMPLETE":   0,
+		"INCOMPLETE": 1,
+	}
+)
+
+func (x StopRecordingResult_CompletionStatus) Enum() *StopRecordingResult_CompletionStatus {
+	p := new(StopRecordingResult_CompletionStatus)
+	*p = x
+	return p
+}
+
+func (x StopRecordingResult_CompletionStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (StopRecordingResult_CompletionStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_task_proto_enumTypes[9].Descriptor()
+}
+
+func (StopRecordingResult_CompletionStatus) Type() protoreflect.EnumType {
+	return &file_task_proto_enumTypes[9]
+}
+
+func (x StopRecordingResult_CompletionStatus) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
@@ -1613,6 +1719,24 @@ func (x *Message) GetPassiveSuggestionResult() *Message_PassiveSuggestionResult 
 	return nil
 }
 
+func (x *Message) GetRequestMetadata() *Message_RequestMetadata {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Message.(*message_RequestMetadata_); ok {
+			return x.RequestMetadata
+		}
+	}
+	return nil
+}
+
+func (x *Message) GetOrchestrationConfigSnapshot() *Message_OrchestrationConfigSnapshot {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Message.(*message_OrchestrationConfigSnapshot_); ok {
+			return x.OrchestrationConfigSnapshot
+		}
+	}
+	return nil
+}
+
 func (x *Message) SetId(v string) {
 	x.xxx_hidden_Id = &v
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
@@ -1799,6 +1923,22 @@ func (x *Message) SetPassiveSuggestionResult(v *Message_PassiveSuggestionResult)
 		return
 	}
 	x.xxx_hidden_Message = &message_PassiveSuggestionResult_{v}
+}
+
+func (x *Message) SetRequestMetadata(v *Message_RequestMetadata) {
+	if v == nil {
+		x.xxx_hidden_Message = nil
+		return
+	}
+	x.xxx_hidden_Message = &message_RequestMetadata_{v}
+}
+
+func (x *Message) SetOrchestrationConfigSnapshot(v *Message_OrchestrationConfigSnapshot) {
+	if v == nil {
+		x.xxx_hidden_Message = nil
+		return
+	}
+	x.xxx_hidden_Message = &message_OrchestrationConfigSnapshot_{v}
 }
 
 func (x *Message) HasId() bool {
@@ -2003,6 +2143,22 @@ func (x *Message) HasPassiveSuggestionResult() bool {
 	return ok
 }
 
+func (x *Message) HasRequestMetadata() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Message.(*message_RequestMetadata_)
+	return ok
+}
+
+func (x *Message) HasOrchestrationConfigSnapshot() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Message.(*message_OrchestrationConfigSnapshot_)
+	return ok
+}
+
 func (x *Message) ClearId() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Id = nil
@@ -2151,6 +2307,18 @@ func (x *Message) ClearPassiveSuggestionResult() {
 	}
 }
 
+func (x *Message) ClearRequestMetadata() {
+	if _, ok := x.xxx_hidden_Message.(*message_RequestMetadata_); ok {
+		x.xxx_hidden_Message = nil
+	}
+}
+
+func (x *Message) ClearOrchestrationConfigSnapshot() {
+	if _, ok := x.xxx_hidden_Message.(*message_OrchestrationConfigSnapshot_); ok {
+		x.xxx_hidden_Message = nil
+	}
+}
+
 const Message_Message_not_set_case case_Message_Message = 0
 const Message_UserQuery_case case_Message_Message = 2
 const Message_AgentOutput_case case_Message_Message = 3
@@ -2172,6 +2340,8 @@ const Message_MessagesReceivedFromAgents_case case_Message_Message = 24
 const Message_ModelUsed_case case_Message_Message = 25
 const Message_EventsFromAgents_case case_Message_Message = 26
 const Message_PassiveSuggestionResult_case case_Message_Message = 27
+const Message_RequestMetadata_case case_Message_Message = 28
+const Message_OrchestrationConfigSnapshot_case case_Message_Message = 29
 
 func (x *Message) WhichMessage() case_Message_Message {
 	if x == nil {
@@ -2218,6 +2388,10 @@ func (x *Message) WhichMessage() case_Message_Message {
 		return Message_EventsFromAgents_case
 	case *message_PassiveSuggestionResult_:
 		return Message_PassiveSuggestionResult_case
+	case *message_RequestMetadata_:
+		return Message_RequestMetadata_case
+	case *message_OrchestrationConfigSnapshot_:
+		return Message_OrchestrationConfigSnapshot_case
 	default:
 		return Message_Message_not_set_case
 	}
@@ -2244,26 +2418,28 @@ type Message_builder struct {
 	// The type of message with its specific content
 
 	// Fields of oneof xxx_hidden_Message:
-	UserQuery                  *Message_UserQuery
-	AgentOutput                *Message_AgentOutput
-	ToolCall                   *Message_ToolCall
-	ToolCallResult             *Message_ToolCallResult
-	ServerEvent                *Message_ServerEvent
-	SystemQuery                *Message_SystemQuery
-	UpdateTodos                *Message_UpdateTodos
-	AgentReasoning             *Message_AgentReasoning
-	Summarization              *Message_Summarization
-	CodeReview                 *Message_CodeReview
-	UpdateReviewComments       *Message_UpdateReviewComments
-	WebSearch                  *Message_WebSearch
-	WebFetch                   *Message_WebFetch
-	DebugOutput                *Message_DebugOutput
-	ArtifactEvent              *Message_ArtifactEvent
-	InvokeSkill                *Message_InvokeSkill
-	MessagesReceivedFromAgents *Message_MessagesReceivedFromAgents
-	ModelUsed                  *Message_ModelUsed
-	EventsFromAgents           *Message_EventsFromAgents
-	PassiveSuggestionResult    *Message_PassiveSuggestionResult
+	UserQuery                   *Message_UserQuery
+	AgentOutput                 *Message_AgentOutput
+	ToolCall                    *Message_ToolCall
+	ToolCallResult              *Message_ToolCallResult
+	ServerEvent                 *Message_ServerEvent
+	SystemQuery                 *Message_SystemQuery
+	UpdateTodos                 *Message_UpdateTodos
+	AgentReasoning              *Message_AgentReasoning
+	Summarization               *Message_Summarization
+	CodeReview                  *Message_CodeReview
+	UpdateReviewComments        *Message_UpdateReviewComments
+	WebSearch                   *Message_WebSearch
+	WebFetch                    *Message_WebFetch
+	DebugOutput                 *Message_DebugOutput
+	ArtifactEvent               *Message_ArtifactEvent
+	InvokeSkill                 *Message_InvokeSkill
+	MessagesReceivedFromAgents  *Message_MessagesReceivedFromAgents
+	ModelUsed                   *Message_ModelUsed
+	EventsFromAgents            *Message_EventsFromAgents
+	PassiveSuggestionResult     *Message_PassiveSuggestionResult
+	RequestMetadata             *Message_RequestMetadata
+	OrchestrationConfigSnapshot *Message_OrchestrationConfigSnapshot
 	// -- end of xxx_hidden_Message
 }
 
@@ -2348,6 +2524,12 @@ func (b0 Message_builder) Build() *Message {
 	}
 	if b.PassiveSuggestionResult != nil {
 		x.xxx_hidden_Message = &message_PassiveSuggestionResult_{b.PassiveSuggestionResult}
+	}
+	if b.RequestMetadata != nil {
+		x.xxx_hidden_Message = &message_RequestMetadata_{b.RequestMetadata}
+	}
+	if b.OrchestrationConfigSnapshot != nil {
+		x.xxx_hidden_Message = &message_OrchestrationConfigSnapshot_{b.OrchestrationConfigSnapshot}
 	}
 	return m0
 }
@@ -2446,6 +2628,14 @@ type message_PassiveSuggestionResult_ struct {
 	PassiveSuggestionResult *Message_PassiveSuggestionResult `protobuf:"bytes,27,opt,name=passive_suggestion_result,json=passiveSuggestionResult,oneof"`
 }
 
+type message_RequestMetadata_ struct {
+	RequestMetadata *Message_RequestMetadata `protobuf:"bytes,28,opt,name=request_metadata,json=requestMetadata,oneof"`
+}
+
+type message_OrchestrationConfigSnapshot_ struct {
+	OrchestrationConfigSnapshot *Message_OrchestrationConfigSnapshot `protobuf:"bytes,29,opt,name=orchestration_config_snapshot,json=orchestrationConfigSnapshot,oneof"`
+}
+
 func (*message_UserQuery_) isMessage_Message() {}
 
 func (*message_AgentOutput_) isMessage_Message() {}
@@ -2485,6 +2675,10 @@ func (*message_ModelUsed_) isMessage_Message() {}
 func (*message_EventsFromAgents_) isMessage_Message() {}
 
 func (*message_PassiveSuggestionResult_) isMessage_Message() {}
+
+func (*message_RequestMetadata_) isMessage_Message() {}
+
+func (*message_OrchestrationConfigSnapshot_) isMessage_Message() {}
 
 // Result of a `RunShellCommand` tool call.
 type RunShellCommandResult struct {
@@ -2561,6 +2755,15 @@ func (x *RunShellCommandResult) GetPermissionDenied() *PermissionDenied {
 	return nil
 }
 
+func (x *RunShellCommandResult) GetTerminalBusy() *RunShellCommandResult_TerminalBusy {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*runShellCommandResult_TerminalBusy_); ok {
+			return x.TerminalBusy
+		}
+	}
+	return nil
+}
+
 // Deprecated: Marked as deprecated in task.proto.
 func (x *RunShellCommandResult) GetOutput() string {
 	if x != nil {
@@ -2607,6 +2810,14 @@ func (x *RunShellCommandResult) SetPermissionDenied(v *PermissionDenied) {
 		return
 	}
 	x.xxx_hidden_Result = &runShellCommandResult_PermissionDenied{v}
+}
+
+func (x *RunShellCommandResult) SetTerminalBusy(v *RunShellCommandResult_TerminalBusy) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &runShellCommandResult_TerminalBusy_{v}
 }
 
 // Deprecated: Marked as deprecated in task.proto.
@@ -2659,6 +2870,14 @@ func (x *RunShellCommandResult) HasPermissionDenied() bool {
 	return ok
 }
 
+func (x *RunShellCommandResult) HasTerminalBusy() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*runShellCommandResult_TerminalBusy_)
+	return ok
+}
+
 // Deprecated: Marked as deprecated in task.proto.
 func (x *RunShellCommandResult) HasOutput() bool {
 	if x == nil {
@@ -2702,6 +2921,12 @@ func (x *RunShellCommandResult) ClearPermissionDenied() {
 	}
 }
 
+func (x *RunShellCommandResult) ClearTerminalBusy() {
+	if _, ok := x.xxx_hidden_Result.(*runShellCommandResult_TerminalBusy_); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
 // Deprecated: Marked as deprecated in task.proto.
 func (x *RunShellCommandResult) ClearOutput() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
@@ -2718,6 +2943,7 @@ const RunShellCommandResult_Result_not_set_case case_RunShellCommandResult_Resul
 const RunShellCommandResult_LongRunningCommandSnapshot_case case_RunShellCommandResult_Result = 4
 const RunShellCommandResult_CommandFinished_case case_RunShellCommandResult_Result = 5
 const RunShellCommandResult_PermissionDenied_case case_RunShellCommandResult_Result = 6
+const RunShellCommandResult_TerminalBusy_case case_RunShellCommandResult_Result = 7
 
 func (x *RunShellCommandResult) WhichResult() case_RunShellCommandResult_Result {
 	if x == nil {
@@ -2730,6 +2956,8 @@ func (x *RunShellCommandResult) WhichResult() case_RunShellCommandResult_Result 
 		return RunShellCommandResult_CommandFinished_case
 	case *runShellCommandResult_PermissionDenied:
 		return RunShellCommandResult_PermissionDenied_case
+	case *runShellCommandResult_TerminalBusy_:
+		return RunShellCommandResult_TerminalBusy_case
 	default:
 		return RunShellCommandResult_Result_not_set_case
 	}
@@ -2750,6 +2978,7 @@ type RunShellCommandResult_builder struct {
 	CommandFinished *ShellCommandFinished
 	// The command was denied permission to run.
 	PermissionDenied *PermissionDenied
+	TerminalBusy     *RunShellCommandResult_TerminalBusy
 	// -- end of xxx_hidden_Result
 	// Deprecated; use [ShellCommandFinished::output] instead;
 	//
@@ -2777,6 +3006,9 @@ func (b0 RunShellCommandResult_builder) Build() *RunShellCommandResult {
 	}
 	if b.PermissionDenied != nil {
 		x.xxx_hidden_Result = &runShellCommandResult_PermissionDenied{b.PermissionDenied}
+	}
+	if b.TerminalBusy != nil {
+		x.xxx_hidden_Result = &runShellCommandResult_TerminalBusy_{b.TerminalBusy}
 	}
 	if b.Output != nil {
 		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
@@ -2819,11 +3051,17 @@ type runShellCommandResult_PermissionDenied struct {
 	PermissionDenied *PermissionDenied `protobuf:"bytes,6,opt,name=permission_denied,json=permissionDenied,oneof"`
 }
 
+type runShellCommandResult_TerminalBusy_ struct {
+	TerminalBusy *RunShellCommandResult_TerminalBusy `protobuf:"bytes,7,opt,name=terminal_busy,json=terminalBusy,oneof"`
+}
+
 func (*runShellCommandResult_LongRunningCommandSnapshot) isRunShellCommandResult_Result() {}
 
 func (*runShellCommandResult_CommandFinished) isRunShellCommandResult_Result() {}
 
 func (*runShellCommandResult_PermissionDenied) isRunShellCommandResult_Result() {}
+
+func (*runShellCommandResult_TerminalBusy_) isRunShellCommandResult_Result() {}
 
 // Result of a `ReadFiles` tool call.
 type ReadFilesResult struct {
@@ -5145,6 +5383,8 @@ type ShellCommandFinished struct {
 	xxx_hidden_Output      *string                `protobuf:"bytes,1,opt,name=output"`
 	xxx_hidden_ExitCode    int32                  `protobuf:"varint,2,opt,name=exit_code,json=exitCode"`
 	xxx_hidden_CommandId   *string                `protobuf:"bytes,3,opt,name=command_id,json=commandId"`
+	xxx_hidden_StartTs     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=start_ts,json=startTs"`
+	xxx_hidden_FinishTs    *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=finish_ts,json=finishTs"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
@@ -5203,19 +5443,41 @@ func (x *ShellCommandFinished) GetCommandId() string {
 	return ""
 }
 
+func (x *ShellCommandFinished) GetStartTs() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_StartTs
+	}
+	return nil
+}
+
+func (x *ShellCommandFinished) GetFinishTs() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_FinishTs
+	}
+	return nil
+}
+
 func (x *ShellCommandFinished) SetOutput(v string) {
 	x.xxx_hidden_Output = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
 }
 
 func (x *ShellCommandFinished) SetExitCode(v int32) {
 	x.xxx_hidden_ExitCode = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
 }
 
 func (x *ShellCommandFinished) SetCommandId(v string) {
 	x.xxx_hidden_CommandId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *ShellCommandFinished) SetStartTs(v *timestamppb.Timestamp) {
+	x.xxx_hidden_StartTs = v
+}
+
+func (x *ShellCommandFinished) SetFinishTs(v *timestamppb.Timestamp) {
+	x.xxx_hidden_FinishTs = v
 }
 
 func (x *ShellCommandFinished) HasOutput() bool {
@@ -5239,6 +5501,20 @@ func (x *ShellCommandFinished) HasCommandId() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
 }
 
+func (x *ShellCommandFinished) HasStartTs() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_StartTs != nil
+}
+
+func (x *ShellCommandFinished) HasFinishTs() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_FinishTs != nil
+}
+
 func (x *ShellCommandFinished) ClearOutput() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Output = nil
@@ -5254,12 +5530,22 @@ func (x *ShellCommandFinished) ClearCommandId() {
 	x.xxx_hidden_CommandId = nil
 }
 
+func (x *ShellCommandFinished) ClearStartTs() {
+	x.xxx_hidden_StartTs = nil
+}
+
+func (x *ShellCommandFinished) ClearFinishTs() {
+	x.xxx_hidden_FinishTs = nil
+}
+
 type ShellCommandFinished_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
 	Output    *string
 	ExitCode  *int32
 	CommandId *string
+	StartTs   *timestamppb.Timestamp
+	FinishTs  *timestamppb.Timestamp
 }
 
 func (b0 ShellCommandFinished_builder) Build() *ShellCommandFinished {
@@ -5267,17 +5553,19 @@ func (b0 ShellCommandFinished_builder) Build() *ShellCommandFinished {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Output != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
 		x.xxx_hidden_Output = b.Output
 	}
 	if b.ExitCode != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
 		x.xxx_hidden_ExitCode = *b.ExitCode
 	}
 	if b.CommandId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
 		x.xxx_hidden_CommandId = b.CommandId
 	}
+	x.xxx_hidden_StartTs = b.StartTs
+	x.xxx_hidden_FinishTs = b.FinishTs
 	return m0
 }
 
@@ -8748,14 +9036,15 @@ func (*startAgentV2Result_Error_) isStartAgentV2Result_Result() {}
 
 // A client tool call to send a message to one or more agents.
 type SendMessageToAgent struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Addresses   []string               `protobuf:"bytes,1,rep,name=addresses"`
-	xxx_hidden_Subject     *string                `protobuf:"bytes,2,opt,name=subject"`
-	xxx_hidden_Message     *string                `protobuf:"bytes,3,opt,name=message"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state                              protoimpl.MessageState             `protogen:"opaque.v1"`
+	xxx_hidden_Addresses               []string                           `protobuf:"bytes,1,rep,name=addresses"`
+	xxx_hidden_Subject                 *string                            `protobuf:"bytes,2,opt,name=subject"`
+	xxx_hidden_Message                 *string                            `protobuf:"bytes,3,opt,name=message"`
+	xxx_hidden_GithubCommitAttribution *RunAgents_GitHubCommitAttribution `protobuf:"bytes,4,opt,name=github_commit_attribution,json=githubCommitAttribution"`
+	XXX_raceDetectHookData             protoimpl.RaceDetectHookData
+	XXX_presence                       [1]uint32
+	unknownFields                      protoimpl.UnknownFields
+	sizeCache                          protoimpl.SizeCache
 }
 
 func (x *SendMessageToAgent) Reset() {
@@ -8810,18 +9099,29 @@ func (x *SendMessageToAgent) GetMessage() string {
 	return ""
 }
 
+func (x *SendMessageToAgent) GetGithubCommitAttribution() *RunAgents_GitHubCommitAttribution {
+	if x != nil {
+		return x.xxx_hidden_GithubCommitAttribution
+	}
+	return nil
+}
+
 func (x *SendMessageToAgent) SetAddresses(v []string) {
 	x.xxx_hidden_Addresses = v
 }
 
 func (x *SendMessageToAgent) SetSubject(v string) {
 	x.xxx_hidden_Subject = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
 }
 
 func (x *SendMessageToAgent) SetMessage(v string) {
 	x.xxx_hidden_Message = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *SendMessageToAgent) SetGithubCommitAttribution(v *RunAgents_GitHubCommitAttribution) {
+	x.xxx_hidden_GithubCommitAttribution = v
 }
 
 func (x *SendMessageToAgent) HasSubject() bool {
@@ -8838,6 +9138,13 @@ func (x *SendMessageToAgent) HasMessage() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
 }
 
+func (x *SendMessageToAgent) HasGithubCommitAttribution() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_GithubCommitAttribution != nil
+}
+
 func (x *SendMessageToAgent) ClearSubject() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
 	x.xxx_hidden_Subject = nil
@@ -8848,6 +9155,10 @@ func (x *SendMessageToAgent) ClearMessage() {
 	x.xxx_hidden_Message = nil
 }
 
+func (x *SendMessageToAgent) ClearGithubCommitAttribution() {
+	x.xxx_hidden_GithubCommitAttribution = nil
+}
+
 type SendMessageToAgent_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -8856,7 +9167,8 @@ type SendMessageToAgent_builder struct {
 	// The subject line of the message.
 	Subject *string
 	// The body of the message.
-	Message *string
+	Message                 *string
+	GithubCommitAttribution *RunAgents_GitHubCommitAttribution
 }
 
 func (b0 SendMessageToAgent_builder) Build() *SendMessageToAgent {
@@ -8865,13 +9177,14 @@ func (b0 SendMessageToAgent_builder) Build() *SendMessageToAgent {
 	_, _ = b, x
 	x.xxx_hidden_Addresses = b.Addresses
 	if b.Subject != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
 		x.xxx_hidden_Subject = b.Subject
 	}
 	if b.Message != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
 		x.xxx_hidden_Message = b.Message
 	}
+	x.xxx_hidden_GithubCommitAttribution = b.GithubCommitAttribution
 	return m0
 }
 
@@ -9556,6 +9869,450 @@ func (*uploadFileArtifactResult_Success_) isUploadFileArtifactResult_Result() {}
 
 func (*uploadFileArtifactResult_Error_) isUploadFileArtifactResult_Result() {}
 
+type RunAgents struct {
+	state                              protoimpl.MessageState             `protogen:"opaque.v1"`
+	xxx_hidden_GithubCommitAttribution *RunAgents_GitHubCommitAttribution `protobuf:"bytes,1,opt,name=github_commit_attribution,json=githubCommitAttribution"`
+	xxx_hidden_Metadata                map[string]string                  `protobuf:"bytes,2,rep,name=metadata" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	xxx_hidden_Summary                 *string                            `protobuf:"bytes,3,opt,name=summary"`
+	xxx_hidden_BasePrompt              *string                            `protobuf:"bytes,4,opt,name=base_prompt,json=basePrompt"`
+	xxx_hidden_Skills                  *[]*SkillRef                       `protobuf:"bytes,5,rep,name=skills"`
+	xxx_hidden_ModelId                 *string                            `protobuf:"bytes,6,opt,name=model_id,json=modelId"`
+	xxx_hidden_Harness                 *Harness                           `protobuf:"bytes,7,opt,name=harness"`
+	xxx_hidden_AgentRunConfigs         *[]*RunAgents_AgentRunConfig       `protobuf:"bytes,8,rep,name=agent_run_configs,json=agentRunConfigs"`
+	xxx_hidden_ExecutionMode           isRunAgents_ExecutionMode          `protobuf_oneof:"execution_mode"`
+	xxx_hidden_PlanId                  *string                            `protobuf:"bytes,11,opt,name=plan_id,json=planId"`
+	XXX_raceDetectHookData             protoimpl.RaceDetectHookData
+	XXX_presence                       [1]uint32
+	unknownFields                      protoimpl.UnknownFields
+	sizeCache                          protoimpl.SizeCache
+}
+
+func (x *RunAgents) Reset() {
+	*x = RunAgents{}
+	mi := &file_task_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgents) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgents) ProtoMessage() {}
+
+func (x *RunAgents) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgents) GetGithubCommitAttribution() *RunAgents_GitHubCommitAttribution {
+	if x != nil {
+		return x.xxx_hidden_GithubCommitAttribution
+	}
+	return nil
+}
+
+func (x *RunAgents) GetMetadata() map[string]string {
+	if x != nil {
+		return x.xxx_hidden_Metadata
+	}
+	return nil
+}
+
+func (x *RunAgents) GetSummary() string {
+	if x != nil {
+		if x.xxx_hidden_Summary != nil {
+			return *x.xxx_hidden_Summary
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents) GetBasePrompt() string {
+	if x != nil {
+		if x.xxx_hidden_BasePrompt != nil {
+			return *x.xxx_hidden_BasePrompt
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents) GetSkills() []*SkillRef {
+	if x != nil {
+		if x.xxx_hidden_Skills != nil {
+			return *x.xxx_hidden_Skills
+		}
+	}
+	return nil
+}
+
+func (x *RunAgents) GetModelId() string {
+	if x != nil {
+		if x.xxx_hidden_ModelId != nil {
+			return *x.xxx_hidden_ModelId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents) GetHarness() *Harness {
+	if x != nil {
+		return x.xxx_hidden_Harness
+	}
+	return nil
+}
+
+func (x *RunAgents) GetAgentRunConfigs() []*RunAgents_AgentRunConfig {
+	if x != nil {
+		if x.xxx_hidden_AgentRunConfigs != nil {
+			return *x.xxx_hidden_AgentRunConfigs
+		}
+	}
+	return nil
+}
+
+func (x *RunAgents) GetLocal() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_ExecutionMode.(*runAgents_Local); ok {
+			return x.Local
+		}
+	}
+	return nil
+}
+
+func (x *RunAgents) GetRemote() *RunAgents_Remote {
+	if x != nil {
+		if x, ok := x.xxx_hidden_ExecutionMode.(*runAgents_Remote_); ok {
+			return x.Remote
+		}
+	}
+	return nil
+}
+
+func (x *RunAgents) GetPlanId() string {
+	if x != nil {
+		if x.xxx_hidden_PlanId != nil {
+			return *x.xxx_hidden_PlanId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents) SetGithubCommitAttribution(v *RunAgents_GitHubCommitAttribution) {
+	x.xxx_hidden_GithubCommitAttribution = v
+}
+
+func (x *RunAgents) SetMetadata(v map[string]string) {
+	x.xxx_hidden_Metadata = v
+}
+
+func (x *RunAgents) SetSummary(v string) {
+	x.xxx_hidden_Summary = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 10)
+}
+
+func (x *RunAgents) SetBasePrompt(v string) {
+	x.xxx_hidden_BasePrompt = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 10)
+}
+
+func (x *RunAgents) SetSkills(v []*SkillRef) {
+	x.xxx_hidden_Skills = &v
+}
+
+func (x *RunAgents) SetModelId(v string) {
+	x.xxx_hidden_ModelId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 10)
+}
+
+func (x *RunAgents) SetHarness(v *Harness) {
+	x.xxx_hidden_Harness = v
+}
+
+func (x *RunAgents) SetAgentRunConfigs(v []*RunAgents_AgentRunConfig) {
+	x.xxx_hidden_AgentRunConfigs = &v
+}
+
+func (x *RunAgents) SetLocal(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_ExecutionMode = nil
+		return
+	}
+	x.xxx_hidden_ExecutionMode = &runAgents_Local{v}
+}
+
+func (x *RunAgents) SetRemote(v *RunAgents_Remote) {
+	if v == nil {
+		x.xxx_hidden_ExecutionMode = nil
+		return
+	}
+	x.xxx_hidden_ExecutionMode = &runAgents_Remote_{v}
+}
+
+func (x *RunAgents) SetPlanId(v string) {
+	x.xxx_hidden_PlanId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 9, 10)
+}
+
+func (x *RunAgents) HasGithubCommitAttribution() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_GithubCommitAttribution != nil
+}
+
+func (x *RunAgents) HasSummary() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *RunAgents) HasBasePrompt() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *RunAgents) HasModelId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *RunAgents) HasHarness() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Harness != nil
+}
+
+func (x *RunAgents) HasExecutionMode() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ExecutionMode != nil
+}
+
+func (x *RunAgents) HasLocal() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_ExecutionMode.(*runAgents_Local)
+	return ok
+}
+
+func (x *RunAgents) HasRemote() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_ExecutionMode.(*runAgents_Remote_)
+	return ok
+}
+
+func (x *RunAgents) HasPlanId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 9)
+}
+
+func (x *RunAgents) ClearGithubCommitAttribution() {
+	x.xxx_hidden_GithubCommitAttribution = nil
+}
+
+func (x *RunAgents) ClearSummary() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Summary = nil
+}
+
+func (x *RunAgents) ClearBasePrompt() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_BasePrompt = nil
+}
+
+func (x *RunAgents) ClearModelId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_ModelId = nil
+}
+
+func (x *RunAgents) ClearHarness() {
+	x.xxx_hidden_Harness = nil
+}
+
+func (x *RunAgents) ClearExecutionMode() {
+	x.xxx_hidden_ExecutionMode = nil
+}
+
+func (x *RunAgents) ClearLocal() {
+	if _, ok := x.xxx_hidden_ExecutionMode.(*runAgents_Local); ok {
+		x.xxx_hidden_ExecutionMode = nil
+	}
+}
+
+func (x *RunAgents) ClearRemote() {
+	if _, ok := x.xxx_hidden_ExecutionMode.(*runAgents_Remote_); ok {
+		x.xxx_hidden_ExecutionMode = nil
+	}
+}
+
+func (x *RunAgents) ClearPlanId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 9)
+	x.xxx_hidden_PlanId = nil
+}
+
+const RunAgents_ExecutionMode_not_set_case case_RunAgents_ExecutionMode = 0
+const RunAgents_Local_case case_RunAgents_ExecutionMode = 9
+const RunAgents_Remote_case case_RunAgents_ExecutionMode = 10
+
+func (x *RunAgents) WhichExecutionMode() case_RunAgents_ExecutionMode {
+	if x == nil {
+		return RunAgents_ExecutionMode_not_set_case
+	}
+	switch x.xxx_hidden_ExecutionMode.(type) {
+	case *runAgents_Local:
+		return RunAgents_Local_case
+	case *runAgents_Remote_:
+		return RunAgents_Remote_case
+	default:
+		return RunAgents_ExecutionMode_not_set_case
+	}
+}
+
+type RunAgents_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	GithubCommitAttribution *RunAgents_GitHubCommitAttribution
+	Metadata                map[string]string
+	Summary                 *string
+	BasePrompt              *string
+	Skills                  []*SkillRef
+	ModelId                 *string
+	Harness                 *Harness
+	AgentRunConfigs         []*RunAgents_AgentRunConfig
+	// Fields of oneof xxx_hidden_ExecutionMode:
+	Local  *emptypb.Empty
+	Remote *RunAgents_Remote
+	// -- end of xxx_hidden_ExecutionMode
+	PlanId *string
+}
+
+func (b0 RunAgents_builder) Build() *RunAgents {
+	m0 := &RunAgents{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_GithubCommitAttribution = b.GithubCommitAttribution
+	x.xxx_hidden_Metadata = b.Metadata
+	if b.Summary != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 10)
+		x.xxx_hidden_Summary = b.Summary
+	}
+	if b.BasePrompt != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 10)
+		x.xxx_hidden_BasePrompt = b.BasePrompt
+	}
+	x.xxx_hidden_Skills = &b.Skills
+	if b.ModelId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 10)
+		x.xxx_hidden_ModelId = b.ModelId
+	}
+	x.xxx_hidden_Harness = b.Harness
+	x.xxx_hidden_AgentRunConfigs = &b.AgentRunConfigs
+	if b.Local != nil {
+		x.xxx_hidden_ExecutionMode = &runAgents_Local{b.Local}
+	}
+	if b.Remote != nil {
+		x.xxx_hidden_ExecutionMode = &runAgents_Remote_{b.Remote}
+	}
+	if b.PlanId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 9, 10)
+		x.xxx_hidden_PlanId = b.PlanId
+	}
+	return m0
+}
+
+type case_RunAgents_ExecutionMode protoreflect.FieldNumber
+
+func (x case_RunAgents_ExecutionMode) String() string {
+	md := file_task_proto_msgTypes[48].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isRunAgents_ExecutionMode interface {
+	isRunAgents_ExecutionMode()
+}
+
+type runAgents_Local struct {
+	Local *emptypb.Empty `protobuf:"bytes,9,opt,name=local,oneof"`
+}
+
+type runAgents_Remote_ struct {
+	Remote *RunAgents_Remote `protobuf:"bytes,10,opt,name=remote,oneof"`
+}
+
+func (*runAgents_Local) isRunAgents_ExecutionMode() {}
+
+func (*runAgents_Remote_) isRunAgents_ExecutionMode() {}
+
+type WaitForEventsResult struct {
+	state         protoimpl.MessageState `protogen:"opaque.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WaitForEventsResult) Reset() {
+	*x = WaitForEventsResult{}
+	mi := &file_task_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WaitForEventsResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WaitForEventsResult) ProtoMessage() {}
+
+func (x *WaitForEventsResult) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+type WaitForEventsResult_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+}
+
+func (b0 WaitForEventsResult_builder) Build() *WaitForEventsResult {
+	m0 := &WaitForEventsResult{}
+	b, x := &b0, m0
+	_, _ = b, x
+	return m0
+}
+
 type PassiveSuggestionResultType struct {
 	state                 protoimpl.MessageState                   `protogen:"opaque.v1"`
 	xxx_hidden_Trigger    isPassiveSuggestionResultType_Trigger    `protobuf_oneof:"trigger"`
@@ -9566,7 +10323,7 @@ type PassiveSuggestionResultType struct {
 
 func (x *PassiveSuggestionResultType) Reset() {
 	*x = PassiveSuggestionResultType{}
-	mi := &file_task_proto_msgTypes[48]
+	mi := &file_task_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9578,7 +10335,7 @@ func (x *PassiveSuggestionResultType) String() string {
 func (*PassiveSuggestionResultType) ProtoMessage() {}
 
 func (x *PassiveSuggestionResultType) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[48]
+	mi := &file_task_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9806,7 +10563,7 @@ func (b0 PassiveSuggestionResultType_builder) Build() *PassiveSuggestionResultTy
 type case_PassiveSuggestionResultType_Trigger protoreflect.FieldNumber
 
 func (x case_PassiveSuggestionResultType_Trigger) String() string {
-	md := file_task_proto_msgTypes[48].Descriptor()
+	md := file_task_proto_msgTypes[50].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -9816,7 +10573,7 @@ func (x case_PassiveSuggestionResultType_Trigger) String() string {
 type case_PassiveSuggestionResultType_Suggestion protoreflect.FieldNumber
 
 func (x case_PassiveSuggestionResultType_Suggestion) String() string {
-	md := file_task_proto_msgTypes[48].Descriptor()
+	md := file_task_proto_msgTypes[50].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -9857,7 +10614,7 @@ func (*passiveSuggestionResultType_CodeDiff_) isPassiveSuggestionResultType_Sugg
 
 type RawImage struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Data        []byte                 `protobuf:"bytes,1,opt,name=data"`
+	xxx_hidden_Source      isRawImage_Source      `protobuf_oneof:"source"`
 	xxx_hidden_MimeType    *string                `protobuf:"bytes,2,opt,name=mime_type,json=mimeType"`
 	xxx_hidden_Width       int32                  `protobuf:"varint,3,opt,name=width"`
 	xxx_hidden_Height      int32                  `protobuf:"varint,4,opt,name=height"`
@@ -9869,7 +10626,7 @@ type RawImage struct {
 
 func (x *RawImage) Reset() {
 	*x = RawImage{}
-	mi := &file_task_proto_msgTypes[49]
+	mi := &file_task_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9881,7 +10638,7 @@ func (x *RawImage) String() string {
 func (*RawImage) ProtoMessage() {}
 
 func (x *RawImage) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[49]
+	mi := &file_task_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9894,7 +10651,18 @@ func (x *RawImage) ProtoReflect() protoreflect.Message {
 
 func (x *RawImage) GetData() []byte {
 	if x != nil {
-		return x.xxx_hidden_Data
+		if x, ok := x.xxx_hidden_Source.(*rawImage_Data); ok {
+			return x.Data
+		}
+	}
+	return nil
+}
+
+func (x *RawImage) GetStoredRef() *StoredScreenshotRef {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Source.(*rawImage_StoredRef); ok {
+			return x.StoredRef
+		}
 	}
 	return nil
 }
@@ -9927,8 +10695,15 @@ func (x *RawImage) SetData(v []byte) {
 	if v == nil {
 		v = []byte{}
 	}
-	x.xxx_hidden_Data = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+	x.xxx_hidden_Source = &rawImage_Data{v}
+}
+
+func (x *RawImage) SetStoredRef(v *StoredScreenshotRef) {
+	if v == nil {
+		x.xxx_hidden_Source = nil
+		return
+	}
+	x.xxx_hidden_Source = &rawImage_StoredRef{v}
 }
 
 func (x *RawImage) SetMimeType(v string) {
@@ -9946,11 +10721,27 @@ func (x *RawImage) SetHeight(v int32) {
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
 }
 
+func (x *RawImage) HasSource() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Source != nil
+}
+
 func (x *RawImage) HasData() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+	_, ok := x.xxx_hidden_Source.(*rawImage_Data)
+	return ok
+}
+
+func (x *RawImage) HasStoredRef() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Source.(*rawImage_StoredRef)
+	return ok
 }
 
 func (x *RawImage) HasMimeType() bool {
@@ -9974,9 +10765,20 @@ func (x *RawImage) HasHeight() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
 }
 
+func (x *RawImage) ClearSource() {
+	x.xxx_hidden_Source = nil
+}
+
 func (x *RawImage) ClearData() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
-	x.xxx_hidden_Data = nil
+	if _, ok := x.xxx_hidden_Source.(*rawImage_Data); ok {
+		x.xxx_hidden_Source = nil
+	}
+}
+
+func (x *RawImage) ClearStoredRef() {
+	if _, ok := x.xxx_hidden_Source.(*rawImage_StoredRef); ok {
+		x.xxx_hidden_Source = nil
+	}
 }
 
 func (x *RawImage) ClearMimeType() {
@@ -9994,11 +10796,32 @@ func (x *RawImage) ClearHeight() {
 	x.xxx_hidden_Height = 0
 }
 
+const RawImage_Source_not_set_case case_RawImage_Source = 0
+const RawImage_Data_case case_RawImage_Source = 1
+const RawImage_StoredRef_case case_RawImage_Source = 5
+
+func (x *RawImage) WhichSource() case_RawImage_Source {
+	if x == nil {
+		return RawImage_Source_not_set_case
+	}
+	switch x.xxx_hidden_Source.(type) {
+	case *rawImage_Data:
+		return RawImage_Data_case
+	case *rawImage_StoredRef:
+		return RawImage_StoredRef_case
+	default:
+		return RawImage_Source_not_set_case
+	}
+}
+
 type RawImage_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
+	// Fields of oneof xxx_hidden_Source:
 	// Raw image bytes.
-	Data []byte
+	Data      []byte
+	StoredRef *StoredScreenshotRef
+	// -- end of xxx_hidden_Source
 	// MIME type of the image content (e.g., "image/png").
 	MimeType *string
 	// The width of the image, in pixels.
@@ -10012,8 +10835,10 @@ func (b0 RawImage_builder) Build() *RawImage {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Data != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
-		x.xxx_hidden_Data = b.Data
+		x.xxx_hidden_Source = &rawImage_Data{b.Data}
+	}
+	if b.StoredRef != nil {
+		x.xxx_hidden_Source = &rawImage_StoredRef{b.StoredRef}
 	}
 	if b.MimeType != nil {
 		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
@@ -10030,6 +10855,1899 @@ func (b0 RawImage_builder) Build() *RawImage {
 	return m0
 }
 
+type case_RawImage_Source protoreflect.FieldNumber
+
+func (x case_RawImage_Source) String() string {
+	md := file_task_proto_msgTypes[51].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isRawImage_Source interface {
+	isRawImage_Source()
+}
+
+type rawImage_Data struct {
+	// Raw image bytes.
+	Data []byte `protobuf:"bytes,1,opt,name=data,oneof"`
+}
+
+type rawImage_StoredRef struct {
+	StoredRef *StoredScreenshotRef `protobuf:"bytes,5,opt,name=stored_ref,json=storedRef,oneof"`
+}
+
+func (*rawImage_Data) isRawImage_Source() {}
+
+func (*rawImage_StoredRef) isRawImage_Source() {}
+
+type StoredScreenshotRef struct {
+	state                     protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_ScreenshotUid  *string                `protobuf:"bytes,1,opt,name=screenshot_uid,json=screenshotUid"`
+	xxx_hidden_ConversationId *string                `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId"`
+	xxx_hidden_SizeBytes      int64                  `protobuf:"varint,3,opt,name=size_bytes,json=sizeBytes"`
+	XXX_raceDetectHookData    protoimpl.RaceDetectHookData
+	XXX_presence              [1]uint32
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
+}
+
+func (x *StoredScreenshotRef) Reset() {
+	*x = StoredScreenshotRef{}
+	mi := &file_task_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StoredScreenshotRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StoredScreenshotRef) ProtoMessage() {}
+
+func (x *StoredScreenshotRef) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *StoredScreenshotRef) GetScreenshotUid() string {
+	if x != nil {
+		if x.xxx_hidden_ScreenshotUid != nil {
+			return *x.xxx_hidden_ScreenshotUid
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *StoredScreenshotRef) GetConversationId() string {
+	if x != nil {
+		if x.xxx_hidden_ConversationId != nil {
+			return *x.xxx_hidden_ConversationId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *StoredScreenshotRef) GetSizeBytes() int64 {
+	if x != nil {
+		return x.xxx_hidden_SizeBytes
+	}
+	return 0
+}
+
+func (x *StoredScreenshotRef) SetScreenshotUid(v string) {
+	x.xxx_hidden_ScreenshotUid = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *StoredScreenshotRef) SetConversationId(v string) {
+	x.xxx_hidden_ConversationId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *StoredScreenshotRef) SetSizeBytes(v int64) {
+	x.xxx_hidden_SizeBytes = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *StoredScreenshotRef) HasScreenshotUid() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *StoredScreenshotRef) HasConversationId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *StoredScreenshotRef) HasSizeBytes() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *StoredScreenshotRef) ClearScreenshotUid() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_ScreenshotUid = nil
+}
+
+func (x *StoredScreenshotRef) ClearConversationId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_ConversationId = nil
+}
+
+func (x *StoredScreenshotRef) ClearSizeBytes() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_SizeBytes = 0
+}
+
+type StoredScreenshotRef_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	ScreenshotUid  *string
+	ConversationId *string
+	SizeBytes      *int64
+}
+
+func (b0 StoredScreenshotRef_builder) Build() *StoredScreenshotRef {
+	m0 := &StoredScreenshotRef{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.ScreenshotUid != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_ScreenshotUid = b.ScreenshotUid
+	}
+	if b.ConversationId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_ConversationId = b.ConversationId
+	}
+	if b.SizeBytes != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_SizeBytes = *b.SizeBytes
+	}
+	return m0
+}
+
+type WindowInfo struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_WindowId    *string                `protobuf:"bytes,1,opt,name=window_id,json=windowId"`
+	xxx_hidden_Pid         int32                  `protobuf:"varint,2,opt,name=pid"`
+	xxx_hidden_AppName     *string                `protobuf:"bytes,3,opt,name=app_name,json=appName"`
+	xxx_hidden_Title       *string                `protobuf:"bytes,4,opt,name=title"`
+	xxx_hidden_Layer       int32                  `protobuf:"varint,5,opt,name=layer"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *WindowInfo) Reset() {
+	*x = WindowInfo{}
+	mi := &file_task_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WindowInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WindowInfo) ProtoMessage() {}
+
+func (x *WindowInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *WindowInfo) GetWindowId() string {
+	if x != nil {
+		if x.xxx_hidden_WindowId != nil {
+			return *x.xxx_hidden_WindowId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *WindowInfo) GetPid() int32 {
+	if x != nil {
+		return x.xxx_hidden_Pid
+	}
+	return 0
+}
+
+func (x *WindowInfo) GetAppName() string {
+	if x != nil {
+		if x.xxx_hidden_AppName != nil {
+			return *x.xxx_hidden_AppName
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *WindowInfo) GetTitle() string {
+	if x != nil {
+		if x.xxx_hidden_Title != nil {
+			return *x.xxx_hidden_Title
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *WindowInfo) GetLayer() int32 {
+	if x != nil {
+		return x.xxx_hidden_Layer
+	}
+	return 0
+}
+
+func (x *WindowInfo) SetWindowId(v string) {
+	x.xxx_hidden_WindowId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
+}
+
+func (x *WindowInfo) SetPid(v int32) {
+	x.xxx_hidden_Pid = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+}
+
+func (x *WindowInfo) SetAppName(v string) {
+	x.xxx_hidden_AppName = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *WindowInfo) SetTitle(v string) {
+	x.xxx_hidden_Title = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+}
+
+func (x *WindowInfo) SetLayer(v int32) {
+	x.xxx_hidden_Layer = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
+}
+
+func (x *WindowInfo) HasWindowId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *WindowInfo) HasPid() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *WindowInfo) HasAppName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *WindowInfo) HasTitle() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *WindowInfo) HasLayer() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *WindowInfo) ClearWindowId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_WindowId = nil
+}
+
+func (x *WindowInfo) ClearPid() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Pid = 0
+}
+
+func (x *WindowInfo) ClearAppName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_AppName = nil
+}
+
+func (x *WindowInfo) ClearTitle() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Title = nil
+}
+
+func (x *WindowInfo) ClearLayer() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_Layer = 0
+}
+
+type WindowInfo_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	WindowId *string
+	Pid      *int32
+	AppName  *string
+	Title    *string
+	Layer    *int32
+}
+
+func (b0 WindowInfo_builder) Build() *WindowInfo {
+	m0 := &WindowInfo{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.WindowId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
+		x.xxx_hidden_WindowId = b.WindowId
+	}
+	if b.Pid != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		x.xxx_hidden_Pid = *b.Pid
+	}
+	if b.AppName != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		x.xxx_hidden_AppName = b.AppName
+	}
+	if b.Title != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
+		x.xxx_hidden_Title = b.Title
+	}
+	if b.Layer != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		x.xxx_hidden_Layer = *b.Layer
+	}
+	return m0
+}
+
+type StartRecordingResult struct {
+	state             protoimpl.MessageState        `protogen:"opaque.v1"`
+	xxx_hidden_Result isStartRecordingResult_Result `protobuf_oneof:"result"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *StartRecordingResult) Reset() {
+	*x = StartRecordingResult{}
+	mi := &file_task_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartRecordingResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartRecordingResult) ProtoMessage() {}
+
+func (x *StartRecordingResult) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *StartRecordingResult) GetSuccess() *StartRecordingResult_Success {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*startRecordingResult_Success_); ok {
+			return x.Success
+		}
+	}
+	return nil
+}
+
+func (x *StartRecordingResult) GetError() *StartRecordingResult_Error {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*startRecordingResult_Error_); ok {
+			return x.Error
+		}
+	}
+	return nil
+}
+
+func (x *StartRecordingResult) SetSuccess(v *StartRecordingResult_Success) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &startRecordingResult_Success_{v}
+}
+
+func (x *StartRecordingResult) SetError(v *StartRecordingResult_Error) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &startRecordingResult_Error_{v}
+}
+
+func (x *StartRecordingResult) HasResult() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Result != nil
+}
+
+func (x *StartRecordingResult) HasSuccess() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*startRecordingResult_Success_)
+	return ok
+}
+
+func (x *StartRecordingResult) HasError() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*startRecordingResult_Error_)
+	return ok
+}
+
+func (x *StartRecordingResult) ClearResult() {
+	x.xxx_hidden_Result = nil
+}
+
+func (x *StartRecordingResult) ClearSuccess() {
+	if _, ok := x.xxx_hidden_Result.(*startRecordingResult_Success_); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *StartRecordingResult) ClearError() {
+	if _, ok := x.xxx_hidden_Result.(*startRecordingResult_Error_); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+const StartRecordingResult_Result_not_set_case case_StartRecordingResult_Result = 0
+const StartRecordingResult_Success_case case_StartRecordingResult_Result = 1
+const StartRecordingResult_Error_case case_StartRecordingResult_Result = 2
+
+func (x *StartRecordingResult) WhichResult() case_StartRecordingResult_Result {
+	if x == nil {
+		return StartRecordingResult_Result_not_set_case
+	}
+	switch x.xxx_hidden_Result.(type) {
+	case *startRecordingResult_Success_:
+		return StartRecordingResult_Success_case
+	case *startRecordingResult_Error_:
+		return StartRecordingResult_Error_case
+	default:
+		return StartRecordingResult_Result_not_set_case
+	}
+}
+
+type StartRecordingResult_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Fields of oneof xxx_hidden_Result:
+	Success *StartRecordingResult_Success
+	Error   *StartRecordingResult_Error
+	// -- end of xxx_hidden_Result
+}
+
+func (b0 StartRecordingResult_builder) Build() *StartRecordingResult {
+	m0 := &StartRecordingResult{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Success != nil {
+		x.xxx_hidden_Result = &startRecordingResult_Success_{b.Success}
+	}
+	if b.Error != nil {
+		x.xxx_hidden_Result = &startRecordingResult_Error_{b.Error}
+	}
+	return m0
+}
+
+type case_StartRecordingResult_Result protoreflect.FieldNumber
+
+func (x case_StartRecordingResult_Result) String() string {
+	md := file_task_proto_msgTypes[54].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isStartRecordingResult_Result interface {
+	isStartRecordingResult_Result()
+}
+
+type startRecordingResult_Success_ struct {
+	Success *StartRecordingResult_Success `protobuf:"bytes,1,opt,name=success,oneof"`
+}
+
+type startRecordingResult_Error_ struct {
+	Error *StartRecordingResult_Error `protobuf:"bytes,2,opt,name=error,oneof"`
+}
+
+func (*startRecordingResult_Success_) isStartRecordingResult_Result() {}
+
+func (*startRecordingResult_Error_) isStartRecordingResult_Result() {}
+
+type NarrateResult struct {
+	state             protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Result isNarrateResult_Result `protobuf_oneof:"result"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *NarrateResult) Reset() {
+	*x = NarrateResult{}
+	mi := &file_task_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NarrateResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NarrateResult) ProtoMessage() {}
+
+func (x *NarrateResult) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *NarrateResult) GetSuccess() *NarrateResult_Success {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*narrateResult_Success_); ok {
+			return x.Success
+		}
+	}
+	return nil
+}
+
+func (x *NarrateResult) GetError() *NarrateResult_Error {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*narrateResult_Error_); ok {
+			return x.Error
+		}
+	}
+	return nil
+}
+
+func (x *NarrateResult) SetSuccess(v *NarrateResult_Success) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &narrateResult_Success_{v}
+}
+
+func (x *NarrateResult) SetError(v *NarrateResult_Error) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &narrateResult_Error_{v}
+}
+
+func (x *NarrateResult) HasResult() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Result != nil
+}
+
+func (x *NarrateResult) HasSuccess() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*narrateResult_Success_)
+	return ok
+}
+
+func (x *NarrateResult) HasError() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*narrateResult_Error_)
+	return ok
+}
+
+func (x *NarrateResult) ClearResult() {
+	x.xxx_hidden_Result = nil
+}
+
+func (x *NarrateResult) ClearSuccess() {
+	if _, ok := x.xxx_hidden_Result.(*narrateResult_Success_); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *NarrateResult) ClearError() {
+	if _, ok := x.xxx_hidden_Result.(*narrateResult_Error_); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+const NarrateResult_Result_not_set_case case_NarrateResult_Result = 0
+const NarrateResult_Success_case case_NarrateResult_Result = 1
+const NarrateResult_Error_case case_NarrateResult_Result = 2
+
+func (x *NarrateResult) WhichResult() case_NarrateResult_Result {
+	if x == nil {
+		return NarrateResult_Result_not_set_case
+	}
+	switch x.xxx_hidden_Result.(type) {
+	case *narrateResult_Success_:
+		return NarrateResult_Success_case
+	case *narrateResult_Error_:
+		return NarrateResult_Error_case
+	default:
+		return NarrateResult_Result_not_set_case
+	}
+}
+
+type NarrateResult_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Fields of oneof xxx_hidden_Result:
+	Success *NarrateResult_Success
+	Error   *NarrateResult_Error
+	// -- end of xxx_hidden_Result
+}
+
+func (b0 NarrateResult_builder) Build() *NarrateResult {
+	m0 := &NarrateResult{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Success != nil {
+		x.xxx_hidden_Result = &narrateResult_Success_{b.Success}
+	}
+	if b.Error != nil {
+		x.xxx_hidden_Result = &narrateResult_Error_{b.Error}
+	}
+	return m0
+}
+
+type case_NarrateResult_Result protoreflect.FieldNumber
+
+func (x case_NarrateResult_Result) String() string {
+	md := file_task_proto_msgTypes[55].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isNarrateResult_Result interface {
+	isNarrateResult_Result()
+}
+
+type narrateResult_Success_ struct {
+	Success *NarrateResult_Success `protobuf:"bytes,1,opt,name=success,oneof"`
+}
+
+type narrateResult_Error_ struct {
+	Error *NarrateResult_Error `protobuf:"bytes,2,opt,name=error,oneof"`
+}
+
+func (*narrateResult_Success_) isNarrateResult_Result() {}
+
+func (*narrateResult_Error_) isNarrateResult_Result() {}
+
+type StopRecordingResult struct {
+	state             protoimpl.MessageState       `protogen:"opaque.v1"`
+	xxx_hidden_Result isStopRecordingResult_Result `protobuf_oneof:"result"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *StopRecordingResult) Reset() {
+	*x = StopRecordingResult{}
+	mi := &file_task_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StopRecordingResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StopRecordingResult) ProtoMessage() {}
+
+func (x *StopRecordingResult) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *StopRecordingResult) GetSuccess() *StopRecordingResult_Success {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*stopRecordingResult_Success_); ok {
+			return x.Success
+		}
+	}
+	return nil
+}
+
+func (x *StopRecordingResult) GetError() *StopRecordingResult_Error {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*stopRecordingResult_Error_); ok {
+			return x.Error
+		}
+	}
+	return nil
+}
+
+func (x *StopRecordingResult) GetDiscarded() *StopRecordingResult_Discarded {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*stopRecordingResult_Discarded_); ok {
+			return x.Discarded
+		}
+	}
+	return nil
+}
+
+func (x *StopRecordingResult) SetSuccess(v *StopRecordingResult_Success) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &stopRecordingResult_Success_{v}
+}
+
+func (x *StopRecordingResult) SetError(v *StopRecordingResult_Error) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &stopRecordingResult_Error_{v}
+}
+
+func (x *StopRecordingResult) SetDiscarded(v *StopRecordingResult_Discarded) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &stopRecordingResult_Discarded_{v}
+}
+
+func (x *StopRecordingResult) HasResult() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Result != nil
+}
+
+func (x *StopRecordingResult) HasSuccess() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*stopRecordingResult_Success_)
+	return ok
+}
+
+func (x *StopRecordingResult) HasError() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*stopRecordingResult_Error_)
+	return ok
+}
+
+func (x *StopRecordingResult) HasDiscarded() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*stopRecordingResult_Discarded_)
+	return ok
+}
+
+func (x *StopRecordingResult) ClearResult() {
+	x.xxx_hidden_Result = nil
+}
+
+func (x *StopRecordingResult) ClearSuccess() {
+	if _, ok := x.xxx_hidden_Result.(*stopRecordingResult_Success_); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *StopRecordingResult) ClearError() {
+	if _, ok := x.xxx_hidden_Result.(*stopRecordingResult_Error_); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *StopRecordingResult) ClearDiscarded() {
+	if _, ok := x.xxx_hidden_Result.(*stopRecordingResult_Discarded_); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+const StopRecordingResult_Result_not_set_case case_StopRecordingResult_Result = 0
+const StopRecordingResult_Success_case case_StopRecordingResult_Result = 1
+const StopRecordingResult_Error_case case_StopRecordingResult_Result = 2
+const StopRecordingResult_Discarded_case case_StopRecordingResult_Result = 3
+
+func (x *StopRecordingResult) WhichResult() case_StopRecordingResult_Result {
+	if x == nil {
+		return StopRecordingResult_Result_not_set_case
+	}
+	switch x.xxx_hidden_Result.(type) {
+	case *stopRecordingResult_Success_:
+		return StopRecordingResult_Success_case
+	case *stopRecordingResult_Error_:
+		return StopRecordingResult_Error_case
+	case *stopRecordingResult_Discarded_:
+		return StopRecordingResult_Discarded_case
+	default:
+		return StopRecordingResult_Result_not_set_case
+	}
+}
+
+type StopRecordingResult_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Fields of oneof xxx_hidden_Result:
+	Success   *StopRecordingResult_Success
+	Error     *StopRecordingResult_Error
+	Discarded *StopRecordingResult_Discarded
+	// -- end of xxx_hidden_Result
+}
+
+func (b0 StopRecordingResult_builder) Build() *StopRecordingResult {
+	m0 := &StopRecordingResult{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Success != nil {
+		x.xxx_hidden_Result = &stopRecordingResult_Success_{b.Success}
+	}
+	if b.Error != nil {
+		x.xxx_hidden_Result = &stopRecordingResult_Error_{b.Error}
+	}
+	if b.Discarded != nil {
+		x.xxx_hidden_Result = &stopRecordingResult_Discarded_{b.Discarded}
+	}
+	return m0
+}
+
+type case_StopRecordingResult_Result protoreflect.FieldNumber
+
+func (x case_StopRecordingResult_Result) String() string {
+	md := file_task_proto_msgTypes[56].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isStopRecordingResult_Result interface {
+	isStopRecordingResult_Result()
+}
+
+type stopRecordingResult_Success_ struct {
+	Success *StopRecordingResult_Success `protobuf:"bytes,1,opt,name=success,oneof"`
+}
+
+type stopRecordingResult_Error_ struct {
+	Error *StopRecordingResult_Error `protobuf:"bytes,2,opt,name=error,oneof"`
+}
+
+type stopRecordingResult_Discarded_ struct {
+	Discarded *StopRecordingResult_Discarded `protobuf:"bytes,3,opt,name=discarded,oneof"`
+}
+
+func (*stopRecordingResult_Success_) isStopRecordingResult_Result() {}
+
+func (*stopRecordingResult_Error_) isStopRecordingResult_Result() {}
+
+func (*stopRecordingResult_Discarded_) isStopRecordingResult_Result() {}
+
+type RunAgentsResult struct {
+	state              protoimpl.MessageState    `protogen:"opaque.v1"`
+	xxx_hidden_Outcome isRunAgentsResult_Outcome `protobuf_oneof:"outcome"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *RunAgentsResult) Reset() {
+	*x = RunAgentsResult{}
+	mi := &file_task_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgentsResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgentsResult) ProtoMessage() {}
+
+func (x *RunAgentsResult) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgentsResult) GetLaunched() *RunAgentsResult_Launched {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Outcome.(*runAgentsResult_Launched_); ok {
+			return x.Launched
+		}
+	}
+	return nil
+}
+
+func (x *RunAgentsResult) GetDenied() *RunAgentsResult_Denied {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Outcome.(*runAgentsResult_Denied_); ok {
+			return x.Denied
+		}
+	}
+	return nil
+}
+
+func (x *RunAgentsResult) GetFailure() *RunAgentsResult_Failure {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Outcome.(*runAgentsResult_Failure_); ok {
+			return x.Failure
+		}
+	}
+	return nil
+}
+
+func (x *RunAgentsResult) SetLaunched(v *RunAgentsResult_Launched) {
+	if v == nil {
+		x.xxx_hidden_Outcome = nil
+		return
+	}
+	x.xxx_hidden_Outcome = &runAgentsResult_Launched_{v}
+}
+
+func (x *RunAgentsResult) SetDenied(v *RunAgentsResult_Denied) {
+	if v == nil {
+		x.xxx_hidden_Outcome = nil
+		return
+	}
+	x.xxx_hidden_Outcome = &runAgentsResult_Denied_{v}
+}
+
+func (x *RunAgentsResult) SetFailure(v *RunAgentsResult_Failure) {
+	if v == nil {
+		x.xxx_hidden_Outcome = nil
+		return
+	}
+	x.xxx_hidden_Outcome = &runAgentsResult_Failure_{v}
+}
+
+func (x *RunAgentsResult) HasOutcome() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Outcome != nil
+}
+
+func (x *RunAgentsResult) HasLaunched() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Outcome.(*runAgentsResult_Launched_)
+	return ok
+}
+
+func (x *RunAgentsResult) HasDenied() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Outcome.(*runAgentsResult_Denied_)
+	return ok
+}
+
+func (x *RunAgentsResult) HasFailure() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Outcome.(*runAgentsResult_Failure_)
+	return ok
+}
+
+func (x *RunAgentsResult) ClearOutcome() {
+	x.xxx_hidden_Outcome = nil
+}
+
+func (x *RunAgentsResult) ClearLaunched() {
+	if _, ok := x.xxx_hidden_Outcome.(*runAgentsResult_Launched_); ok {
+		x.xxx_hidden_Outcome = nil
+	}
+}
+
+func (x *RunAgentsResult) ClearDenied() {
+	if _, ok := x.xxx_hidden_Outcome.(*runAgentsResult_Denied_); ok {
+		x.xxx_hidden_Outcome = nil
+	}
+}
+
+func (x *RunAgentsResult) ClearFailure() {
+	if _, ok := x.xxx_hidden_Outcome.(*runAgentsResult_Failure_); ok {
+		x.xxx_hidden_Outcome = nil
+	}
+}
+
+const RunAgentsResult_Outcome_not_set_case case_RunAgentsResult_Outcome = 0
+const RunAgentsResult_Launched_case case_RunAgentsResult_Outcome = 1
+const RunAgentsResult_Denied_case case_RunAgentsResult_Outcome = 2
+const RunAgentsResult_Failure_case case_RunAgentsResult_Outcome = 3
+
+func (x *RunAgentsResult) WhichOutcome() case_RunAgentsResult_Outcome {
+	if x == nil {
+		return RunAgentsResult_Outcome_not_set_case
+	}
+	switch x.xxx_hidden_Outcome.(type) {
+	case *runAgentsResult_Launched_:
+		return RunAgentsResult_Launched_case
+	case *runAgentsResult_Denied_:
+		return RunAgentsResult_Denied_case
+	case *runAgentsResult_Failure_:
+		return RunAgentsResult_Failure_case
+	default:
+		return RunAgentsResult_Outcome_not_set_case
+	}
+}
+
+type RunAgentsResult_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Fields of oneof xxx_hidden_Outcome:
+	Launched *RunAgentsResult_Launched
+	Denied   *RunAgentsResult_Denied
+	Failure  *RunAgentsResult_Failure
+	// -- end of xxx_hidden_Outcome
+}
+
+func (b0 RunAgentsResult_builder) Build() *RunAgentsResult {
+	m0 := &RunAgentsResult{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Launched != nil {
+		x.xxx_hidden_Outcome = &runAgentsResult_Launched_{b.Launched}
+	}
+	if b.Denied != nil {
+		x.xxx_hidden_Outcome = &runAgentsResult_Denied_{b.Denied}
+	}
+	if b.Failure != nil {
+		x.xxx_hidden_Outcome = &runAgentsResult_Failure_{b.Failure}
+	}
+	return m0
+}
+
+type case_RunAgentsResult_Outcome protoreflect.FieldNumber
+
+func (x case_RunAgentsResult_Outcome) String() string {
+	md := file_task_proto_msgTypes[57].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isRunAgentsResult_Outcome interface {
+	isRunAgentsResult_Outcome()
+}
+
+type runAgentsResult_Launched_ struct {
+	Launched *RunAgentsResult_Launched `protobuf:"bytes,1,opt,name=launched,oneof"`
+}
+
+type runAgentsResult_Denied_ struct {
+	Denied *RunAgentsResult_Denied `protobuf:"bytes,2,opt,name=denied,oneof"`
+}
+
+type runAgentsResult_Failure_ struct {
+	Failure *RunAgentsResult_Failure `protobuf:"bytes,3,opt,name=failure,oneof"`
+}
+
+func (*runAgentsResult_Launched_) isRunAgentsResult_Outcome() {}
+
+func (*runAgentsResult_Denied_) isRunAgentsResult_Outcome() {}
+
+func (*runAgentsResult_Failure_) isRunAgentsResult_Outcome() {}
+
+type OrchestrationConfig struct {
+	state                    protoimpl.MessageState              `protogen:"opaque.v1"`
+	xxx_hidden_ModelId       *string                             `protobuf:"bytes,1,opt,name=model_id,json=modelId"`
+	xxx_hidden_Harness       *Harness                            `protobuf:"bytes,2,opt,name=harness"`
+	xxx_hidden_ExecutionMode isOrchestrationConfig_ExecutionMode `protobuf_oneof:"execution_mode"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *OrchestrationConfig) Reset() {
+	*x = OrchestrationConfig{}
+	mi := &file_task_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrchestrationConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrchestrationConfig) ProtoMessage() {}
+
+func (x *OrchestrationConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *OrchestrationConfig) GetModelId() string {
+	if x != nil {
+		if x.xxx_hidden_ModelId != nil {
+			return *x.xxx_hidden_ModelId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *OrchestrationConfig) GetHarness() *Harness {
+	if x != nil {
+		return x.xxx_hidden_Harness
+	}
+	return nil
+}
+
+func (x *OrchestrationConfig) GetLocal() *OrchestrationConfig_Local {
+	if x != nil {
+		if x, ok := x.xxx_hidden_ExecutionMode.(*orchestrationConfig_Local_); ok {
+			return x.Local
+		}
+	}
+	return nil
+}
+
+func (x *OrchestrationConfig) GetRemote() *OrchestrationConfig_Remote {
+	if x != nil {
+		if x, ok := x.xxx_hidden_ExecutionMode.(*orchestrationConfig_Remote_); ok {
+			return x.Remote
+		}
+	}
+	return nil
+}
+
+func (x *OrchestrationConfig) SetModelId(v string) {
+	x.xxx_hidden_ModelId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *OrchestrationConfig) SetHarness(v *Harness) {
+	x.xxx_hidden_Harness = v
+}
+
+func (x *OrchestrationConfig) SetLocal(v *OrchestrationConfig_Local) {
+	if v == nil {
+		x.xxx_hidden_ExecutionMode = nil
+		return
+	}
+	x.xxx_hidden_ExecutionMode = &orchestrationConfig_Local_{v}
+}
+
+func (x *OrchestrationConfig) SetRemote(v *OrchestrationConfig_Remote) {
+	if v == nil {
+		x.xxx_hidden_ExecutionMode = nil
+		return
+	}
+	x.xxx_hidden_ExecutionMode = &orchestrationConfig_Remote_{v}
+}
+
+func (x *OrchestrationConfig) HasModelId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *OrchestrationConfig) HasHarness() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Harness != nil
+}
+
+func (x *OrchestrationConfig) HasExecutionMode() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ExecutionMode != nil
+}
+
+func (x *OrchestrationConfig) HasLocal() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_ExecutionMode.(*orchestrationConfig_Local_)
+	return ok
+}
+
+func (x *OrchestrationConfig) HasRemote() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_ExecutionMode.(*orchestrationConfig_Remote_)
+	return ok
+}
+
+func (x *OrchestrationConfig) ClearModelId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_ModelId = nil
+}
+
+func (x *OrchestrationConfig) ClearHarness() {
+	x.xxx_hidden_Harness = nil
+}
+
+func (x *OrchestrationConfig) ClearExecutionMode() {
+	x.xxx_hidden_ExecutionMode = nil
+}
+
+func (x *OrchestrationConfig) ClearLocal() {
+	if _, ok := x.xxx_hidden_ExecutionMode.(*orchestrationConfig_Local_); ok {
+		x.xxx_hidden_ExecutionMode = nil
+	}
+}
+
+func (x *OrchestrationConfig) ClearRemote() {
+	if _, ok := x.xxx_hidden_ExecutionMode.(*orchestrationConfig_Remote_); ok {
+		x.xxx_hidden_ExecutionMode = nil
+	}
+}
+
+const OrchestrationConfig_ExecutionMode_not_set_case case_OrchestrationConfig_ExecutionMode = 0
+const OrchestrationConfig_Local_case case_OrchestrationConfig_ExecutionMode = 3
+const OrchestrationConfig_Remote_case case_OrchestrationConfig_ExecutionMode = 4
+
+func (x *OrchestrationConfig) WhichExecutionMode() case_OrchestrationConfig_ExecutionMode {
+	if x == nil {
+		return OrchestrationConfig_ExecutionMode_not_set_case
+	}
+	switch x.xxx_hidden_ExecutionMode.(type) {
+	case *orchestrationConfig_Local_:
+		return OrchestrationConfig_Local_case
+	case *orchestrationConfig_Remote_:
+		return OrchestrationConfig_Remote_case
+	default:
+		return OrchestrationConfig_ExecutionMode_not_set_case
+	}
+}
+
+type OrchestrationConfig_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	ModelId *string
+	Harness *Harness
+	// Fields of oneof xxx_hidden_ExecutionMode:
+	Local  *OrchestrationConfig_Local
+	Remote *OrchestrationConfig_Remote
+	// -- end of xxx_hidden_ExecutionMode
+}
+
+func (b0 OrchestrationConfig_builder) Build() *OrchestrationConfig {
+	m0 := &OrchestrationConfig{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.ModelId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_ModelId = b.ModelId
+	}
+	x.xxx_hidden_Harness = b.Harness
+	if b.Local != nil {
+		x.xxx_hidden_ExecutionMode = &orchestrationConfig_Local_{b.Local}
+	}
+	if b.Remote != nil {
+		x.xxx_hidden_ExecutionMode = &orchestrationConfig_Remote_{b.Remote}
+	}
+	return m0
+}
+
+type case_OrchestrationConfig_ExecutionMode protoreflect.FieldNumber
+
+func (x case_OrchestrationConfig_ExecutionMode) String() string {
+	md := file_task_proto_msgTypes[58].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isOrchestrationConfig_ExecutionMode interface {
+	isOrchestrationConfig_ExecutionMode()
+}
+
+type orchestrationConfig_Local_ struct {
+	Local *OrchestrationConfig_Local `protobuf:"bytes,3,opt,name=local,oneof"`
+}
+
+type orchestrationConfig_Remote_ struct {
+	Remote *OrchestrationConfig_Remote `protobuf:"bytes,4,opt,name=remote,oneof"`
+}
+
+func (*orchestrationConfig_Local_) isOrchestrationConfig_ExecutionMode() {}
+
+func (*orchestrationConfig_Remote_) isOrchestrationConfig_ExecutionMode() {}
+
+type OrchestrationStatus struct {
+	state             protoimpl.MessageState       `protogen:"opaque.v1"`
+	xxx_hidden_Status isOrchestrationStatus_Status `protobuf_oneof:"status"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *OrchestrationStatus) Reset() {
+	*x = OrchestrationStatus{}
+	mi := &file_task_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrchestrationStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrchestrationStatus) ProtoMessage() {}
+
+func (x *OrchestrationStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *OrchestrationStatus) GetApproved() *OrchestrationStatus_Approved {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Status.(*orchestrationStatus_Approved_); ok {
+			return x.Approved
+		}
+	}
+	return nil
+}
+
+func (x *OrchestrationStatus) GetDisapproved() *OrchestrationStatus_Disapproved {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Status.(*orchestrationStatus_Disapproved_); ok {
+			return x.Disapproved
+		}
+	}
+	return nil
+}
+
+func (x *OrchestrationStatus) SetApproved(v *OrchestrationStatus_Approved) {
+	if v == nil {
+		x.xxx_hidden_Status = nil
+		return
+	}
+	x.xxx_hidden_Status = &orchestrationStatus_Approved_{v}
+}
+
+func (x *OrchestrationStatus) SetDisapproved(v *OrchestrationStatus_Disapproved) {
+	if v == nil {
+		x.xxx_hidden_Status = nil
+		return
+	}
+	x.xxx_hidden_Status = &orchestrationStatus_Disapproved_{v}
+}
+
+func (x *OrchestrationStatus) HasStatus() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Status != nil
+}
+
+func (x *OrchestrationStatus) HasApproved() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Status.(*orchestrationStatus_Approved_)
+	return ok
+}
+
+func (x *OrchestrationStatus) HasDisapproved() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Status.(*orchestrationStatus_Disapproved_)
+	return ok
+}
+
+func (x *OrchestrationStatus) ClearStatus() {
+	x.xxx_hidden_Status = nil
+}
+
+func (x *OrchestrationStatus) ClearApproved() {
+	if _, ok := x.xxx_hidden_Status.(*orchestrationStatus_Approved_); ok {
+		x.xxx_hidden_Status = nil
+	}
+}
+
+func (x *OrchestrationStatus) ClearDisapproved() {
+	if _, ok := x.xxx_hidden_Status.(*orchestrationStatus_Disapproved_); ok {
+		x.xxx_hidden_Status = nil
+	}
+}
+
+const OrchestrationStatus_Status_not_set_case case_OrchestrationStatus_Status = 0
+const OrchestrationStatus_Approved_case case_OrchestrationStatus_Status = 1
+const OrchestrationStatus_Disapproved_case case_OrchestrationStatus_Status = 2
+
+func (x *OrchestrationStatus) WhichStatus() case_OrchestrationStatus_Status {
+	if x == nil {
+		return OrchestrationStatus_Status_not_set_case
+	}
+	switch x.xxx_hidden_Status.(type) {
+	case *orchestrationStatus_Approved_:
+		return OrchestrationStatus_Approved_case
+	case *orchestrationStatus_Disapproved_:
+		return OrchestrationStatus_Disapproved_case
+	default:
+		return OrchestrationStatus_Status_not_set_case
+	}
+}
+
+type OrchestrationStatus_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Fields of oneof xxx_hidden_Status:
+	Approved    *OrchestrationStatus_Approved
+	Disapproved *OrchestrationStatus_Disapproved
+	// -- end of xxx_hidden_Status
+}
+
+func (b0 OrchestrationStatus_builder) Build() *OrchestrationStatus {
+	m0 := &OrchestrationStatus{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Approved != nil {
+		x.xxx_hidden_Status = &orchestrationStatus_Approved_{b.Approved}
+	}
+	if b.Disapproved != nil {
+		x.xxx_hidden_Status = &orchestrationStatus_Disapproved_{b.Disapproved}
+	}
+	return m0
+}
+
+type case_OrchestrationStatus_Status protoreflect.FieldNumber
+
+func (x case_OrchestrationStatus_Status) String() string {
+	md := file_task_proto_msgTypes[59].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isOrchestrationStatus_Status interface {
+	isOrchestrationStatus_Status()
+}
+
+type orchestrationStatus_Approved_ struct {
+	Approved *OrchestrationStatus_Approved `protobuf:"bytes,1,opt,name=approved,oneof"`
+}
+
+type orchestrationStatus_Disapproved_ struct {
+	Disapproved *OrchestrationStatus_Disapproved `protobuf:"bytes,2,opt,name=disapproved,oneof"`
+}
+
+func (*orchestrationStatus_Approved_) isOrchestrationStatus_Status() {}
+
+func (*orchestrationStatus_Disapproved_) isOrchestrationStatus_Status() {}
+
+type Harness struct {
+	state              protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Variant isHarness_Variant      `protobuf_oneof:"variant"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *Harness) Reset() {
+	*x = Harness{}
+	mi := &file_task_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Harness) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Harness) ProtoMessage() {}
+
+func (x *Harness) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Harness) GetCognix() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Variant.(*harness_Cognix); ok {
+			return x.Cognix
+		}
+	}
+	return nil
+}
+
+func (x *Harness) GetClaudeCode() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Variant.(*harness_ClaudeCode); ok {
+			return x.ClaudeCode
+		}
+	}
+	return nil
+}
+
+func (x *Harness) GetOpenCode() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Variant.(*harness_OpenCode); ok {
+			return x.OpenCode
+		}
+	}
+	return nil
+}
+
+func (x *Harness) GetGemini() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Variant.(*harness_Gemini); ok {
+			return x.Gemini
+		}
+	}
+	return nil
+}
+
+func (x *Harness) GetCodex() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Variant.(*harness_Codex); ok {
+			return x.Codex
+		}
+	}
+	return nil
+}
+
+func (x *Harness) GetPi() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Variant.(*harness_Pi); ok {
+			return x.Pi
+		}
+	}
+	return nil
+}
+
+func (x *Harness) SetCognix(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Variant = nil
+		return
+	}
+	x.xxx_hidden_Variant = &harness_Cognix{v}
+}
+
+func (x *Harness) SetClaudeCode(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Variant = nil
+		return
+	}
+	x.xxx_hidden_Variant = &harness_ClaudeCode{v}
+}
+
+func (x *Harness) SetOpenCode(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Variant = nil
+		return
+	}
+	x.xxx_hidden_Variant = &harness_OpenCode{v}
+}
+
+func (x *Harness) SetGemini(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Variant = nil
+		return
+	}
+	x.xxx_hidden_Variant = &harness_Gemini{v}
+}
+
+func (x *Harness) SetCodex(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Variant = nil
+		return
+	}
+	x.xxx_hidden_Variant = &harness_Codex{v}
+}
+
+func (x *Harness) SetPi(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Variant = nil
+		return
+	}
+	x.xxx_hidden_Variant = &harness_Pi{v}
+}
+
+func (x *Harness) HasVariant() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Variant != nil
+}
+
+func (x *Harness) HasCognix() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Variant.(*harness_Cognix)
+	return ok
+}
+
+func (x *Harness) HasClaudeCode() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Variant.(*harness_ClaudeCode)
+	return ok
+}
+
+func (x *Harness) HasOpenCode() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Variant.(*harness_OpenCode)
+	return ok
+}
+
+func (x *Harness) HasGemini() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Variant.(*harness_Gemini)
+	return ok
+}
+
+func (x *Harness) HasCodex() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Variant.(*harness_Codex)
+	return ok
+}
+
+func (x *Harness) HasPi() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Variant.(*harness_Pi)
+	return ok
+}
+
+func (x *Harness) ClearVariant() {
+	x.xxx_hidden_Variant = nil
+}
+
+func (x *Harness) ClearCognix() {
+	if _, ok := x.xxx_hidden_Variant.(*harness_Cognix); ok {
+		x.xxx_hidden_Variant = nil
+	}
+}
+
+func (x *Harness) ClearClaudeCode() {
+	if _, ok := x.xxx_hidden_Variant.(*harness_ClaudeCode); ok {
+		x.xxx_hidden_Variant = nil
+	}
+}
+
+func (x *Harness) ClearOpenCode() {
+	if _, ok := x.xxx_hidden_Variant.(*harness_OpenCode); ok {
+		x.xxx_hidden_Variant = nil
+	}
+}
+
+func (x *Harness) ClearGemini() {
+	if _, ok := x.xxx_hidden_Variant.(*harness_Gemini); ok {
+		x.xxx_hidden_Variant = nil
+	}
+}
+
+func (x *Harness) ClearCodex() {
+	if _, ok := x.xxx_hidden_Variant.(*harness_Codex); ok {
+		x.xxx_hidden_Variant = nil
+	}
+}
+
+func (x *Harness) ClearPi() {
+	if _, ok := x.xxx_hidden_Variant.(*harness_Pi); ok {
+		x.xxx_hidden_Variant = nil
+	}
+}
+
+const Harness_Variant_not_set_case case_Harness_Variant = 0
+const Harness_Cognix_case case_Harness_Variant = 1
+const Harness_ClaudeCode_case case_Harness_Variant = 2
+const Harness_OpenCode_case case_Harness_Variant = 3
+const Harness_Gemini_case case_Harness_Variant = 4
+const Harness_Codex_case case_Harness_Variant = 5
+const Harness_Pi_case case_Harness_Variant = 6
+
+func (x *Harness) WhichVariant() case_Harness_Variant {
+	if x == nil {
+		return Harness_Variant_not_set_case
+	}
+	switch x.xxx_hidden_Variant.(type) {
+	case *harness_Cognix:
+		return Harness_Cognix_case
+	case *harness_ClaudeCode:
+		return Harness_ClaudeCode_case
+	case *harness_OpenCode:
+		return Harness_OpenCode_case
+	case *harness_Gemini:
+		return Harness_Gemini_case
+	case *harness_Codex:
+		return Harness_Codex_case
+	case *harness_Pi:
+		return Harness_Pi_case
+	default:
+		return Harness_Variant_not_set_case
+	}
+}
+
+type Harness_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Fields of oneof xxx_hidden_Variant:
+	Cognix     *emptypb.Empty
+	ClaudeCode *emptypb.Empty
+	OpenCode   *emptypb.Empty
+	Gemini     *emptypb.Empty
+	Codex      *emptypb.Empty
+	Pi         *emptypb.Empty
+	// -- end of xxx_hidden_Variant
+}
+
+func (b0 Harness_builder) Build() *Harness {
+	m0 := &Harness{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Cognix != nil {
+		x.xxx_hidden_Variant = &harness_Cognix{b.Cognix}
+	}
+	if b.ClaudeCode != nil {
+		x.xxx_hidden_Variant = &harness_ClaudeCode{b.ClaudeCode}
+	}
+	if b.OpenCode != nil {
+		x.xxx_hidden_Variant = &harness_OpenCode{b.OpenCode}
+	}
+	if b.Gemini != nil {
+		x.xxx_hidden_Variant = &harness_Gemini{b.Gemini}
+	}
+	if b.Codex != nil {
+		x.xxx_hidden_Variant = &harness_Codex{b.Codex}
+	}
+	if b.Pi != nil {
+		x.xxx_hidden_Variant = &harness_Pi{b.Pi}
+	}
+	return m0
+}
+
+type case_Harness_Variant protoreflect.FieldNumber
+
+func (x case_Harness_Variant) String() string {
+	md := file_task_proto_msgTypes[60].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHarness_Variant interface {
+	isHarness_Variant()
+}
+
+type harness_Cognix struct {
+	Cognix *emptypb.Empty `protobuf:"bytes,1,opt,name=cognix,oneof"`
+}
+
+type harness_ClaudeCode struct {
+	ClaudeCode *emptypb.Empty `protobuf:"bytes,2,opt,name=claude_code,json=claudeCode,oneof"`
+}
+
+type harness_OpenCode struct {
+	OpenCode *emptypb.Empty `protobuf:"bytes,3,opt,name=open_code,json=openCode,oneof"`
+}
+
+type harness_Gemini struct {
+	Gemini *emptypb.Empty `protobuf:"bytes,4,opt,name=gemini,oneof"`
+}
+
+type harness_Codex struct {
+	Codex *emptypb.Empty `protobuf:"bytes,5,opt,name=codex,oneof"`
+}
+
+type harness_Pi struct {
+	Pi *emptypb.Empty `protobuf:"bytes,6,opt,name=pi,oneof"`
+}
+
+func (*harness_Cognix) isHarness_Variant() {}
+
+func (*harness_ClaudeCode) isHarness_Variant() {}
+
+func (*harness_OpenCode) isHarness_Variant() {}
+
+func (*harness_Gemini) isHarness_Variant() {}
+
+func (*harness_Codex) isHarness_Variant() {}
+
+func (*harness_Pi) isHarness_Variant() {}
+
 // Dependencies for task hierarchy and execution order.
 type Task_Dependencies struct {
 	state                   protoimpl.MessageState `protogen:"opaque.v1"`
@@ -10042,7 +12760,7 @@ type Task_Dependencies struct {
 
 func (x *Task_Dependencies) Reset() {
 	*x = Task_Dependencies{}
-	mi := &file_task_proto_msgTypes[50]
+	mi := &file_task_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10054,7 +12772,7 @@ func (x *Task_Dependencies) String() string {
 func (*Task_Dependencies) ProtoMessage() {}
 
 func (x *Task_Dependencies) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[50]
+	mi := &file_task_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10124,7 +12842,7 @@ type AgentEvent_LifecycleEvent struct {
 
 func (x *AgentEvent_LifecycleEvent) Reset() {
 	*x = AgentEvent_LifecycleEvent{}
-	mi := &file_task_proto_msgTypes[51]
+	mi := &file_task_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10136,7 +12854,7 @@ func (x *AgentEvent_LifecycleEvent) String() string {
 func (*AgentEvent_LifecycleEvent) ProtoMessage() {}
 
 func (x *AgentEvent_LifecycleEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[51]
+	mi := &file_task_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10586,7 +13304,7 @@ func (b0 AgentEvent_LifecycleEvent_builder) Build() *AgentEvent_LifecycleEvent {
 type case_AgentEvent_LifecycleEvent_Detail protoreflect.FieldNumber
 
 func (x case_AgentEvent_LifecycleEvent_Detail) String() string {
-	md := file_task_proto_msgTypes[51].Descriptor()
+	md := file_task_proto_msgTypes[62].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -10673,7 +13391,7 @@ type AgentEvent_LifecycleEvent_Errored struct {
 
 func (x *AgentEvent_LifecycleEvent_Errored) Reset() {
 	*x = AgentEvent_LifecycleEvent_Errored{}
-	mi := &file_task_proto_msgTypes[52]
+	mi := &file_task_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10685,7 +13403,7 @@ func (x *AgentEvent_LifecycleEvent_Errored) String() string {
 func (*AgentEvent_LifecycleEvent_Errored) ProtoMessage() {}
 
 func (x *AgentEvent_LifecycleEvent_Errored) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[52]
+	mi := &file_task_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10815,7 +13533,7 @@ type AgentEvent_LifecycleEvent_Blocked struct {
 
 func (x *AgentEvent_LifecycleEvent_Blocked) Reset() {
 	*x = AgentEvent_LifecycleEvent_Blocked{}
-	mi := &file_task_proto_msgTypes[53]
+	mi := &file_task_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10827,7 +13545,7 @@ func (x *AgentEvent_LifecycleEvent_Blocked) String() string {
 func (*AgentEvent_LifecycleEvent_Blocked) ProtoMessage() {}
 
 func (x *AgentEvent_LifecycleEvent_Blocked) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[53]
+	mi := &file_task_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10894,7 +13612,7 @@ type AgentEvent_LifecycleEvent_Failed struct {
 
 func (x *AgentEvent_LifecycleEvent_Failed) Reset() {
 	*x = AgentEvent_LifecycleEvent_Failed{}
-	mi := &file_task_proto_msgTypes[54]
+	mi := &file_task_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10906,7 +13624,7 @@ func (x *AgentEvent_LifecycleEvent_Failed) String() string {
 func (*AgentEvent_LifecycleEvent_Failed) ProtoMessage() {}
 
 func (x *AgentEvent_LifecycleEvent_Failed) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[54]
+	mi := &file_task_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11007,7 +13725,7 @@ type ReviewComment_CommentedFile struct {
 
 func (x *ReviewComment_CommentedFile) Reset() {
 	*x = ReviewComment_CommentedFile{}
-	mi := &file_task_proto_msgTypes[55]
+	mi := &file_task_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11019,7 +13737,7 @@ func (x *ReviewComment_CommentedFile) String() string {
 func (*ReviewComment_CommentedFile) ProtoMessage() {}
 
 func (x *ReviewComment_CommentedFile) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[55]
+	mi := &file_task_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11133,7 +13851,7 @@ type ReviewComment_CommentedDiffset struct {
 
 func (x *ReviewComment_CommentedDiffset) Reset() {
 	*x = ReviewComment_CommentedDiffset{}
-	mi := &file_task_proto_msgTypes[56]
+	mi := &file_task_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11145,7 +13863,7 @@ func (x *ReviewComment_CommentedDiffset) String() string {
 func (*ReviewComment_CommentedDiffset) ProtoMessage() {}
 
 func (x *ReviewComment_CommentedDiffset) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[56]
+	mi := &file_task_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11216,6 +13934,374 @@ func (b0 ReviewComment_CommentedDiffset_builder) Build() *ReviewComment_Commente
 	return m0
 }
 
+type Message_RequestMetadata struct {
+	state                      protoimpl.MessageState                   `protogen:"opaque.v1"`
+	xxx_hidden_Timing          *RequestTiming                           `protobuf:"bytes,1,opt,name=timing"`
+	xxx_hidden_Charges         *RequestCharges                          `protobuf:"bytes,2,opt,name=charges"`
+	xxx_hidden_Incomplete      bool                                     `protobuf:"varint,3,opt,name=incomplete"`
+	xxx_hidden_Outcome         Message_RequestMetadata_Outcome          `protobuf:"varint,4,opt,name=outcome,enum=cognix.multi_agent.v1.Message_RequestMetadata_Outcome"`
+	xxx_hidden_ToolCallSummary *Message_RequestMetadata_ToolCallSummary `protobuf:"bytes,5,opt,name=tool_call_summary,json=toolCallSummary"`
+	xxx_hidden_ContextWindow   *Message_RequestMetadata_ContextWindow   `protobuf:"bytes,6,opt,name=context_window,json=contextWindow"`
+	xxx_hidden_ModelId         *string                                  `protobuf:"bytes,7,opt,name=model_id,json=modelId"`
+	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
+	XXX_presence               [1]uint32
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *Message_RequestMetadata) Reset() {
+	*x = Message_RequestMetadata{}
+	mi := &file_task_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_RequestMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_RequestMetadata) ProtoMessage() {}
+
+func (x *Message_RequestMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_RequestMetadata) GetTiming() *RequestTiming {
+	if x != nil {
+		return x.xxx_hidden_Timing
+	}
+	return nil
+}
+
+func (x *Message_RequestMetadata) GetCharges() *RequestCharges {
+	if x != nil {
+		return x.xxx_hidden_Charges
+	}
+	return nil
+}
+
+func (x *Message_RequestMetadata) GetIncomplete() bool {
+	if x != nil {
+		return x.xxx_hidden_Incomplete
+	}
+	return false
+}
+
+func (x *Message_RequestMetadata) GetOutcome() Message_RequestMetadata_Outcome {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 3) {
+			return x.xxx_hidden_Outcome
+		}
+	}
+	return Message_RequestMetadata_UNSPECIFIED
+}
+
+func (x *Message_RequestMetadata) GetToolCallSummary() *Message_RequestMetadata_ToolCallSummary {
+	if x != nil {
+		return x.xxx_hidden_ToolCallSummary
+	}
+	return nil
+}
+
+func (x *Message_RequestMetadata) GetContextWindow() *Message_RequestMetadata_ContextWindow {
+	if x != nil {
+		return x.xxx_hidden_ContextWindow
+	}
+	return nil
+}
+
+func (x *Message_RequestMetadata) GetModelId() string {
+	if x != nil {
+		if x.xxx_hidden_ModelId != nil {
+			return *x.xxx_hidden_ModelId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Message_RequestMetadata) SetTiming(v *RequestTiming) {
+	x.xxx_hidden_Timing = v
+}
+
+func (x *Message_RequestMetadata) SetCharges(v *RequestCharges) {
+	x.xxx_hidden_Charges = v
+}
+
+func (x *Message_RequestMetadata) SetIncomplete(v bool) {
+	x.xxx_hidden_Incomplete = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 7)
+}
+
+func (x *Message_RequestMetadata) SetOutcome(v Message_RequestMetadata_Outcome) {
+	x.xxx_hidden_Outcome = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+}
+
+func (x *Message_RequestMetadata) SetToolCallSummary(v *Message_RequestMetadata_ToolCallSummary) {
+	x.xxx_hidden_ToolCallSummary = v
+}
+
+func (x *Message_RequestMetadata) SetContextWindow(v *Message_RequestMetadata_ContextWindow) {
+	x.xxx_hidden_ContextWindow = v
+}
+
+func (x *Message_RequestMetadata) SetModelId(v string) {
+	x.xxx_hidden_ModelId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 7)
+}
+
+func (x *Message_RequestMetadata) HasTiming() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Timing != nil
+}
+
+func (x *Message_RequestMetadata) HasCharges() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Charges != nil
+}
+
+func (x *Message_RequestMetadata) HasIncomplete() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Message_RequestMetadata) HasOutcome() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *Message_RequestMetadata) HasToolCallSummary() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ToolCallSummary != nil
+}
+
+func (x *Message_RequestMetadata) HasContextWindow() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ContextWindow != nil
+}
+
+func (x *Message_RequestMetadata) HasModelId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *Message_RequestMetadata) ClearTiming() {
+	x.xxx_hidden_Timing = nil
+}
+
+func (x *Message_RequestMetadata) ClearCharges() {
+	x.xxx_hidden_Charges = nil
+}
+
+func (x *Message_RequestMetadata) ClearIncomplete() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Incomplete = false
+}
+
+func (x *Message_RequestMetadata) ClearOutcome() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Outcome = Message_RequestMetadata_UNSPECIFIED
+}
+
+func (x *Message_RequestMetadata) ClearToolCallSummary() {
+	x.xxx_hidden_ToolCallSummary = nil
+}
+
+func (x *Message_RequestMetadata) ClearContextWindow() {
+	x.xxx_hidden_ContextWindow = nil
+}
+
+func (x *Message_RequestMetadata) ClearModelId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_ModelId = nil
+}
+
+type Message_RequestMetadata_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Timing          *RequestTiming
+	Charges         *RequestCharges
+	Incomplete      *bool
+	Outcome         *Message_RequestMetadata_Outcome
+	ToolCallSummary *Message_RequestMetadata_ToolCallSummary
+	ContextWindow   *Message_RequestMetadata_ContextWindow
+	ModelId         *string
+}
+
+func (b0 Message_RequestMetadata_builder) Build() *Message_RequestMetadata {
+	m0 := &Message_RequestMetadata{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Timing = b.Timing
+	x.xxx_hidden_Charges = b.Charges
+	if b.Incomplete != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 7)
+		x.xxx_hidden_Incomplete = *b.Incomplete
+	}
+	if b.Outcome != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
+		x.xxx_hidden_Outcome = *b.Outcome
+	}
+	x.xxx_hidden_ToolCallSummary = b.ToolCallSummary
+	x.xxx_hidden_ContextWindow = b.ContextWindow
+	if b.ModelId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 7)
+		x.xxx_hidden_ModelId = b.ModelId
+	}
+	return m0
+}
+
+type Message_OrchestrationConfigSnapshot struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_PlanId      *string                `protobuf:"bytes,1,opt,name=plan_id,json=planId"`
+	xxx_hidden_Config      *OrchestrationConfig   `protobuf:"bytes,2,opt,name=config"`
+	xxx_hidden_Status      *OrchestrationStatus   `protobuf:"bytes,3,opt,name=status"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Message_OrchestrationConfigSnapshot) Reset() {
+	*x = Message_OrchestrationConfigSnapshot{}
+	mi := &file_task_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_OrchestrationConfigSnapshot) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_OrchestrationConfigSnapshot) ProtoMessage() {}
+
+func (x *Message_OrchestrationConfigSnapshot) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_OrchestrationConfigSnapshot) GetPlanId() string {
+	if x != nil {
+		if x.xxx_hidden_PlanId != nil {
+			return *x.xxx_hidden_PlanId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Message_OrchestrationConfigSnapshot) GetConfig() *OrchestrationConfig {
+	if x != nil {
+		return x.xxx_hidden_Config
+	}
+	return nil
+}
+
+func (x *Message_OrchestrationConfigSnapshot) GetStatus() *OrchestrationStatus {
+	if x != nil {
+		return x.xxx_hidden_Status
+	}
+	return nil
+}
+
+func (x *Message_OrchestrationConfigSnapshot) SetPlanId(v string) {
+	x.xxx_hidden_PlanId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *Message_OrchestrationConfigSnapshot) SetConfig(v *OrchestrationConfig) {
+	x.xxx_hidden_Config = v
+}
+
+func (x *Message_OrchestrationConfigSnapshot) SetStatus(v *OrchestrationStatus) {
+	x.xxx_hidden_Status = v
+}
+
+func (x *Message_OrchestrationConfigSnapshot) HasPlanId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Message_OrchestrationConfigSnapshot) HasConfig() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Config != nil
+}
+
+func (x *Message_OrchestrationConfigSnapshot) HasStatus() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Status != nil
+}
+
+func (x *Message_OrchestrationConfigSnapshot) ClearPlanId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_PlanId = nil
+}
+
+func (x *Message_OrchestrationConfigSnapshot) ClearConfig() {
+	x.xxx_hidden_Config = nil
+}
+
+func (x *Message_OrchestrationConfigSnapshot) ClearStatus() {
+	x.xxx_hidden_Status = nil
+}
+
+type Message_OrchestrationConfigSnapshot_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	PlanId *string
+	Config *OrchestrationConfig
+	Status *OrchestrationStatus
+}
+
+func (b0 Message_OrchestrationConfigSnapshot_builder) Build() *Message_OrchestrationConfigSnapshot {
+	m0 := &Message_OrchestrationConfigSnapshot{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.PlanId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_PlanId = b.PlanId
+	}
+	x.xxx_hidden_Config = b.Config
+	x.xxx_hidden_Status = b.Status
+	return m0
+}
+
 type Message_PassiveSuggestionResult struct {
 	state              protoimpl.MessageState       `protogen:"opaque.v1"`
 	xxx_hidden_Result  *PassiveSuggestionResultType `protobuf:"bytes,1,opt,name=result"`
@@ -11226,7 +14312,7 @@ type Message_PassiveSuggestionResult struct {
 
 func (x *Message_PassiveSuggestionResult) Reset() {
 	*x = Message_PassiveSuggestionResult{}
-	mi := &file_task_proto_msgTypes[57]
+	mi := &file_task_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11238,7 +14324,7 @@ func (x *Message_PassiveSuggestionResult) String() string {
 func (*Message_PassiveSuggestionResult) ProtoMessage() {}
 
 func (x *Message_PassiveSuggestionResult) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[57]
+	mi := &file_task_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11322,7 +14408,7 @@ type Message_MessagesReceivedFromAgents struct {
 
 func (x *Message_MessagesReceivedFromAgents) Reset() {
 	*x = Message_MessagesReceivedFromAgents{}
-	mi := &file_task_proto_msgTypes[58]
+	mi := &file_task_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11334,7 +14420,7 @@ func (x *Message_MessagesReceivedFromAgents) String() string {
 func (*Message_MessagesReceivedFromAgents) ProtoMessage() {}
 
 func (x *Message_MessagesReceivedFromAgents) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[58]
+	mi := &file_task_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11382,7 +14468,7 @@ type Message_EventsFromAgents struct {
 
 func (x *Message_EventsFromAgents) Reset() {
 	*x = Message_EventsFromAgents{}
-	mi := &file_task_proto_msgTypes[59]
+	mi := &file_task_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11394,7 +14480,7 @@ func (x *Message_EventsFromAgents) String() string {
 func (*Message_EventsFromAgents) ProtoMessage() {}
 
 func (x *Message_EventsFromAgents) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[59]
+	mi := &file_task_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11448,7 +14534,7 @@ type Message_UserQuery struct {
 
 func (x *Message_UserQuery) Reset() {
 	*x = Message_UserQuery{}
-	mi := &file_task_proto_msgTypes[60]
+	mi := &file_task_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11460,7 +14546,7 @@ func (x *Message_UserQuery) String() string {
 func (*Message_UserQuery) ProtoMessage() {}
 
 func (x *Message_UserQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[60]
+	mi := &file_task_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11621,7 +14707,7 @@ type Message_SystemQuery struct {
 
 func (x *Message_SystemQuery) Reset() {
 	*x = Message_SystemQuery{}
-	mi := &file_task_proto_msgTypes[61]
+	mi := &file_task_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11633,7 +14719,7 @@ func (x *Message_SystemQuery) String() string {
 func (*Message_SystemQuery) ProtoMessage() {}
 
 func (x *Message_SystemQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[61]
+	mi := &file_task_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11974,7 +15060,7 @@ func (b0 Message_SystemQuery_builder) Build() *Message_SystemQuery {
 type case_Message_SystemQuery_Type protoreflect.FieldNumber
 
 func (x case_Message_SystemQuery_Type) String() string {
-	md := file_task_proto_msgTypes[61].Descriptor()
+	md := file_task_proto_msgTypes[74].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -12038,7 +15124,7 @@ type Message_AutoCodeDiff struct {
 
 func (x *Message_AutoCodeDiff) Reset() {
 	*x = Message_AutoCodeDiff{}
-	mi := &file_task_proto_msgTypes[62]
+	mi := &file_task_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12050,7 +15136,7 @@ func (x *Message_AutoCodeDiff) String() string {
 func (*Message_AutoCodeDiff) ProtoMessage() {}
 
 func (x *Message_AutoCodeDiff) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[62]
+	mi := &file_task_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12113,7 +15199,7 @@ type Message_ResumeConversation struct {
 
 func (x *Message_ResumeConversation) Reset() {
 	*x = Message_ResumeConversation{}
-	mi := &file_task_proto_msgTypes[63]
+	mi := &file_task_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12125,7 +15211,7 @@ func (x *Message_ResumeConversation) String() string {
 func (*Message_ResumeConversation) ProtoMessage() {}
 
 func (x *Message_ResumeConversation) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[63]
+	mi := &file_task_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12160,7 +15246,7 @@ type Message_GeneratePassiveSuggestions struct {
 
 func (x *Message_GeneratePassiveSuggestions) Reset() {
 	*x = Message_GeneratePassiveSuggestions{}
-	mi := &file_task_proto_msgTypes[64]
+	mi := &file_task_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12172,7 +15258,7 @@ func (x *Message_GeneratePassiveSuggestions) String() string {
 func (*Message_GeneratePassiveSuggestions) ProtoMessage() {}
 
 func (x *Message_GeneratePassiveSuggestions) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[64]
+	mi := &file_task_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12395,7 +15481,7 @@ func (b0 Message_GeneratePassiveSuggestions_builder) Build() *Message_GeneratePa
 type case_Message_GeneratePassiveSuggestions_Trigger protoreflect.FieldNumber
 
 func (x case_Message_GeneratePassiveSuggestions_Trigger) String() string {
-	md := file_task_proto_msgTypes[64].Descriptor()
+	md := file_task_proto_msgTypes[77].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -12449,7 +15535,7 @@ type Message_CreateNewProject struct {
 
 func (x *Message_CreateNewProject) Reset() {
 	*x = Message_CreateNewProject{}
-	mi := &file_task_proto_msgTypes[65]
+	mi := &file_task_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12461,7 +15547,7 @@ func (x *Message_CreateNewProject) String() string {
 func (*Message_CreateNewProject) ProtoMessage() {}
 
 func (x *Message_CreateNewProject) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[65]
+	mi := &file_task_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12527,7 +15613,7 @@ type Message_CloneRepository struct {
 
 func (x *Message_CloneRepository) Reset() {
 	*x = Message_CloneRepository{}
-	mi := &file_task_proto_msgTypes[66]
+	mi := &file_task_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12539,7 +15625,7 @@ func (x *Message_CloneRepository) String() string {
 func (*Message_CloneRepository) ProtoMessage() {}
 
 func (x *Message_CloneRepository) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[66]
+	mi := &file_task_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12606,7 +15692,7 @@ type Message_SummarizeConversation struct {
 
 func (x *Message_SummarizeConversation) Reset() {
 	*x = Message_SummarizeConversation{}
-	mi := &file_task_proto_msgTypes[67]
+	mi := &file_task_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12618,7 +15704,7 @@ func (x *Message_SummarizeConversation) String() string {
 func (*Message_SummarizeConversation) ProtoMessage() {}
 
 func (x *Message_SummarizeConversation) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[67]
+	mi := &file_task_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12686,7 +15772,7 @@ type Message_AgentOutput struct {
 
 func (x *Message_AgentOutput) Reset() {
 	*x = Message_AgentOutput{}
-	mi := &file_task_proto_msgTypes[68]
+	mi := &file_task_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12698,7 +15784,7 @@ func (x *Message_AgentOutput) String() string {
 func (*Message_AgentOutput) ProtoMessage() {}
 
 func (x *Message_AgentOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[68]
+	mi := &file_task_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12766,7 +15852,7 @@ type Message_AgentReasoning struct {
 
 func (x *Message_AgentReasoning) Reset() {
 	*x = Message_AgentReasoning{}
-	mi := &file_task_proto_msgTypes[69]
+	mi := &file_task_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12778,7 +15864,7 @@ func (x *Message_AgentReasoning) String() string {
 func (*Message_AgentReasoning) ProtoMessage() {}
 
 func (x *Message_AgentReasoning) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[69]
+	mi := &file_task_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12870,7 +15956,7 @@ type Message_Summarization struct {
 
 func (x *Message_Summarization) Reset() {
 	*x = Message_Summarization{}
-	mi := &file_task_proto_msgTypes[70]
+	mi := &file_task_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12882,7 +15968,7 @@ func (x *Message_Summarization) String() string {
 func (*Message_Summarization) ProtoMessage() {}
 
 func (x *Message_Summarization) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[70]
+	mi := &file_task_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13037,7 +16123,7 @@ func (b0 Message_Summarization_builder) Build() *Message_Summarization {
 type case_Message_Summarization_SummaryType protoreflect.FieldNumber
 
 func (x case_Message_Summarization_SummaryType) String() string {
-	md := file_task_proto_msgTypes[70].Descriptor()
+	md := file_task_proto_msgTypes[83].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -13069,7 +16155,7 @@ type Message_CodeReview struct {
 
 func (x *Message_CodeReview) Reset() {
 	*x = Message_CodeReview{}
-	mi := &file_task_proto_msgTypes[71]
+	mi := &file_task_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13081,7 +16167,7 @@ func (x *Message_CodeReview) String() string {
 func (*Message_CodeReview) ProtoMessage() {}
 
 func (x *Message_CodeReview) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[71]
+	mi := &file_task_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13139,7 +16225,7 @@ type Message_FetchReviewComments struct {
 
 func (x *Message_FetchReviewComments) Reset() {
 	*x = Message_FetchReviewComments{}
-	mi := &file_task_proto_msgTypes[72]
+	mi := &file_task_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13151,7 +16237,7 @@ func (x *Message_FetchReviewComments) String() string {
 func (*Message_FetchReviewComments) ProtoMessage() {}
 
 func (x *Message_FetchReviewComments) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[72]
+	mi := &file_task_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13219,7 +16305,7 @@ type Message_ToolCall struct {
 
 func (x *Message_ToolCall) Reset() {
 	*x = Message_ToolCall{}
-	mi := &file_task_proto_msgTypes[73]
+	mi := &file_task_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13231,7 +16317,7 @@ func (x *Message_ToolCall) String() string {
 func (*Message_ToolCall) ProtoMessage() {}
 
 func (x *Message_ToolCall) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[73]
+	mi := &file_task_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13550,6 +16636,51 @@ func (x *Message_ToolCall) GetUploadFileArtifact() *UploadFileArtifact {
 	return nil
 }
 
+func (x *Message_ToolCall) GetRunAgents() *RunAgents {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Tool.(*message_ToolCall_RunAgents); ok {
+			return x.RunAgents
+		}
+	}
+	return nil
+}
+
+func (x *Message_ToolCall) GetStartRecording() *Message_ToolCall_StartRecording {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Tool.(*message_ToolCall_StartRecording_); ok {
+			return x.StartRecording
+		}
+	}
+	return nil
+}
+
+func (x *Message_ToolCall) GetStopRecording() *Message_ToolCall_StopRecording {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Tool.(*message_ToolCall_StopRecording_); ok {
+			return x.StopRecording
+		}
+	}
+	return nil
+}
+
+func (x *Message_ToolCall) GetNarrate() *Message_ToolCall_Narrate {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Tool.(*message_ToolCall_Narrate_); ok {
+			return x.Narrate
+		}
+	}
+	return nil
+}
+
+func (x *Message_ToolCall) GetWaitForEvents() *Message_ToolCall_WaitForEvents {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Tool.(*message_ToolCall_WaitForEvents_); ok {
+			return x.WaitForEvents
+		}
+	}
+	return nil
+}
+
 func (x *Message_ToolCall) SetToolCallId(v string) {
 	x.xxx_hidden_ToolCallId = &v
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
@@ -13818,6 +16949,46 @@ func (x *Message_ToolCall) SetUploadFileArtifact(v *UploadFileArtifact) {
 		return
 	}
 	x.xxx_hidden_Tool = &message_ToolCall_UploadFileArtifact{v}
+}
+
+func (x *Message_ToolCall) SetRunAgents(v *RunAgents) {
+	if v == nil {
+		x.xxx_hidden_Tool = nil
+		return
+	}
+	x.xxx_hidden_Tool = &message_ToolCall_RunAgents{v}
+}
+
+func (x *Message_ToolCall) SetStartRecording(v *Message_ToolCall_StartRecording) {
+	if v == nil {
+		x.xxx_hidden_Tool = nil
+		return
+	}
+	x.xxx_hidden_Tool = &message_ToolCall_StartRecording_{v}
+}
+
+func (x *Message_ToolCall) SetStopRecording(v *Message_ToolCall_StopRecording) {
+	if v == nil {
+		x.xxx_hidden_Tool = nil
+		return
+	}
+	x.xxx_hidden_Tool = &message_ToolCall_StopRecording_{v}
+}
+
+func (x *Message_ToolCall) SetNarrate(v *Message_ToolCall_Narrate) {
+	if v == nil {
+		x.xxx_hidden_Tool = nil
+		return
+	}
+	x.xxx_hidden_Tool = &message_ToolCall_Narrate_{v}
+}
+
+func (x *Message_ToolCall) SetWaitForEvents(v *Message_ToolCall_WaitForEvents) {
+	if v == nil {
+		x.xxx_hidden_Tool = nil
+		return
+	}
+	x.xxx_hidden_Tool = &message_ToolCall_WaitForEvents_{v}
 }
 
 func (x *Message_ToolCall) HasToolCallId() bool {
@@ -14099,6 +17270,46 @@ func (x *Message_ToolCall) HasUploadFileArtifact() bool {
 	return ok
 }
 
+func (x *Message_ToolCall) HasRunAgents() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Tool.(*message_ToolCall_RunAgents)
+	return ok
+}
+
+func (x *Message_ToolCall) HasStartRecording() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Tool.(*message_ToolCall_StartRecording_)
+	return ok
+}
+
+func (x *Message_ToolCall) HasStopRecording() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Tool.(*message_ToolCall_StopRecording_)
+	return ok
+}
+
+func (x *Message_ToolCall) HasNarrate() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Tool.(*message_ToolCall_Narrate_)
+	return ok
+}
+
+func (x *Message_ToolCall) HasWaitForEvents() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Tool.(*message_ToolCall_WaitForEvents_)
+	return ok
+}
+
 func (x *Message_ToolCall) ClearToolCallId() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_ToolCallId = nil
@@ -14307,6 +17518,36 @@ func (x *Message_ToolCall) ClearUploadFileArtifact() {
 	}
 }
 
+func (x *Message_ToolCall) ClearRunAgents() {
+	if _, ok := x.xxx_hidden_Tool.(*message_ToolCall_RunAgents); ok {
+		x.xxx_hidden_Tool = nil
+	}
+}
+
+func (x *Message_ToolCall) ClearStartRecording() {
+	if _, ok := x.xxx_hidden_Tool.(*message_ToolCall_StartRecording_); ok {
+		x.xxx_hidden_Tool = nil
+	}
+}
+
+func (x *Message_ToolCall) ClearStopRecording() {
+	if _, ok := x.xxx_hidden_Tool.(*message_ToolCall_StopRecording_); ok {
+		x.xxx_hidden_Tool = nil
+	}
+}
+
+func (x *Message_ToolCall) ClearNarrate() {
+	if _, ok := x.xxx_hidden_Tool.(*message_ToolCall_Narrate_); ok {
+		x.xxx_hidden_Tool = nil
+	}
+}
+
+func (x *Message_ToolCall) ClearWaitForEvents() {
+	if _, ok := x.xxx_hidden_Tool.(*message_ToolCall_WaitForEvents_); ok {
+		x.xxx_hidden_Tool = nil
+	}
+}
+
 const Message_ToolCall_Tool_not_set_case case_Message_ToolCall_Tool = 0
 const Message_ToolCall_RunShellCommand_case case_Message_ToolCall_Tool = 2
 const Message_ToolCall_SearchCodebase_case case_Message_ToolCall_Tool = 3
@@ -14341,6 +17582,11 @@ const Message_ToolCall_TransferShellCommandControlToUser_case case_Message_ToolC
 const Message_ToolCall_AskUserQuestion_case case_Message_ToolCall_Tool = 32
 const Message_ToolCall_StartAgentV2_case case_Message_ToolCall_Tool = 33
 const Message_ToolCall_UploadFileArtifact_case case_Message_ToolCall_Tool = 34
+const Message_ToolCall_RunAgents_case case_Message_ToolCall_Tool = 35
+const Message_ToolCall_StartRecording_case case_Message_ToolCall_Tool = 36
+const Message_ToolCall_StopRecording_case case_Message_ToolCall_Tool = 37
+const Message_ToolCall_Narrate_case case_Message_ToolCall_Tool = 38
+const Message_ToolCall_WaitForEvents_case case_Message_ToolCall_Tool = 39
 
 func (x *Message_ToolCall) WhichTool() case_Message_ToolCall_Tool {
 	if x == nil {
@@ -14413,6 +17659,16 @@ func (x *Message_ToolCall) WhichTool() case_Message_ToolCall_Tool {
 		return Message_ToolCall_StartAgentV2_case
 	case *message_ToolCall_UploadFileArtifact:
 		return Message_ToolCall_UploadFileArtifact_case
+	case *message_ToolCall_RunAgents:
+		return Message_ToolCall_RunAgents_case
+	case *message_ToolCall_StartRecording_:
+		return Message_ToolCall_StartRecording_case
+	case *message_ToolCall_StopRecording_:
+		return Message_ToolCall_StopRecording_case
+	case *message_ToolCall_Narrate_:
+		return Message_ToolCall_Narrate_case
+	case *message_ToolCall_WaitForEvents_:
+		return Message_ToolCall_WaitForEvents_case
 	default:
 		return Message_ToolCall_Tool_not_set_case
 	}
@@ -14461,6 +17717,11 @@ type Message_ToolCall_builder struct {
 	AskUserQuestion                   *AskUserQuestion
 	StartAgentV2                      *StartAgentV2
 	UploadFileArtifact                *UploadFileArtifact
+	RunAgents                         *RunAgents
+	StartRecording                    *Message_ToolCall_StartRecording
+	StopRecording                     *Message_ToolCall_StopRecording
+	Narrate                           *Message_ToolCall_Narrate
+	WaitForEvents                     *Message_ToolCall_WaitForEvents
 	// -- end of xxx_hidden_Tool
 }
 
@@ -14571,13 +17832,28 @@ func (b0 Message_ToolCall_builder) Build() *Message_ToolCall {
 	if b.UploadFileArtifact != nil {
 		x.xxx_hidden_Tool = &message_ToolCall_UploadFileArtifact{b.UploadFileArtifact}
 	}
+	if b.RunAgents != nil {
+		x.xxx_hidden_Tool = &message_ToolCall_RunAgents{b.RunAgents}
+	}
+	if b.StartRecording != nil {
+		x.xxx_hidden_Tool = &message_ToolCall_StartRecording_{b.StartRecording}
+	}
+	if b.StopRecording != nil {
+		x.xxx_hidden_Tool = &message_ToolCall_StopRecording_{b.StopRecording}
+	}
+	if b.Narrate != nil {
+		x.xxx_hidden_Tool = &message_ToolCall_Narrate_{b.Narrate}
+	}
+	if b.WaitForEvents != nil {
+		x.xxx_hidden_Tool = &message_ToolCall_WaitForEvents_{b.WaitForEvents}
+	}
 	return m0
 }
 
 type case_Message_ToolCall_Tool protoreflect.FieldNumber
 
 func (x case_Message_ToolCall_Tool) String() string {
-	md := file_task_proto_msgTypes[73].Descriptor()
+	md := file_task_proto_msgTypes[86].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -14723,6 +17999,26 @@ type message_ToolCall_UploadFileArtifact struct {
 	UploadFileArtifact *UploadFileArtifact `protobuf:"bytes,34,opt,name=upload_file_artifact,json=uploadFileArtifact,oneof"`
 }
 
+type message_ToolCall_RunAgents struct {
+	RunAgents *RunAgents `protobuf:"bytes,35,opt,name=run_agents,json=runAgents,oneof"`
+}
+
+type message_ToolCall_StartRecording_ struct {
+	StartRecording *Message_ToolCall_StartRecording `protobuf:"bytes,36,opt,name=start_recording,json=startRecording,oneof"`
+}
+
+type message_ToolCall_StopRecording_ struct {
+	StopRecording *Message_ToolCall_StopRecording `protobuf:"bytes,37,opt,name=stop_recording,json=stopRecording,oneof"`
+}
+
+type message_ToolCall_Narrate_ struct {
+	Narrate *Message_ToolCall_Narrate `protobuf:"bytes,38,opt,name=narrate,oneof"`
+}
+
+type message_ToolCall_WaitForEvents_ struct {
+	WaitForEvents *Message_ToolCall_WaitForEvents `protobuf:"bytes,39,opt,name=wait_for_events,json=waitForEvents,oneof"`
+}
+
 func (*message_ToolCall_RunShellCommand_) isMessage_ToolCall_Tool() {}
 
 func (*message_ToolCall_SearchCodebase_) isMessage_ToolCall_Tool() {}
@@ -14789,6 +18085,16 @@ func (*message_ToolCall_StartAgentV2) isMessage_ToolCall_Tool() {}
 
 func (*message_ToolCall_UploadFileArtifact) isMessage_ToolCall_Tool() {}
 
+func (*message_ToolCall_RunAgents) isMessage_ToolCall_Tool() {}
+
+func (*message_ToolCall_StartRecording_) isMessage_ToolCall_Tool() {}
+
+func (*message_ToolCall_StopRecording_) isMessage_ToolCall_Tool() {}
+
+func (*message_ToolCall_Narrate_) isMessage_ToolCall_Tool() {}
+
+func (*message_ToolCall_WaitForEvents_) isMessage_ToolCall_Tool() {}
+
 // Entry in the message log representing the result of a tool call.
 type Message_ToolCallResult struct {
 	state                  protoimpl.MessageState          `protogen:"opaque.v1"`
@@ -14803,7 +18109,7 @@ type Message_ToolCallResult struct {
 
 func (x *Message_ToolCallResult) Reset() {
 	*x = Message_ToolCallResult{}
-	mi := &file_task_proto_msgTypes[74]
+	mi := &file_task_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14815,7 +18121,7 @@ func (x *Message_ToolCallResult) String() string {
 func (*Message_ToolCallResult) ProtoMessage() {}
 
 func (x *Message_ToolCallResult) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[74]
+	mi := &file_task_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15150,6 +18456,51 @@ func (x *Message_ToolCallResult) GetUploadFileArtifact() *UploadFileArtifactResu
 	return nil
 }
 
+func (x *Message_ToolCallResult) GetRunAgentsResult() *RunAgentsResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*message_ToolCallResult_RunAgentsResult); ok {
+			return x.RunAgentsResult
+		}
+	}
+	return nil
+}
+
+func (x *Message_ToolCallResult) GetStartRecording() *StartRecordingResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*message_ToolCallResult_StartRecording); ok {
+			return x.StartRecording
+		}
+	}
+	return nil
+}
+
+func (x *Message_ToolCallResult) GetStopRecording() *StopRecordingResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*message_ToolCallResult_StopRecording); ok {
+			return x.StopRecording
+		}
+	}
+	return nil
+}
+
+func (x *Message_ToolCallResult) GetNarrate() *NarrateResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*message_ToolCallResult_Narrate); ok {
+			return x.Narrate
+		}
+	}
+	return nil
+}
+
+func (x *Message_ToolCallResult) GetWaitForEvents() *WaitForEventsResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*message_ToolCallResult_WaitForEvents); ok {
+			return x.WaitForEvents
+		}
+	}
+	return nil
+}
+
 func (x *Message_ToolCallResult) SetToolCallId(v string) {
 	x.xxx_hidden_ToolCallId = &v
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
@@ -15430,6 +18781,46 @@ func (x *Message_ToolCallResult) SetUploadFileArtifact(v *UploadFileArtifactResu
 		return
 	}
 	x.xxx_hidden_Result = &message_ToolCallResult_UploadFileArtifact{v}
+}
+
+func (x *Message_ToolCallResult) SetRunAgentsResult(v *RunAgentsResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &message_ToolCallResult_RunAgentsResult{v}
+}
+
+func (x *Message_ToolCallResult) SetStartRecording(v *StartRecordingResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &message_ToolCallResult_StartRecording{v}
+}
+
+func (x *Message_ToolCallResult) SetStopRecording(v *StopRecordingResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &message_ToolCallResult_StopRecording{v}
+}
+
+func (x *Message_ToolCallResult) SetNarrate(v *NarrateResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &message_ToolCallResult_Narrate{v}
+}
+
+func (x *Message_ToolCallResult) SetWaitForEvents(v *WaitForEventsResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &message_ToolCallResult_WaitForEvents{v}
 }
 
 func (x *Message_ToolCallResult) HasToolCallId() bool {
@@ -15726,6 +19117,46 @@ func (x *Message_ToolCallResult) HasUploadFileArtifact() bool {
 	return ok
 }
 
+func (x *Message_ToolCallResult) HasRunAgentsResult() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*message_ToolCallResult_RunAgentsResult)
+	return ok
+}
+
+func (x *Message_ToolCallResult) HasStartRecording() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*message_ToolCallResult_StartRecording)
+	return ok
+}
+
+func (x *Message_ToolCallResult) HasStopRecording() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*message_ToolCallResult_StopRecording)
+	return ok
+}
+
+func (x *Message_ToolCallResult) HasNarrate() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*message_ToolCallResult_Narrate)
+	return ok
+}
+
+func (x *Message_ToolCallResult) HasWaitForEvents() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*message_ToolCallResult_WaitForEvents)
+	return ok
+}
+
 func (x *Message_ToolCallResult) ClearToolCallId() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_ToolCallId = nil
@@ -15944,6 +19375,36 @@ func (x *Message_ToolCallResult) ClearUploadFileArtifact() {
 	}
 }
 
+func (x *Message_ToolCallResult) ClearRunAgentsResult() {
+	if _, ok := x.xxx_hidden_Result.(*message_ToolCallResult_RunAgentsResult); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *Message_ToolCallResult) ClearStartRecording() {
+	if _, ok := x.xxx_hidden_Result.(*message_ToolCallResult_StartRecording); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *Message_ToolCallResult) ClearStopRecording() {
+	if _, ok := x.xxx_hidden_Result.(*message_ToolCallResult_StopRecording); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *Message_ToolCallResult) ClearNarrate() {
+	if _, ok := x.xxx_hidden_Result.(*message_ToolCallResult_Narrate); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *Message_ToolCallResult) ClearWaitForEvents() {
+	if _, ok := x.xxx_hidden_Result.(*message_ToolCallResult_WaitForEvents); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
 const Message_ToolCallResult_Result_not_set_case case_Message_ToolCallResult_Result = 0
 const Message_ToolCallResult_RunShellCommand_case case_Message_ToolCallResult_Result = 2
 const Message_ToolCallResult_SearchCodebase_case case_Message_ToolCallResult_Result = 3
@@ -15979,6 +19440,11 @@ const Message_ToolCallResult_TransferShellCommandControlToUser_case case_Message
 const Message_ToolCallResult_AskUserQuestion_case case_Message_ToolCallResult_Result = 36
 const Message_ToolCallResult_StartAgentV2_case case_Message_ToolCallResult_Result = 37
 const Message_ToolCallResult_UploadFileArtifact_case case_Message_ToolCallResult_Result = 38
+const Message_ToolCallResult_RunAgentsResult_case case_Message_ToolCallResult_Result = 39
+const Message_ToolCallResult_StartRecording_case case_Message_ToolCallResult_Result = 40
+const Message_ToolCallResult_StopRecording_case case_Message_ToolCallResult_Result = 41
+const Message_ToolCallResult_Narrate_case case_Message_ToolCallResult_Result = 42
+const Message_ToolCallResult_WaitForEvents_case case_Message_ToolCallResult_Result = 43
 
 func (x *Message_ToolCallResult) WhichResult() case_Message_ToolCallResult_Result {
 	if x == nil {
@@ -16053,6 +19519,16 @@ func (x *Message_ToolCallResult) WhichResult() case_Message_ToolCallResult_Resul
 		return Message_ToolCallResult_StartAgentV2_case
 	case *message_ToolCallResult_UploadFileArtifact:
 		return Message_ToolCallResult_UploadFileArtifact_case
+	case *message_ToolCallResult_RunAgentsResult:
+		return Message_ToolCallResult_RunAgentsResult_case
+	case *message_ToolCallResult_StartRecording:
+		return Message_ToolCallResult_StartRecording_case
+	case *message_ToolCallResult_StopRecording:
+		return Message_ToolCallResult_StopRecording_case
+	case *message_ToolCallResult_Narrate:
+		return Message_ToolCallResult_Narrate_case
+	case *message_ToolCallResult_WaitForEvents:
+		return Message_ToolCallResult_WaitForEvents_case
 	default:
 		return Message_ToolCallResult_Result_not_set_case
 	}
@@ -16104,6 +19580,11 @@ type Message_ToolCallResult_builder struct {
 	AskUserQuestion                   *AskUserQuestionResult
 	StartAgentV2                      *StartAgentV2Result
 	UploadFileArtifact                *UploadFileArtifactResult
+	RunAgentsResult                   *RunAgentsResult
+	StartRecording                    *StartRecordingResult
+	StopRecording                     *StopRecordingResult
+	Narrate                           *NarrateResult
+	WaitForEvents                     *WaitForEventsResult
 	// -- end of xxx_hidden_Result
 }
 
@@ -16218,13 +19699,28 @@ func (b0 Message_ToolCallResult_builder) Build() *Message_ToolCallResult {
 	if b.UploadFileArtifact != nil {
 		x.xxx_hidden_Result = &message_ToolCallResult_UploadFileArtifact{b.UploadFileArtifact}
 	}
+	if b.RunAgentsResult != nil {
+		x.xxx_hidden_Result = &message_ToolCallResult_RunAgentsResult{b.RunAgentsResult}
+	}
+	if b.StartRecording != nil {
+		x.xxx_hidden_Result = &message_ToolCallResult_StartRecording{b.StartRecording}
+	}
+	if b.StopRecording != nil {
+		x.xxx_hidden_Result = &message_ToolCallResult_StopRecording{b.StopRecording}
+	}
+	if b.Narrate != nil {
+		x.xxx_hidden_Result = &message_ToolCallResult_Narrate{b.Narrate}
+	}
+	if b.WaitForEvents != nil {
+		x.xxx_hidden_Result = &message_ToolCallResult_WaitForEvents{b.WaitForEvents}
+	}
 	return m0
 }
 
 type case_Message_ToolCallResult_Result protoreflect.FieldNumber
 
 func (x case_Message_ToolCallResult_Result) String() string {
-	md := file_task_proto_msgTypes[74].Descriptor()
+	md := file_task_proto_msgTypes[87].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -16374,6 +19870,26 @@ type message_ToolCallResult_UploadFileArtifact struct {
 	UploadFileArtifact *UploadFileArtifactResult `protobuf:"bytes,38,opt,name=upload_file_artifact,json=uploadFileArtifact,oneof"`
 }
 
+type message_ToolCallResult_RunAgentsResult struct {
+	RunAgentsResult *RunAgentsResult `protobuf:"bytes,39,opt,name=run_agents_result,json=runAgentsResult,oneof"`
+}
+
+type message_ToolCallResult_StartRecording struct {
+	StartRecording *StartRecordingResult `protobuf:"bytes,40,opt,name=start_recording,json=startRecording,oneof"`
+}
+
+type message_ToolCallResult_StopRecording struct {
+	StopRecording *StopRecordingResult `protobuf:"bytes,41,opt,name=stop_recording,json=stopRecording,oneof"`
+}
+
+type message_ToolCallResult_Narrate struct {
+	Narrate *NarrateResult `protobuf:"bytes,42,opt,name=narrate,oneof"`
+}
+
+type message_ToolCallResult_WaitForEvents struct {
+	WaitForEvents *WaitForEventsResult `protobuf:"bytes,43,opt,name=wait_for_events,json=waitForEvents,oneof"`
+}
+
 func (*message_ToolCallResult_RunShellCommand) isMessage_ToolCallResult_Result() {}
 
 func (*message_ToolCallResult_SearchCodebase) isMessage_ToolCallResult_Result() {}
@@ -16442,6 +19958,16 @@ func (*message_ToolCallResult_StartAgentV2) isMessage_ToolCallResult_Result() {}
 
 func (*message_ToolCallResult_UploadFileArtifact) isMessage_ToolCallResult_Result() {}
 
+func (*message_ToolCallResult_RunAgentsResult) isMessage_ToolCallResult_Result() {}
+
+func (*message_ToolCallResult_StartRecording) isMessage_ToolCallResult_Result() {}
+
+func (*message_ToolCallResult_StopRecording) isMessage_ToolCallResult_Result() {}
+
+func (*message_ToolCallResult_Narrate) isMessage_ToolCallResult_Result() {}
+
+func (*message_ToolCallResult_WaitForEvents) isMessage_ToolCallResult_Result() {}
+
 // An event that is preserved in message history
 // for server-side processing.
 //
@@ -16457,7 +19983,7 @@ type Message_ServerEvent struct {
 
 func (x *Message_ServerEvent) Reset() {
 	*x = Message_ServerEvent{}
-	mi := &file_task_proto_msgTypes[75]
+	mi := &file_task_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16469,7 +19995,7 @@ func (x *Message_ServerEvent) String() string {
 func (*Message_ServerEvent) ProtoMessage() {}
 
 func (x *Message_ServerEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[75]
+	mi := &file_task_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16534,7 +20060,7 @@ type Message_UpdateTodos struct {
 
 func (x *Message_UpdateTodos) Reset() {
 	*x = Message_UpdateTodos{}
-	mi := &file_task_proto_msgTypes[76]
+	mi := &file_task_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16546,7 +20072,7 @@ func (x *Message_UpdateTodos) String() string {
 func (*Message_UpdateTodos) ProtoMessage() {}
 
 func (x *Message_UpdateTodos) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[76]
+	mi := &file_task_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16711,7 +20237,7 @@ func (b0 Message_UpdateTodos_builder) Build() *Message_UpdateTodos {
 type case_Message_UpdateTodos_Operation protoreflect.FieldNumber
 
 func (x case_Message_UpdateTodos_Operation) String() string {
-	md := file_task_proto_msgTypes[76].Descriptor()
+	md := file_task_proto_msgTypes[89].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -16750,7 +20276,7 @@ type Message_UpdateReviewComments struct {
 
 func (x *Message_UpdateReviewComments) Reset() {
 	*x = Message_UpdateReviewComments{}
-	mi := &file_task_proto_msgTypes[77]
+	mi := &file_task_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16762,7 +20288,7 @@ func (x *Message_UpdateReviewComments) String() string {
 func (*Message_UpdateReviewComments) ProtoMessage() {}
 
 func (x *Message_UpdateReviewComments) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[77]
+	mi := &file_task_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16851,7 +20377,7 @@ func (b0 Message_UpdateReviewComments_builder) Build() *Message_UpdateReviewComm
 type case_Message_UpdateReviewComments_Operation protoreflect.FieldNumber
 
 func (x case_Message_UpdateReviewComments_Operation) String() string {
-	md := file_task_proto_msgTypes[77].Descriptor()
+	md := file_task_proto_msgTypes[90].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -16878,7 +20404,7 @@ type Message_WebSearch struct {
 
 func (x *Message_WebSearch) Reset() {
 	*x = Message_WebSearch{}
-	mi := &file_task_proto_msgTypes[78]
+	mi := &file_task_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16890,7 +20416,7 @@ func (x *Message_WebSearch) String() string {
 func (*Message_WebSearch) ProtoMessage() {}
 
 func (x *Message_WebSearch) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[78]
+	mi := &file_task_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16946,7 +20472,7 @@ type Message_WebFetch struct {
 
 func (x *Message_WebFetch) Reset() {
 	*x = Message_WebFetch{}
-	mi := &file_task_proto_msgTypes[79]
+	mi := &file_task_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16958,7 +20484,7 @@ func (x *Message_WebFetch) String() string {
 func (*Message_WebFetch) ProtoMessage() {}
 
 func (x *Message_WebFetch) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[79]
+	mi := &file_task_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17019,7 +20545,7 @@ type Message_DebugOutput struct {
 
 func (x *Message_DebugOutput) Reset() {
 	*x = Message_DebugOutput{}
-	mi := &file_task_proto_msgTypes[80]
+	mi := &file_task_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17031,7 +20557,7 @@ func (x *Message_DebugOutput) String() string {
 func (*Message_DebugOutput) ProtoMessage() {}
 
 func (x *Message_DebugOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[80]
+	mi := &file_task_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17096,7 +20622,7 @@ type Message_ArtifactEvent struct {
 
 func (x *Message_ArtifactEvent) Reset() {
 	*x = Message_ArtifactEvent{}
-	mi := &file_task_proto_msgTypes[81]
+	mi := &file_task_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17108,7 +20634,7 @@ func (x *Message_ArtifactEvent) String() string {
 func (*Message_ArtifactEvent) ProtoMessage() {}
 
 func (x *Message_ArtifactEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[81]
+	mi := &file_task_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17235,7 +20761,7 @@ func (b0 Message_ArtifactEvent_builder) Build() *Message_ArtifactEvent {
 type case_Message_ArtifactEvent_Event protoreflect.FieldNumber
 
 func (x case_Message_ArtifactEvent_Event) String() string {
-	md := file_task_proto_msgTypes[81].Descriptor()
+	md := file_task_proto_msgTypes[94].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -17268,7 +20794,7 @@ type Message_InvokeSkill struct {
 
 func (x *Message_InvokeSkill) Reset() {
 	*x = Message_InvokeSkill{}
-	mi := &file_task_proto_msgTypes[82]
+	mi := &file_task_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17280,7 +20806,7 @@ func (x *Message_InvokeSkill) String() string {
 func (*Message_InvokeSkill) ProtoMessage() {}
 
 func (x *Message_InvokeSkill) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[82]
+	mi := &file_task_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17368,7 +20894,7 @@ type Message_ModelUsed struct {
 
 func (x *Message_ModelUsed) Reset() {
 	*x = Message_ModelUsed{}
-	mi := &file_task_proto_msgTypes[83]
+	mi := &file_task_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17380,7 +20906,7 @@ func (x *Message_ModelUsed) String() string {
 func (*Message_ModelUsed) ProtoMessage() {}
 
 func (x *Message_ModelUsed) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[83]
+	mi := &file_task_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17496,6 +21022,276 @@ func (b0 Message_ModelUsed_builder) Build() *Message_ModelUsed {
 	return m0
 }
 
+type Message_RequestMetadata_ToolCallSummary struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_ToolCalls        uint32                 `protobuf:"varint,1,opt,name=tool_calls,json=toolCalls"`
+	xxx_hidden_CommandsExecuted uint32                 `protobuf:"varint,2,opt,name=commands_executed,json=commandsExecuted"`
+	xxx_hidden_FilesChanged     uint32                 `protobuf:"varint,3,opt,name=files_changed,json=filesChanged"`
+	xxx_hidden_LinesAdded       uint32                 `protobuf:"varint,4,opt,name=lines_added,json=linesAdded"`
+	xxx_hidden_LinesRemoved     uint32                 `protobuf:"varint,5,opt,name=lines_removed,json=linesRemoved"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) Reset() {
+	*x = Message_RequestMetadata_ToolCallSummary{}
+	mi := &file_task_proto_msgTypes[97]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_RequestMetadata_ToolCallSummary) ProtoMessage() {}
+
+func (x *Message_RequestMetadata_ToolCallSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[97]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) GetToolCalls() uint32 {
+	if x != nil {
+		return x.xxx_hidden_ToolCalls
+	}
+	return 0
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) GetCommandsExecuted() uint32 {
+	if x != nil {
+		return x.xxx_hidden_CommandsExecuted
+	}
+	return 0
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) GetFilesChanged() uint32 {
+	if x != nil {
+		return x.xxx_hidden_FilesChanged
+	}
+	return 0
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) GetLinesAdded() uint32 {
+	if x != nil {
+		return x.xxx_hidden_LinesAdded
+	}
+	return 0
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) GetLinesRemoved() uint32 {
+	if x != nil {
+		return x.xxx_hidden_LinesRemoved
+	}
+	return 0
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) SetToolCalls(v uint32) {
+	x.xxx_hidden_ToolCalls = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) SetCommandsExecuted(v uint32) {
+	x.xxx_hidden_CommandsExecuted = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) SetFilesChanged(v uint32) {
+	x.xxx_hidden_FilesChanged = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) SetLinesAdded(v uint32) {
+	x.xxx_hidden_LinesAdded = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) SetLinesRemoved(v uint32) {
+	x.xxx_hidden_LinesRemoved = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) HasToolCalls() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) HasCommandsExecuted() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) HasFilesChanged() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) HasLinesAdded() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) HasLinesRemoved() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) ClearToolCalls() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_ToolCalls = 0
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) ClearCommandsExecuted() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_CommandsExecuted = 0
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) ClearFilesChanged() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_FilesChanged = 0
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) ClearLinesAdded() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_LinesAdded = 0
+}
+
+func (x *Message_RequestMetadata_ToolCallSummary) ClearLinesRemoved() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_LinesRemoved = 0
+}
+
+type Message_RequestMetadata_ToolCallSummary_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	ToolCalls        *uint32
+	CommandsExecuted *uint32
+	FilesChanged     *uint32
+	LinesAdded       *uint32
+	LinesRemoved     *uint32
+}
+
+func (b0 Message_RequestMetadata_ToolCallSummary_builder) Build() *Message_RequestMetadata_ToolCallSummary {
+	m0 := &Message_RequestMetadata_ToolCallSummary{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.ToolCalls != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
+		x.xxx_hidden_ToolCalls = *b.ToolCalls
+	}
+	if b.CommandsExecuted != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		x.xxx_hidden_CommandsExecuted = *b.CommandsExecuted
+	}
+	if b.FilesChanged != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		x.xxx_hidden_FilesChanged = *b.FilesChanged
+	}
+	if b.LinesAdded != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
+		x.xxx_hidden_LinesAdded = *b.LinesAdded
+	}
+	if b.LinesRemoved != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		x.xxx_hidden_LinesRemoved = *b.LinesRemoved
+	}
+	return m0
+}
+
+type Message_RequestMetadata_ContextWindow struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Usage       float32                `protobuf:"fixed32,1,opt,name=usage"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Message_RequestMetadata_ContextWindow) Reset() {
+	*x = Message_RequestMetadata_ContextWindow{}
+	mi := &file_task_proto_msgTypes[98]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_RequestMetadata_ContextWindow) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_RequestMetadata_ContextWindow) ProtoMessage() {}
+
+func (x *Message_RequestMetadata_ContextWindow) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[98]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_RequestMetadata_ContextWindow) GetUsage() float32 {
+	if x != nil {
+		return x.xxx_hidden_Usage
+	}
+	return 0
+}
+
+func (x *Message_RequestMetadata_ContextWindow) SetUsage(v float32) {
+	x.xxx_hidden_Usage = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Message_RequestMetadata_ContextWindow) HasUsage() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Message_RequestMetadata_ContextWindow) ClearUsage() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Usage = 0
+}
+
+type Message_RequestMetadata_ContextWindow_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Usage *float32
+}
+
+func (b0 Message_RequestMetadata_ContextWindow_builder) Build() *Message_RequestMetadata_ContextWindow {
+	m0 := &Message_RequestMetadata_ContextWindow{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Usage != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Usage = *b.Usage
+	}
+	return m0
+}
+
 type Message_MessagesReceivedFromAgents_ReceivedMessage struct {
 	state                    protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_MessageId     *string                `protobuf:"bytes,1,opt,name=message_id,json=messageId"`
@@ -17511,7 +21307,7 @@ type Message_MessagesReceivedFromAgents_ReceivedMessage struct {
 
 func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) Reset() {
 	*x = Message_MessagesReceivedFromAgents_ReceivedMessage{}
-	mi := &file_task_proto_msgTypes[84]
+	mi := &file_task_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17523,7 +21319,7 @@ func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) String() string {
 func (*Message_MessagesReceivedFromAgents_ReceivedMessage) ProtoMessage() {}
 
 func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[84]
+	mi := &file_task_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17697,7 +21493,7 @@ type Message_GeneratePassiveSuggestions_ShellCommandCompleted struct {
 
 func (x *Message_GeneratePassiveSuggestions_ShellCommandCompleted) Reset() {
 	*x = Message_GeneratePassiveSuggestions_ShellCommandCompleted{}
-	mi := &file_task_proto_msgTypes[86]
+	mi := &file_task_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17709,7 +21505,7 @@ func (x *Message_GeneratePassiveSuggestions_ShellCommandCompleted) String() stri
 func (*Message_GeneratePassiveSuggestions_ShellCommandCompleted) ProtoMessage() {}
 
 func (x *Message_GeneratePassiveSuggestions_ShellCommandCompleted) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[86]
+	mi := &file_task_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17779,7 +21575,7 @@ type Message_GeneratePassiveSuggestions_AgentResponseCompleted struct {
 
 func (x *Message_GeneratePassiveSuggestions_AgentResponseCompleted) Reset() {
 	*x = Message_GeneratePassiveSuggestions_AgentResponseCompleted{}
-	mi := &file_task_proto_msgTypes[87]
+	mi := &file_task_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17791,7 +21587,7 @@ func (x *Message_GeneratePassiveSuggestions_AgentResponseCompleted) String() str
 func (*Message_GeneratePassiveSuggestions_AgentResponseCompleted) ProtoMessage() {}
 
 func (x *Message_GeneratePassiveSuggestions_AgentResponseCompleted) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[87]
+	mi := &file_task_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17827,7 +21623,7 @@ type Message_Summarization_ConversationSummary struct {
 
 func (x *Message_Summarization_ConversationSummary) Reset() {
 	*x = Message_Summarization_ConversationSummary{}
-	mi := &file_task_proto_msgTypes[88]
+	mi := &file_task_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17839,7 +21635,7 @@ func (x *Message_Summarization_ConversationSummary) String() string {
 func (*Message_Summarization_ConversationSummary) ProtoMessage() {}
 
 func (x *Message_Summarization_ConversationSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[88]
+	mi := &file_task_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17932,7 +21728,7 @@ type Message_Summarization_ToolCallResultSummary struct {
 
 func (x *Message_Summarization_ToolCallResultSummary) Reset() {
 	*x = Message_Summarization_ToolCallResultSummary{}
-	mi := &file_task_proto_msgTypes[89]
+	mi := &file_task_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17944,7 +21740,7 @@ func (x *Message_Summarization_ToolCallResultSummary) String() string {
 func (*Message_Summarization_ToolCallResultSummary) ProtoMessage() {}
 
 func (x *Message_Summarization_ToolCallResultSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[89]
+	mi := &file_task_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17967,6 +21763,659 @@ func (b0 Message_Summarization_ToolCallResultSummary_builder) Build() *Message_S
 	return m0
 }
 
+type Message_ToolCall_ComputerUseTarget struct {
+	state             protoimpl.MessageState                      `protogen:"opaque.v1"`
+	xxx_hidden_Target isMessage_ToolCall_ComputerUseTarget_Target `protobuf_oneof:"target"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) Reset() {
+	*x = Message_ToolCall_ComputerUseTarget{}
+	mi := &file_task_proto_msgTypes[105]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_ToolCall_ComputerUseTarget) ProtoMessage() {}
+
+func (x *Message_ToolCall_ComputerUseTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[105]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) GetWindow() *Message_ToolCall_ComputerUseTarget_Window {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Target.(*message_ToolCall_ComputerUseTarget_Window_); ok {
+			return x.Window
+		}
+	}
+	return nil
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) GetScreen() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Target.(*message_ToolCall_ComputerUseTarget_Screen); ok {
+			return x.Screen
+		}
+	}
+	return nil
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) SetWindow(v *Message_ToolCall_ComputerUseTarget_Window) {
+	if v == nil {
+		x.xxx_hidden_Target = nil
+		return
+	}
+	x.xxx_hidden_Target = &message_ToolCall_ComputerUseTarget_Window_{v}
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) SetScreen(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Target = nil
+		return
+	}
+	x.xxx_hidden_Target = &message_ToolCall_ComputerUseTarget_Screen{v}
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) HasTarget() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Target != nil
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) HasWindow() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Target.(*message_ToolCall_ComputerUseTarget_Window_)
+	return ok
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) HasScreen() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Target.(*message_ToolCall_ComputerUseTarget_Screen)
+	return ok
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) ClearTarget() {
+	x.xxx_hidden_Target = nil
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) ClearWindow() {
+	if _, ok := x.xxx_hidden_Target.(*message_ToolCall_ComputerUseTarget_Window_); ok {
+		x.xxx_hidden_Target = nil
+	}
+}
+
+func (x *Message_ToolCall_ComputerUseTarget) ClearScreen() {
+	if _, ok := x.xxx_hidden_Target.(*message_ToolCall_ComputerUseTarget_Screen); ok {
+		x.xxx_hidden_Target = nil
+	}
+}
+
+const Message_ToolCall_ComputerUseTarget_Target_not_set_case case_Message_ToolCall_ComputerUseTarget_Target = 0
+const Message_ToolCall_ComputerUseTarget_Window_case case_Message_ToolCall_ComputerUseTarget_Target = 1
+const Message_ToolCall_ComputerUseTarget_Screen_case case_Message_ToolCall_ComputerUseTarget_Target = 2
+
+func (x *Message_ToolCall_ComputerUseTarget) WhichTarget() case_Message_ToolCall_ComputerUseTarget_Target {
+	if x == nil {
+		return Message_ToolCall_ComputerUseTarget_Target_not_set_case
+	}
+	switch x.xxx_hidden_Target.(type) {
+	case *message_ToolCall_ComputerUseTarget_Window_:
+		return Message_ToolCall_ComputerUseTarget_Window_case
+	case *message_ToolCall_ComputerUseTarget_Screen:
+		return Message_ToolCall_ComputerUseTarget_Screen_case
+	default:
+		return Message_ToolCall_ComputerUseTarget_Target_not_set_case
+	}
+}
+
+type Message_ToolCall_ComputerUseTarget_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Fields of oneof xxx_hidden_Target:
+	Window *Message_ToolCall_ComputerUseTarget_Window
+	Screen *emptypb.Empty
+	// -- end of xxx_hidden_Target
+}
+
+func (b0 Message_ToolCall_ComputerUseTarget_builder) Build() *Message_ToolCall_ComputerUseTarget {
+	m0 := &Message_ToolCall_ComputerUseTarget{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Window != nil {
+		x.xxx_hidden_Target = &message_ToolCall_ComputerUseTarget_Window_{b.Window}
+	}
+	if b.Screen != nil {
+		x.xxx_hidden_Target = &message_ToolCall_ComputerUseTarget_Screen{b.Screen}
+	}
+	return m0
+}
+
+type case_Message_ToolCall_ComputerUseTarget_Target protoreflect.FieldNumber
+
+func (x case_Message_ToolCall_ComputerUseTarget_Target) String() string {
+	md := file_task_proto_msgTypes[105].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isMessage_ToolCall_ComputerUseTarget_Target interface {
+	isMessage_ToolCall_ComputerUseTarget_Target()
+}
+
+type message_ToolCall_ComputerUseTarget_Window_ struct {
+	Window *Message_ToolCall_ComputerUseTarget_Window `protobuf:"bytes,1,opt,name=window,oneof"`
+}
+
+type message_ToolCall_ComputerUseTarget_Screen struct {
+	Screen *emptypb.Empty `protobuf:"bytes,2,opt,name=screen,oneof"`
+}
+
+func (*message_ToolCall_ComputerUseTarget_Window_) isMessage_ToolCall_ComputerUseTarget_Target() {}
+
+func (*message_ToolCall_ComputerUseTarget_Screen) isMessage_ToolCall_ComputerUseTarget_Target() {}
+
+type Message_ToolCall_StartRecording struct {
+	state                              protoimpl.MessageState                  `protogen:"opaque.v1"`
+	xxx_hidden_Target                  *Message_ToolCall_ComputerUseTarget     `protobuf:"bytes,1,opt,name=target"`
+	xxx_hidden_FrameRate               int32                                   `protobuf:"varint,2,opt,name=frame_rate,json=frameRate"`
+	xxx_hidden_Limits                  *Message_ToolCall_StartRecording_Limits `protobuf:"bytes,3,opt,name=limits"`
+	xxx_hidden_Summary                 *string                                 `protobuf:"bytes,4,opt,name=summary"`
+	xxx_hidden_Description             *string                                 `protobuf:"bytes,5,opt,name=description"`
+	xxx_hidden_PlaybackSpeedMultiplier int32                                   `protobuf:"varint,6,opt,name=playback_speed_multiplier,json=playbackSpeedMultiplier"`
+	XXX_raceDetectHookData             protoimpl.RaceDetectHookData
+	XXX_presence                       [1]uint32
+	unknownFields                      protoimpl.UnknownFields
+	sizeCache                          protoimpl.SizeCache
+}
+
+func (x *Message_ToolCall_StartRecording) Reset() {
+	*x = Message_ToolCall_StartRecording{}
+	mi := &file_task_proto_msgTypes[106]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_ToolCall_StartRecording) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_ToolCall_StartRecording) ProtoMessage() {}
+
+func (x *Message_ToolCall_StartRecording) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[106]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_ToolCall_StartRecording) GetTarget() *Message_ToolCall_ComputerUseTarget {
+	if x != nil {
+		return x.xxx_hidden_Target
+	}
+	return nil
+}
+
+func (x *Message_ToolCall_StartRecording) GetFrameRate() int32 {
+	if x != nil {
+		return x.xxx_hidden_FrameRate
+	}
+	return 0
+}
+
+func (x *Message_ToolCall_StartRecording) GetLimits() *Message_ToolCall_StartRecording_Limits {
+	if x != nil {
+		return x.xxx_hidden_Limits
+	}
+	return nil
+}
+
+func (x *Message_ToolCall_StartRecording) GetSummary() string {
+	if x != nil {
+		if x.xxx_hidden_Summary != nil {
+			return *x.xxx_hidden_Summary
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Message_ToolCall_StartRecording) GetDescription() string {
+	if x != nil {
+		if x.xxx_hidden_Description != nil {
+			return *x.xxx_hidden_Description
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Message_ToolCall_StartRecording) GetPlaybackSpeedMultiplier() int32 {
+	if x != nil {
+		return x.xxx_hidden_PlaybackSpeedMultiplier
+	}
+	return 0
+}
+
+func (x *Message_ToolCall_StartRecording) SetTarget(v *Message_ToolCall_ComputerUseTarget) {
+	x.xxx_hidden_Target = v
+}
+
+func (x *Message_ToolCall_StartRecording) SetFrameRate(v int32) {
+	x.xxx_hidden_FrameRate = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+}
+
+func (x *Message_ToolCall_StartRecording) SetLimits(v *Message_ToolCall_StartRecording_Limits) {
+	x.xxx_hidden_Limits = v
+}
+
+func (x *Message_ToolCall_StartRecording) SetSummary(v string) {
+	x.xxx_hidden_Summary = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
+}
+
+func (x *Message_ToolCall_StartRecording) SetDescription(v string) {
+	x.xxx_hidden_Description = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 6)
+}
+
+func (x *Message_ToolCall_StartRecording) SetPlaybackSpeedMultiplier(v int32) {
+	x.xxx_hidden_PlaybackSpeedMultiplier = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 6)
+}
+
+func (x *Message_ToolCall_StartRecording) HasTarget() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Target != nil
+}
+
+func (x *Message_ToolCall_StartRecording) HasFrameRate() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Message_ToolCall_StartRecording) HasLimits() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Limits != nil
+}
+
+func (x *Message_ToolCall_StartRecording) HasSummary() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *Message_ToolCall_StartRecording) HasDescription() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *Message_ToolCall_StartRecording) HasPlaybackSpeedMultiplier() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *Message_ToolCall_StartRecording) ClearTarget() {
+	x.xxx_hidden_Target = nil
+}
+
+func (x *Message_ToolCall_StartRecording) ClearFrameRate() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_FrameRate = 0
+}
+
+func (x *Message_ToolCall_StartRecording) ClearLimits() {
+	x.xxx_hidden_Limits = nil
+}
+
+func (x *Message_ToolCall_StartRecording) ClearSummary() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Summary = nil
+}
+
+func (x *Message_ToolCall_StartRecording) ClearDescription() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_Description = nil
+}
+
+func (x *Message_ToolCall_StartRecording) ClearPlaybackSpeedMultiplier() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_PlaybackSpeedMultiplier = 0
+}
+
+type Message_ToolCall_StartRecording_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Target                  *Message_ToolCall_ComputerUseTarget
+	FrameRate               *int32
+	Limits                  *Message_ToolCall_StartRecording_Limits
+	Summary                 *string
+	Description             *string
+	PlaybackSpeedMultiplier *int32
+}
+
+func (b0 Message_ToolCall_StartRecording_builder) Build() *Message_ToolCall_StartRecording {
+	m0 := &Message_ToolCall_StartRecording{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Target = b.Target
+	if b.FrameRate != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		x.xxx_hidden_FrameRate = *b.FrameRate
+	}
+	x.xxx_hidden_Limits = b.Limits
+	if b.Summary != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
+		x.xxx_hidden_Summary = b.Summary
+	}
+	if b.Description != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 6)
+		x.xxx_hidden_Description = b.Description
+	}
+	if b.PlaybackSpeedMultiplier != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 6)
+		x.xxx_hidden_PlaybackSpeedMultiplier = *b.PlaybackSpeedMultiplier
+	}
+	return m0
+}
+
+type Message_ToolCall_StopRecording struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_RecordingId *string                `protobuf:"bytes,1,opt,name=recording_id,json=recordingId"`
+	xxx_hidden_Discard     bool                   `protobuf:"varint,2,opt,name=discard"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Message_ToolCall_StopRecording) Reset() {
+	*x = Message_ToolCall_StopRecording{}
+	mi := &file_task_proto_msgTypes[107]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_ToolCall_StopRecording) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_ToolCall_StopRecording) ProtoMessage() {}
+
+func (x *Message_ToolCall_StopRecording) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[107]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_ToolCall_StopRecording) GetRecordingId() string {
+	if x != nil {
+		if x.xxx_hidden_RecordingId != nil {
+			return *x.xxx_hidden_RecordingId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Message_ToolCall_StopRecording) GetDiscard() bool {
+	if x != nil {
+		return x.xxx_hidden_Discard
+	}
+	return false
+}
+
+func (x *Message_ToolCall_StopRecording) SetRecordingId(v string) {
+	x.xxx_hidden_RecordingId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Message_ToolCall_StopRecording) SetDiscard(v bool) {
+	x.xxx_hidden_Discard = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Message_ToolCall_StopRecording) HasRecordingId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Message_ToolCall_StopRecording) HasDiscard() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Message_ToolCall_StopRecording) ClearRecordingId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_RecordingId = nil
+}
+
+func (x *Message_ToolCall_StopRecording) ClearDiscard() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Discard = false
+}
+
+type Message_ToolCall_StopRecording_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	RecordingId *string
+	Discard     *bool
+}
+
+func (b0 Message_ToolCall_StopRecording_builder) Build() *Message_ToolCall_StopRecording {
+	m0 := &Message_ToolCall_StopRecording{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.RecordingId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_RecordingId = b.RecordingId
+	}
+	if b.Discard != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Discard = *b.Discard
+	}
+	return m0
+}
+
+type Message_ToolCall_Narrate struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Text        *string                `protobuf:"bytes,1,opt,name=text"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Message_ToolCall_Narrate) Reset() {
+	*x = Message_ToolCall_Narrate{}
+	mi := &file_task_proto_msgTypes[108]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_ToolCall_Narrate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_ToolCall_Narrate) ProtoMessage() {}
+
+func (x *Message_ToolCall_Narrate) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[108]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_ToolCall_Narrate) GetText() string {
+	if x != nil {
+		if x.xxx_hidden_Text != nil {
+			return *x.xxx_hidden_Text
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Message_ToolCall_Narrate) SetText(v string) {
+	x.xxx_hidden_Text = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Message_ToolCall_Narrate) HasText() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Message_ToolCall_Narrate) ClearText() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Text = nil
+}
+
+type Message_ToolCall_Narrate_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Text *string
+}
+
+func (b0 Message_ToolCall_Narrate_builder) Build() *Message_ToolCall_Narrate {
+	m0 := &Message_ToolCall_Narrate{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Text != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Text = b.Text
+	}
+	return m0
+}
+
+type Message_ToolCall_WaitForEvents struct {
+	state                         protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_IdleTimeoutSeconds int32                  `protobuf:"varint,1,opt,name=idle_timeout_seconds,json=idleTimeoutSeconds"`
+	XXX_raceDetectHookData        protoimpl.RaceDetectHookData
+	XXX_presence                  [1]uint32
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
+}
+
+func (x *Message_ToolCall_WaitForEvents) Reset() {
+	*x = Message_ToolCall_WaitForEvents{}
+	mi := &file_task_proto_msgTypes[109]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_ToolCall_WaitForEvents) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_ToolCall_WaitForEvents) ProtoMessage() {}
+
+func (x *Message_ToolCall_WaitForEvents) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[109]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_ToolCall_WaitForEvents) GetIdleTimeoutSeconds() int32 {
+	if x != nil {
+		return x.xxx_hidden_IdleTimeoutSeconds
+	}
+	return 0
+}
+
+func (x *Message_ToolCall_WaitForEvents) SetIdleTimeoutSeconds(v int32) {
+	x.xxx_hidden_IdleTimeoutSeconds = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *Message_ToolCall_WaitForEvents) HasIdleTimeoutSeconds() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Message_ToolCall_WaitForEvents) ClearIdleTimeoutSeconds() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_IdleTimeoutSeconds = 0
+}
+
+type Message_ToolCall_WaitForEvents_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	IdleTimeoutSeconds *int32
+}
+
+func (b0 Message_ToolCall_WaitForEvents_builder) Build() *Message_ToolCall_WaitForEvents {
+	m0 := &Message_ToolCall_WaitForEvents{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.IdleTimeoutSeconds != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_IdleTimeoutSeconds = *b.IdleTimeoutSeconds
+	}
+	return m0
+}
+
 // A tool call to fetch a conversation's tasks from the client.
 // Used by subagents that need to access a different conversation's data.
 type Message_ToolCall_FetchConversation struct {
@@ -17980,7 +22429,7 @@ type Message_ToolCall_FetchConversation struct {
 
 func (x *Message_ToolCall_FetchConversation) Reset() {
 	*x = Message_ToolCall_FetchConversation{}
-	mi := &file_task_proto_msgTypes[90]
+	mi := &file_task_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17992,7 +22441,7 @@ func (x *Message_ToolCall_FetchConversation) String() string {
 func (*Message_ToolCall_FetchConversation) ProtoMessage() {}
 
 func (x *Message_ToolCall_FetchConversation) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[90]
+	mi := &file_task_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18061,7 +22510,7 @@ type Message_ToolCall_Server struct {
 
 func (x *Message_ToolCall_Server) Reset() {
 	*x = Message_ToolCall_Server{}
-	mi := &file_task_proto_msgTypes[91]
+	mi := &file_task_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18073,7 +22522,7 @@ func (x *Message_ToolCall_Server) String() string {
 func (*Message_ToolCall_Server) ProtoMessage() {}
 
 func (x *Message_ToolCall_Server) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[91]
+	mi := &file_task_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18146,7 +22595,7 @@ type Message_ToolCall_RunShellCommand struct {
 
 func (x *Message_ToolCall_RunShellCommand) Reset() {
 	*x = Message_ToolCall_RunShellCommand{}
-	mi := &file_task_proto_msgTypes[92]
+	mi := &file_task_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18158,7 +22607,7 @@ func (x *Message_ToolCall_RunShellCommand) String() string {
 func (*Message_ToolCall_RunShellCommand) ProtoMessage() {}
 
 func (x *Message_ToolCall_RunShellCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[92]
+	mi := &file_task_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18421,7 +22870,7 @@ func (b0 Message_ToolCall_RunShellCommand_builder) Build() *Message_ToolCall_Run
 type case_Message_ToolCall_RunShellCommand_WaitUntilCompleteValue protoreflect.FieldNumber
 
 func (x case_Message_ToolCall_RunShellCommand_WaitUntilCompleteValue) String() string {
-	md := file_task_proto_msgTypes[92].Descriptor()
+	md := file_task_proto_msgTypes[112].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -18454,7 +22903,7 @@ type Message_ToolCall_WriteToLongRunningShellCommand struct {
 
 func (x *Message_ToolCall_WriteToLongRunningShellCommand) Reset() {
 	*x = Message_ToolCall_WriteToLongRunningShellCommand{}
-	mi := &file_task_proto_msgTypes[93]
+	mi := &file_task_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18466,7 +22915,7 @@ func (x *Message_ToolCall_WriteToLongRunningShellCommand) String() string {
 func (*Message_ToolCall_WriteToLongRunningShellCommand) ProtoMessage() {}
 
 func (x *Message_ToolCall_WriteToLongRunningShellCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[93]
+	mi := &file_task_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18594,7 +23043,7 @@ type Message_ToolCall_TransferShellCommandControlToUser struct {
 
 func (x *Message_ToolCall_TransferShellCommandControlToUser) Reset() {
 	*x = Message_ToolCall_TransferShellCommandControlToUser{}
-	mi := &file_task_proto_msgTypes[94]
+	mi := &file_task_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18606,7 +23055,7 @@ func (x *Message_ToolCall_TransferShellCommandControlToUser) String() string {
 func (*Message_ToolCall_TransferShellCommandControlToUser) ProtoMessage() {}
 
 func (x *Message_ToolCall_TransferShellCommandControlToUser) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[94]
+	mi := &file_task_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18672,7 +23121,7 @@ type Message_ToolCall_SuggestNewConversation struct {
 
 func (x *Message_ToolCall_SuggestNewConversation) Reset() {
 	*x = Message_ToolCall_SuggestNewConversation{}
-	mi := &file_task_proto_msgTypes[95]
+	mi := &file_task_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18684,7 +23133,7 @@ func (x *Message_ToolCall_SuggestNewConversation) String() string {
 func (*Message_ToolCall_SuggestNewConversation) ProtoMessage() {}
 
 func (x *Message_ToolCall_SuggestNewConversation) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[95]
+	mi := &file_task_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18750,7 +23199,7 @@ type Message_ToolCall_ReadFiles struct {
 
 func (x *Message_ToolCall_ReadFiles) Reset() {
 	*x = Message_ToolCall_ReadFiles{}
-	mi := &file_task_proto_msgTypes[96]
+	mi := &file_task_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18762,7 +23211,7 @@ func (x *Message_ToolCall_ReadFiles) String() string {
 func (*Message_ToolCall_ReadFiles) ProtoMessage() {}
 
 func (x *Message_ToolCall_ReadFiles) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[96]
+	mi := &file_task_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18814,7 +23263,7 @@ type Message_ToolCall_SearchCodebase struct {
 
 func (x *Message_ToolCall_SearchCodebase) Reset() {
 	*x = Message_ToolCall_SearchCodebase{}
-	mi := &file_task_proto_msgTypes[97]
+	mi := &file_task_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18826,7 +23275,7 @@ func (x *Message_ToolCall_SearchCodebase) String() string {
 func (*Message_ToolCall_SearchCodebase) ProtoMessage() {}
 
 func (x *Message_ToolCall_SearchCodebase) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[97]
+	mi := &file_task_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18944,7 +23393,7 @@ type Message_ToolCall_ApplyFileDiffs struct {
 
 func (x *Message_ToolCall_ApplyFileDiffs) Reset() {
 	*x = Message_ToolCall_ApplyFileDiffs{}
-	mi := &file_task_proto_msgTypes[98]
+	mi := &file_task_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18956,7 +23405,7 @@ func (x *Message_ToolCall_ApplyFileDiffs) String() string {
 func (*Message_ToolCall_ApplyFileDiffs) ProtoMessage() {}
 
 func (x *Message_ToolCall_ApplyFileDiffs) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[98]
+	mi := &file_task_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19084,7 +23533,7 @@ type Message_ToolCall_SuggestPlan struct {
 
 func (x *Message_ToolCall_SuggestPlan) Reset() {
 	*x = Message_ToolCall_SuggestPlan{}
-	mi := &file_task_proto_msgTypes[99]
+	mi := &file_task_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19096,7 +23545,7 @@ func (x *Message_ToolCall_SuggestPlan) String() string {
 func (*Message_ToolCall_SuggestPlan) ProtoMessage() {}
 
 func (x *Message_ToolCall_SuggestPlan) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[99]
+	mi := &file_task_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19177,7 +23626,7 @@ type Message_ToolCall_SuggestCreatePlan struct {
 
 func (x *Message_ToolCall_SuggestCreatePlan) Reset() {
 	*x = Message_ToolCall_SuggestCreatePlan{}
-	mi := &file_task_proto_msgTypes[100]
+	mi := &file_task_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19189,7 +23638,7 @@ func (x *Message_ToolCall_SuggestCreatePlan) String() string {
 func (*Message_ToolCall_SuggestCreatePlan) ProtoMessage() {}
 
 func (x *Message_ToolCall_SuggestCreatePlan) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[100]
+	mi := &file_task_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19225,7 +23674,7 @@ type Message_ToolCall_Grep struct {
 
 func (x *Message_ToolCall_Grep) Reset() {
 	*x = Message_ToolCall_Grep{}
-	mi := &file_task_proto_msgTypes[101]
+	mi := &file_task_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19237,7 +23686,7 @@ func (x *Message_ToolCall_Grep) String() string {
 func (*Message_ToolCall_Grep) ProtoMessage() {}
 
 func (x *Message_ToolCall_Grep) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[101]
+	mi := &file_task_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19320,7 +23769,7 @@ type Message_ToolCall_FileGlob struct {
 
 func (x *Message_ToolCall_FileGlob) Reset() {
 	*x = Message_ToolCall_FileGlob{}
-	mi := &file_task_proto_msgTypes[102]
+	mi := &file_task_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19332,7 +23781,7 @@ func (x *Message_ToolCall_FileGlob) String() string {
 func (*Message_ToolCall_FileGlob) ProtoMessage() {}
 
 func (x *Message_ToolCall_FileGlob) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[102]
+	mi := &file_task_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19418,7 +23867,7 @@ type Message_ToolCall_FileGlobV2 struct {
 
 func (x *Message_ToolCall_FileGlobV2) Reset() {
 	*x = Message_ToolCall_FileGlobV2{}
-	mi := &file_task_proto_msgTypes[103]
+	mi := &file_task_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19430,7 +23879,7 @@ func (x *Message_ToolCall_FileGlobV2) String() string {
 func (*Message_ToolCall_FileGlobV2) ProtoMessage() {}
 
 func (x *Message_ToolCall_FileGlobV2) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[103]
+	mi := &file_task_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19604,7 +24053,7 @@ type Message_ToolCall_ReadMCPResource struct {
 
 func (x *Message_ToolCall_ReadMCPResource) Reset() {
 	*x = Message_ToolCall_ReadMCPResource{}
-	mi := &file_task_proto_msgTypes[104]
+	mi := &file_task_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19616,7 +24065,7 @@ func (x *Message_ToolCall_ReadMCPResource) String() string {
 func (*Message_ToolCall_ReadMCPResource) ProtoMessage() {}
 
 func (x *Message_ToolCall_ReadMCPResource) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[104]
+	mi := &file_task_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19720,7 +24169,7 @@ type Message_ToolCall_CallMCPTool struct {
 
 func (x *Message_ToolCall_CallMCPTool) Reset() {
 	*x = Message_ToolCall_CallMCPTool{}
-	mi := &file_task_proto_msgTypes[105]
+	mi := &file_task_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19732,7 +24181,7 @@ func (x *Message_ToolCall_CallMCPTool) String() string {
 func (*Message_ToolCall_CallMCPTool) ProtoMessage() {}
 
 func (x *Message_ToolCall_CallMCPTool) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[105]
+	mi := &file_task_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19862,7 +24311,7 @@ type Message_ToolCall_SuggestPrompt struct {
 
 func (x *Message_ToolCall_SuggestPrompt) Reset() {
 	*x = Message_ToolCall_SuggestPrompt{}
-	mi := &file_task_proto_msgTypes[106]
+	mi := &file_task_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19874,7 +24323,7 @@ func (x *Message_ToolCall_SuggestPrompt) String() string {
 func (*Message_ToolCall_SuggestPrompt) ProtoMessage() {}
 
 func (x *Message_ToolCall_SuggestPrompt) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[106]
+	mi := &file_task_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20031,7 +24480,7 @@ func (b0 Message_ToolCall_SuggestPrompt_builder) Build() *Message_ToolCall_Sugge
 type case_Message_ToolCall_SuggestPrompt_DisplayMode protoreflect.FieldNumber
 
 func (x case_Message_ToolCall_SuggestPrompt_DisplayMode) String() string {
-	md := file_task_proto_msgTypes[106].Descriptor()
+	md := file_task_proto_msgTypes[126].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -20064,7 +24513,7 @@ type Message_ToolCall_OpenCodeReview struct {
 
 func (x *Message_ToolCall_OpenCodeReview) Reset() {
 	*x = Message_ToolCall_OpenCodeReview{}
-	mi := &file_task_proto_msgTypes[107]
+	mi := &file_task_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20076,7 +24525,7 @@ func (x *Message_ToolCall_OpenCodeReview) String() string {
 func (*Message_ToolCall_OpenCodeReview) ProtoMessage() {}
 
 func (x *Message_ToolCall_OpenCodeReview) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[107]
+	mi := &file_task_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20108,7 +24557,7 @@ type Message_ToolCall_InitProject struct {
 
 func (x *Message_ToolCall_InitProject) Reset() {
 	*x = Message_ToolCall_InitProject{}
-	mi := &file_task_proto_msgTypes[108]
+	mi := &file_task_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20120,7 +24569,7 @@ func (x *Message_ToolCall_InitProject) String() string {
 func (*Message_ToolCall_InitProject) ProtoMessage() {}
 
 func (x *Message_ToolCall_InitProject) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[108]
+	mi := &file_task_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20156,7 +24605,7 @@ type Message_ToolCall_Subagent struct {
 
 func (x *Message_ToolCall_Subagent) Reset() {
 	*x = Message_ToolCall_Subagent{}
-	mi := &file_task_proto_msgTypes[109]
+	mi := &file_task_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20168,7 +24617,7 @@ func (x *Message_ToolCall_Subagent) String() string {
 func (*Message_ToolCall_Subagent) ProtoMessage() {}
 
 func (x *Message_ToolCall_Subagent) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[109]
+	mi := &file_task_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20552,7 +25001,7 @@ func (b0 Message_ToolCall_Subagent_builder) Build() *Message_ToolCall_Subagent {
 type case_Message_ToolCall_Subagent_Metadata protoreflect.FieldNumber
 
 func (x case_Message_ToolCall_Subagent_Metadata) String() string {
-	md := file_task_proto_msgTypes[109].Descriptor()
+	md := file_task_proto_msgTypes[129].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -20615,7 +25064,7 @@ type Message_ToolCall_ReadDocuments struct {
 
 func (x *Message_ToolCall_ReadDocuments) Reset() {
 	*x = Message_ToolCall_ReadDocuments{}
-	mi := &file_task_proto_msgTypes[110]
+	mi := &file_task_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20627,7 +25076,7 @@ func (x *Message_ToolCall_ReadDocuments) String() string {
 func (*Message_ToolCall_ReadDocuments) ProtoMessage() {}
 
 func (x *Message_ToolCall_ReadDocuments) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[110]
+	mi := &file_task_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20675,7 +25124,7 @@ type Message_ToolCall_EditDocuments struct {
 
 func (x *Message_ToolCall_EditDocuments) Reset() {
 	*x = Message_ToolCall_EditDocuments{}
-	mi := &file_task_proto_msgTypes[111]
+	mi := &file_task_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20687,7 +25136,7 @@ func (x *Message_ToolCall_EditDocuments) String() string {
 func (*Message_ToolCall_EditDocuments) ProtoMessage() {}
 
 func (x *Message_ToolCall_EditDocuments) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[111]
+	mi := &file_task_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20735,7 +25184,7 @@ type Message_ToolCall_CreateDocuments struct {
 
 func (x *Message_ToolCall_CreateDocuments) Reset() {
 	*x = Message_ToolCall_CreateDocuments{}
-	mi := &file_task_proto_msgTypes[112]
+	mi := &file_task_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20747,7 +25196,7 @@ func (x *Message_ToolCall_CreateDocuments) String() string {
 func (*Message_ToolCall_CreateDocuments) ProtoMessage() {}
 
 func (x *Message_ToolCall_CreateDocuments) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[112]
+	mi := &file_task_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20798,7 +25247,7 @@ type Message_ToolCall_ReadShellCommandOutput struct {
 
 func (x *Message_ToolCall_ReadShellCommandOutput) Reset() {
 	*x = Message_ToolCall_ReadShellCommandOutput{}
-	mi := &file_task_proto_msgTypes[113]
+	mi := &file_task_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20810,7 +25259,7 @@ func (x *Message_ToolCall_ReadShellCommandOutput) String() string {
 func (*Message_ToolCall_ReadShellCommandOutput) ProtoMessage() {}
 
 func (x *Message_ToolCall_ReadShellCommandOutput) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[113]
+	mi := &file_task_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20973,7 +25422,7 @@ func (b0 Message_ToolCall_ReadShellCommandOutput_builder) Build() *Message_ToolC
 type case_Message_ToolCall_ReadShellCommandOutput_Delay protoreflect.FieldNumber
 
 func (x case_Message_ToolCall_ReadShellCommandOutput_Delay) String() string {
-	md := file_task_proto_msgTypes[113].Descriptor()
+	md := file_task_proto_msgTypes[133].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -21013,7 +25462,7 @@ type Message_ToolCall_InsertReviewComments struct {
 
 func (x *Message_ToolCall_InsertReviewComments) Reset() {
 	*x = Message_ToolCall_InsertReviewComments{}
-	mi := &file_task_proto_msgTypes[114]
+	mi := &file_task_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21025,7 +25474,7 @@ func (x *Message_ToolCall_InsertReviewComments) String() string {
 func (*Message_ToolCall_InsertReviewComments) ProtoMessage() {}
 
 func (x *Message_ToolCall_InsertReviewComments) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[114]
+	mi := &file_task_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21140,7 +25589,7 @@ type Message_ToolCall_ReadSkill struct {
 
 func (x *Message_ToolCall_ReadSkill) Reset() {
 	*x = Message_ToolCall_ReadSkill{}
-	mi := &file_task_proto_msgTypes[115]
+	mi := &file_task_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21152,7 +25601,7 @@ func (x *Message_ToolCall_ReadSkill) String() string {
 func (*Message_ToolCall_ReadSkill) ProtoMessage() {}
 
 func (x *Message_ToolCall_ReadSkill) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[115]
+	mi := &file_task_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21306,7 +25755,7 @@ func (b0 Message_ToolCall_ReadSkill_builder) Build() *Message_ToolCall_ReadSkill
 type case_Message_ToolCall_ReadSkill_SkillReference protoreflect.FieldNumber
 
 func (x case_Message_ToolCall_ReadSkill_SkillReference) String() string {
-	md := file_task_proto_msgTypes[115].Descriptor()
+	md := file_task_proto_msgTypes[135].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -21344,7 +25793,7 @@ type Message_ToolCall_UseComputer struct {
 
 func (x *Message_ToolCall_UseComputer) Reset() {
 	*x = Message_ToolCall_UseComputer{}
-	mi := &file_task_proto_msgTypes[116]
+	mi := &file_task_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21356,7 +25805,7 @@ func (x *Message_ToolCall_UseComputer) String() string {
 func (*Message_ToolCall_UseComputer) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[116]
+	mi := &file_task_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21470,7 +25919,7 @@ type Message_ToolCall_RequestComputerUse struct {
 
 func (x *Message_ToolCall_RequestComputerUse) Reset() {
 	*x = Message_ToolCall_RequestComputerUse{}
-	mi := &file_task_proto_msgTypes[117]
+	mi := &file_task_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21482,7 +25931,7 @@ func (x *Message_ToolCall_RequestComputerUse) String() string {
 func (*Message_ToolCall_RequestComputerUse) ProtoMessage() {}
 
 func (x *Message_ToolCall_RequestComputerUse) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[117]
+	mi := &file_task_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21569,6 +26018,7 @@ type Message_ToolCall_ScreenshotParams struct {
 	xxx_hidden_MaxLongEdgePx int32                                     `protobuf:"varint,1,opt,name=max_long_edge_px,json=maxLongEdgePx"`
 	xxx_hidden_MaxTotalPx    int32                                     `protobuf:"varint,2,opt,name=max_total_px,json=maxTotalPx"`
 	xxx_hidden_Region        *Message_ToolCall_ScreenshotParams_Region `protobuf:"bytes,3,opt,name=region"`
+	xxx_hidden_Target        *Message_ToolCall_ComputerUseTarget       `protobuf:"bytes,4,opt,name=target"`
 	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
 	XXX_presence             [1]uint32
 	unknownFields            protoimpl.UnknownFields
@@ -21577,7 +26027,7 @@ type Message_ToolCall_ScreenshotParams struct {
 
 func (x *Message_ToolCall_ScreenshotParams) Reset() {
 	*x = Message_ToolCall_ScreenshotParams{}
-	mi := &file_task_proto_msgTypes[118]
+	mi := &file_task_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21589,7 +26039,7 @@ func (x *Message_ToolCall_ScreenshotParams) String() string {
 func (*Message_ToolCall_ScreenshotParams) ProtoMessage() {}
 
 func (x *Message_ToolCall_ScreenshotParams) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[118]
+	mi := &file_task_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21621,18 +26071,29 @@ func (x *Message_ToolCall_ScreenshotParams) GetRegion() *Message_ToolCall_Screen
 	return nil
 }
 
+func (x *Message_ToolCall_ScreenshotParams) GetTarget() *Message_ToolCall_ComputerUseTarget {
+	if x != nil {
+		return x.xxx_hidden_Target
+	}
+	return nil
+}
+
 func (x *Message_ToolCall_ScreenshotParams) SetMaxLongEdgePx(v int32) {
 	x.xxx_hidden_MaxLongEdgePx = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
 }
 
 func (x *Message_ToolCall_ScreenshotParams) SetMaxTotalPx(v int32) {
 	x.xxx_hidden_MaxTotalPx = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
 }
 
 func (x *Message_ToolCall_ScreenshotParams) SetRegion(v *Message_ToolCall_ScreenshotParams_Region) {
 	x.xxx_hidden_Region = v
+}
+
+func (x *Message_ToolCall_ScreenshotParams) SetTarget(v *Message_ToolCall_ComputerUseTarget) {
+	x.xxx_hidden_Target = v
 }
 
 func (x *Message_ToolCall_ScreenshotParams) HasMaxLongEdgePx() bool {
@@ -21656,6 +26117,13 @@ func (x *Message_ToolCall_ScreenshotParams) HasRegion() bool {
 	return x.xxx_hidden_Region != nil
 }
 
+func (x *Message_ToolCall_ScreenshotParams) HasTarget() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Target != nil
+}
+
 func (x *Message_ToolCall_ScreenshotParams) ClearMaxLongEdgePx() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_MaxLongEdgePx = 0
@@ -21670,6 +26138,10 @@ func (x *Message_ToolCall_ScreenshotParams) ClearRegion() {
 	x.xxx_hidden_Region = nil
 }
 
+func (x *Message_ToolCall_ScreenshotParams) ClearTarget() {
+	x.xxx_hidden_Target = nil
+}
+
 type Message_ToolCall_ScreenshotParams_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -21680,6 +26152,7 @@ type Message_ToolCall_ScreenshotParams_builder struct {
 	// Capture a rectangular sub-region of the display. If unset, will capture
 	// the full source.
 	Region *Message_ToolCall_ScreenshotParams_Region
+	Target *Message_ToolCall_ComputerUseTarget
 }
 
 func (b0 Message_ToolCall_ScreenshotParams_builder) Build() *Message_ToolCall_ScreenshotParams {
@@ -21687,14 +26160,223 @@ func (b0 Message_ToolCall_ScreenshotParams_builder) Build() *Message_ToolCall_Sc
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.MaxLongEdgePx != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
 		x.xxx_hidden_MaxLongEdgePx = *b.MaxLongEdgePx
 	}
 	if b.MaxTotalPx != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
 		x.xxx_hidden_MaxTotalPx = *b.MaxTotalPx
 	}
 	x.xxx_hidden_Region = b.Region
+	x.xxx_hidden_Target = b.Target
+	return m0
+}
+
+type Message_ToolCall_ComputerUseTarget_Window struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_WindowId    *string                `protobuf:"bytes,1,opt,name=window_id,json=windowId"`
+	xxx_hidden_Pid         int32                  `protobuf:"varint,2,opt,name=pid"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) Reset() {
+	*x = Message_ToolCall_ComputerUseTarget_Window{}
+	mi := &file_task_proto_msgTypes[139]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_ToolCall_ComputerUseTarget_Window) ProtoMessage() {}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[139]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) GetWindowId() string {
+	if x != nil {
+		if x.xxx_hidden_WindowId != nil {
+			return *x.xxx_hidden_WindowId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) GetPid() int32 {
+	if x != nil {
+		return x.xxx_hidden_Pid
+	}
+	return 0
+}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) SetWindowId(v string) {
+	x.xxx_hidden_WindowId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) SetPid(v int32) {
+	x.xxx_hidden_Pid = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) HasWindowId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) HasPid() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) ClearWindowId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_WindowId = nil
+}
+
+func (x *Message_ToolCall_ComputerUseTarget_Window) ClearPid() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Pid = 0
+}
+
+type Message_ToolCall_ComputerUseTarget_Window_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	WindowId *string
+	Pid      *int32
+}
+
+func (b0 Message_ToolCall_ComputerUseTarget_Window_builder) Build() *Message_ToolCall_ComputerUseTarget_Window {
+	m0 := &Message_ToolCall_ComputerUseTarget_Window{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.WindowId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_WindowId = b.WindowId
+	}
+	if b.Pid != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Pid = *b.Pid
+	}
+	return m0
+}
+
+type Message_ToolCall_StartRecording_Limits struct {
+	state                   protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_MaxDuration  *durationpb.Duration   `protobuf:"bytes,1,opt,name=max_duration,json=maxDuration"`
+	xxx_hidden_MaxSizeBytes int64                  `protobuf:"varint,2,opt,name=max_size_bytes,json=maxSizeBytes"`
+	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
+	XXX_presence            [1]uint32
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *Message_ToolCall_StartRecording_Limits) Reset() {
+	*x = Message_ToolCall_StartRecording_Limits{}
+	mi := &file_task_proto_msgTypes[140]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_ToolCall_StartRecording_Limits) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_ToolCall_StartRecording_Limits) ProtoMessage() {}
+
+func (x *Message_ToolCall_StartRecording_Limits) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[140]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_ToolCall_StartRecording_Limits) GetMaxDuration() *durationpb.Duration {
+	if x != nil {
+		return x.xxx_hidden_MaxDuration
+	}
+	return nil
+}
+
+func (x *Message_ToolCall_StartRecording_Limits) GetMaxSizeBytes() int64 {
+	if x != nil {
+		return x.xxx_hidden_MaxSizeBytes
+	}
+	return 0
+}
+
+func (x *Message_ToolCall_StartRecording_Limits) SetMaxDuration(v *durationpb.Duration) {
+	x.xxx_hidden_MaxDuration = v
+}
+
+func (x *Message_ToolCall_StartRecording_Limits) SetMaxSizeBytes(v int64) {
+	x.xxx_hidden_MaxSizeBytes = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *Message_ToolCall_StartRecording_Limits) HasMaxDuration() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_MaxDuration != nil
+}
+
+func (x *Message_ToolCall_StartRecording_Limits) HasMaxSizeBytes() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *Message_ToolCall_StartRecording_Limits) ClearMaxDuration() {
+	x.xxx_hidden_MaxDuration = nil
+}
+
+func (x *Message_ToolCall_StartRecording_Limits) ClearMaxSizeBytes() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_MaxSizeBytes = 0
+}
+
+type Message_ToolCall_StartRecording_Limits_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	MaxDuration  *durationpb.Duration
+	MaxSizeBytes *int64
+}
+
+func (b0 Message_ToolCall_StartRecording_Limits_builder) Build() *Message_ToolCall_StartRecording_Limits {
+	m0 := &Message_ToolCall_StartRecording_Limits{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_MaxDuration = b.MaxDuration
+	if b.MaxSizeBytes != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_MaxSizeBytes = *b.MaxSizeBytes
+	}
 	return m0
 }
 
@@ -21707,7 +26389,7 @@ type Message_ToolCall_WriteToLongRunningShellCommand_Mode struct {
 
 func (x *Message_ToolCall_WriteToLongRunningShellCommand_Mode) Reset() {
 	*x = Message_ToolCall_WriteToLongRunningShellCommand_Mode{}
-	mi := &file_task_proto_msgTypes[119]
+	mi := &file_task_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21719,7 +26401,7 @@ func (x *Message_ToolCall_WriteToLongRunningShellCommand_Mode) String() string {
 func (*Message_ToolCall_WriteToLongRunningShellCommand_Mode) ProtoMessage() {}
 
 func (x *Message_ToolCall_WriteToLongRunningShellCommand_Mode) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[119]
+	mi := &file_task_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21893,7 +26575,7 @@ func (b0 Message_ToolCall_WriteToLongRunningShellCommand_Mode_builder) Build() *
 type case_Message_ToolCall_WriteToLongRunningShellCommand_Mode_Mode protoreflect.FieldNumber
 
 func (x case_Message_ToolCall_WriteToLongRunningShellCommand_Mode_Mode) String() string {
-	md := file_task_proto_msgTypes[119].Descriptor()
+	md := file_task_proto_msgTypes[141].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -21946,7 +26628,7 @@ type Message_ToolCall_ReadFiles_File struct {
 
 func (x *Message_ToolCall_ReadFiles_File) Reset() {
 	*x = Message_ToolCall_ReadFiles_File{}
-	mi := &file_task_proto_msgTypes[120]
+	mi := &file_task_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21958,7 +26640,7 @@ func (x *Message_ToolCall_ReadFiles_File) String() string {
 func (*Message_ToolCall_ReadFiles_File) ProtoMessage() {}
 
 func (x *Message_ToolCall_ReadFiles_File) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[120]
+	mi := &file_task_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22042,7 +26724,7 @@ type Message_ToolCall_ApplyFileDiffs_FileDiff struct {
 
 func (x *Message_ToolCall_ApplyFileDiffs_FileDiff) Reset() {
 	*x = Message_ToolCall_ApplyFileDiffs_FileDiff{}
-	mi := &file_task_proto_msgTypes[121]
+	mi := &file_task_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22054,7 +26736,7 @@ func (x *Message_ToolCall_ApplyFileDiffs_FileDiff) String() string {
 func (*Message_ToolCall_ApplyFileDiffs_FileDiff) ProtoMessage() {}
 
 func (x *Message_ToolCall_ApplyFileDiffs_FileDiff) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[121]
+	mi := &file_task_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22188,7 +26870,7 @@ type Message_ToolCall_ApplyFileDiffs_V4AFileUpdate struct {
 
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate) Reset() {
 	*x = Message_ToolCall_ApplyFileDiffs_V4AFileUpdate{}
-	mi := &file_task_proto_msgTypes[122]
+	mi := &file_task_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22200,7 +26882,7 @@ func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate) String() string {
 func (*Message_ToolCall_ApplyFileDiffs_V4AFileUpdate) ProtoMessage() {}
 
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[122]
+	mi := &file_task_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22304,18 +26986,19 @@ func (b0 Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_builder) Build() *Message
 }
 
 type Message_ToolCall_ApplyFileDiffs_NewFile struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_FilePath    *string                `protobuf:"bytes,1,opt,name=file_path,json=filePath"`
-	xxx_hidden_Content     *string                `protobuf:"bytes,2,opt,name=content"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state                     protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_FilePath       *string                `protobuf:"bytes,1,opt,name=file_path,json=filePath"`
+	xxx_hidden_Content        *string                `protobuf:"bytes,2,opt,name=content"`
+	xxx_hidden_AllowOverwrite bool                   `protobuf:"varint,3,opt,name=allow_overwrite,json=allowOverwrite"`
+	XXX_raceDetectHookData    protoimpl.RaceDetectHookData
+	XXX_presence              [1]uint32
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *Message_ToolCall_ApplyFileDiffs_NewFile) Reset() {
 	*x = Message_ToolCall_ApplyFileDiffs_NewFile{}
-	mi := &file_task_proto_msgTypes[123]
+	mi := &file_task_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22327,7 +27010,7 @@ func (x *Message_ToolCall_ApplyFileDiffs_NewFile) String() string {
 func (*Message_ToolCall_ApplyFileDiffs_NewFile) ProtoMessage() {}
 
 func (x *Message_ToolCall_ApplyFileDiffs_NewFile) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[123]
+	mi := &file_task_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22358,14 +27041,26 @@ func (x *Message_ToolCall_ApplyFileDiffs_NewFile) GetContent() string {
 	return ""
 }
 
+func (x *Message_ToolCall_ApplyFileDiffs_NewFile) GetAllowOverwrite() bool {
+	if x != nil {
+		return x.xxx_hidden_AllowOverwrite
+	}
+	return false
+}
+
 func (x *Message_ToolCall_ApplyFileDiffs_NewFile) SetFilePath(v string) {
 	x.xxx_hidden_FilePath = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
 }
 
 func (x *Message_ToolCall_ApplyFileDiffs_NewFile) SetContent(v string) {
 	x.xxx_hidden_Content = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_NewFile) SetAllowOverwrite(v bool) {
+	x.xxx_hidden_AllowOverwrite = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
 }
 
 func (x *Message_ToolCall_ApplyFileDiffs_NewFile) HasFilePath() bool {
@@ -22382,6 +27077,13 @@ func (x *Message_ToolCall_ApplyFileDiffs_NewFile) HasContent() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
 }
 
+func (x *Message_ToolCall_ApplyFileDiffs_NewFile) HasAllowOverwrite() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
 func (x *Message_ToolCall_ApplyFileDiffs_NewFile) ClearFilePath() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_FilePath = nil
@@ -22392,13 +27094,19 @@ func (x *Message_ToolCall_ApplyFileDiffs_NewFile) ClearContent() {
 	x.xxx_hidden_Content = nil
 }
 
+func (x *Message_ToolCall_ApplyFileDiffs_NewFile) ClearAllowOverwrite() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_AllowOverwrite = false
+}
+
 type Message_ToolCall_ApplyFileDiffs_NewFile_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
 	// Path of the file to create.
 	FilePath *string
 	// The new file contents.
-	Content *string
+	Content        *string
+	AllowOverwrite *bool
 }
 
 func (b0 Message_ToolCall_ApplyFileDiffs_NewFile_builder) Build() *Message_ToolCall_ApplyFileDiffs_NewFile {
@@ -22406,12 +27114,16 @@ func (b0 Message_ToolCall_ApplyFileDiffs_NewFile_builder) Build() *Message_ToolC
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.FilePath != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
 		x.xxx_hidden_FilePath = b.FilePath
 	}
 	if b.Content != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
 		x.xxx_hidden_Content = b.Content
+	}
+	if b.AllowOverwrite != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_AllowOverwrite = *b.AllowOverwrite
 	}
 	return m0
 }
@@ -22427,7 +27139,7 @@ type Message_ToolCall_ApplyFileDiffs_DeleteFile struct {
 
 func (x *Message_ToolCall_ApplyFileDiffs_DeleteFile) Reset() {
 	*x = Message_ToolCall_ApplyFileDiffs_DeleteFile{}
-	mi := &file_task_proto_msgTypes[124]
+	mi := &file_task_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22439,7 +27151,7 @@ func (x *Message_ToolCall_ApplyFileDiffs_DeleteFile) String() string {
 func (*Message_ToolCall_ApplyFileDiffs_DeleteFile) ProtoMessage() {}
 
 func (x *Message_ToolCall_ApplyFileDiffs_DeleteFile) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[124]
+	mi := &file_task_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22498,12 +27210,13 @@ func (b0 Message_ToolCall_ApplyFileDiffs_DeleteFile_builder) Build() *Message_To
 // See here for more details on the semantic meaning of the fields:
 // https://cookbook.openai.com/examples/gpt4-1_prompting_guide#apply-patch
 type Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk struct {
-	state                    protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_ChangeContext []string               `protobuf:"bytes,1,rep,name=change_context,json=changeContext"`
-	xxx_hidden_PreContext    *string                `protobuf:"bytes,2,opt,name=pre_context,json=preContext"`
-	xxx_hidden_Old           *string                `protobuf:"bytes,3,opt,name=old"`
-	xxx_hidden_New           *string                `protobuf:"bytes,4,opt,name=new"`
-	xxx_hidden_PostContext   *string                `protobuf:"bytes,5,opt,name=post_context,json=postContext"`
+	state                    protoimpl.MessageState                                       `protogen:"opaque.v1"`
+	xxx_hidden_ChangeContext []string                                                     `protobuf:"bytes,1,rep,name=change_context,json=changeContext"`
+	xxx_hidden_PreContext    *string                                                      `protobuf:"bytes,2,opt,name=pre_context,json=preContext"`
+	xxx_hidden_Old           *string                                                      `protobuf:"bytes,3,opt,name=old"`
+	xxx_hidden_New           *string                                                      `protobuf:"bytes,4,opt,name=new"`
+	xxx_hidden_PostContext   *string                                                      `protobuf:"bytes,5,opt,name=post_context,json=postContext"`
+	xxx_hidden_LineData      *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData `protobuf:"bytes,6,opt,name=line_data,json=lineData"`
 	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
 	XXX_presence             [1]uint32
 	unknownFields            protoimpl.UnknownFields
@@ -22512,7 +27225,7 @@ type Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk struct {
 
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) Reset() {
 	*x = Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk{}
-	mi := &file_task_proto_msgTypes[125]
+	mi := &file_task_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22524,7 +27237,7 @@ func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) String() string {
 func (*Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) ProtoMessage() {}
 
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[125]
+	mi := &file_task_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22582,28 +27295,39 @@ func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) GetPostContext() st
 	return ""
 }
 
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) GetLineData() *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData {
+	if x != nil {
+		return x.xxx_hidden_LineData
+	}
+	return nil
+}
+
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) SetChangeContext(v []string) {
 	x.xxx_hidden_ChangeContext = v
 }
 
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) SetPreContext(v string) {
 	x.xxx_hidden_PreContext = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
 }
 
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) SetOld(v string) {
 	x.xxx_hidden_Old = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
 }
 
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) SetNew(v string) {
 	x.xxx_hidden_New = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
 }
 
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) SetPostContext(v string) {
 	x.xxx_hidden_PostContext = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 6)
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) SetLineData(v *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) {
+	x.xxx_hidden_LineData = v
 }
 
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) HasPreContext() bool {
@@ -22634,6 +27358,13 @@ func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) HasPostContext() bo
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
 }
 
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) HasLineData() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_LineData != nil
+}
+
 func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) ClearPreContext() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
 	x.xxx_hidden_PreContext = nil
@@ -22654,6 +27385,10 @@ func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) ClearPostContext() 
 	x.xxx_hidden_PostContext = nil
 }
 
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk) ClearLineData() {
+	x.xxx_hidden_LineData = nil
+}
+
 type Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -22670,6 +27405,7 @@ type Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_builder struct {
 	New *string
 	// The context lines right after the change.
 	PostContext *string
+	LineData    *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData
 }
 
 func (b0 Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_builder) Build() *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk {
@@ -22678,21 +27414,121 @@ func (b0 Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_builder) Build() *Me
 	_, _ = b, x
 	x.xxx_hidden_ChangeContext = b.ChangeContext
 	if b.PreContext != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
 		x.xxx_hidden_PreContext = b.PreContext
 	}
 	if b.Old != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
 		x.xxx_hidden_Old = b.Old
 	}
 	if b.New != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
 		x.xxx_hidden_New = b.New
 	}
 	if b.PostContext != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 6)
 		x.xxx_hidden_PostContext = b.PostContext
 	}
+	x.xxx_hidden_LineData = b.LineData
+	return m0
+}
+
+type Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_PreContext  []string               `protobuf:"bytes,1,rep,name=pre_context,json=preContext"`
+	xxx_hidden_Old         []string               `protobuf:"bytes,2,rep,name=old"`
+	xxx_hidden_New         []string               `protobuf:"bytes,3,rep,name=new"`
+	xxx_hidden_PostContext []string               `protobuf:"bytes,4,rep,name=post_context,json=postContext"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) Reset() {
+	*x = Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData{}
+	mi := &file_task_proto_msgTypes[148]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) ProtoMessage() {}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[148]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) GetPreContext() []string {
+	if x != nil {
+		return x.xxx_hidden_PreContext
+	}
+	return nil
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) GetOld() []string {
+	if x != nil {
+		return x.xxx_hidden_Old
+	}
+	return nil
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) GetNew() []string {
+	if x != nil {
+		return x.xxx_hidden_New
+	}
+	return nil
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) GetPostContext() []string {
+	if x != nil {
+		return x.xxx_hidden_PostContext
+	}
+	return nil
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) SetPreContext(v []string) {
+	x.xxx_hidden_PreContext = v
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) SetOld(v []string) {
+	x.xxx_hidden_Old = v
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) SetNew(v []string) {
+	x.xxx_hidden_New = v
+}
+
+func (x *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData) SetPostContext(v []string) {
+	x.xxx_hidden_PostContext = v
+}
+
+type Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	PreContext  []string
+	Old         []string
+	New         []string
+	PostContext []string
+}
+
+func (b0 Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData_builder) Build() *Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData {
+	m0 := &Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_PreContext = b.PreContext
+	x.xxx_hidden_Old = b.Old
+	x.xxx_hidden_New = b.New
+	x.xxx_hidden_PostContext = b.PostContext
 	return m0
 }
 
@@ -22711,7 +27547,7 @@ type Message_ToolCall_SuggestPrompt_InlineQueryBanner struct {
 
 func (x *Message_ToolCall_SuggestPrompt_InlineQueryBanner) Reset() {
 	*x = Message_ToolCall_SuggestPrompt_InlineQueryBanner{}
-	mi := &file_task_proto_msgTypes[126]
+	mi := &file_task_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22723,7 +27559,7 @@ func (x *Message_ToolCall_SuggestPrompt_InlineQueryBanner) String() string {
 func (*Message_ToolCall_SuggestPrompt_InlineQueryBanner) ProtoMessage() {}
 
 func (x *Message_ToolCall_SuggestPrompt_InlineQueryBanner) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[126]
+	mi := &file_task_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22854,7 +27690,7 @@ type Message_ToolCall_SuggestPrompt_PromptChip struct {
 
 func (x *Message_ToolCall_SuggestPrompt_PromptChip) Reset() {
 	*x = Message_ToolCall_SuggestPrompt_PromptChip{}
-	mi := &file_task_proto_msgTypes[127]
+	mi := &file_task_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22866,7 +27702,7 @@ func (x *Message_ToolCall_SuggestPrompt_PromptChip) String() string {
 func (*Message_ToolCall_SuggestPrompt_PromptChip) ProtoMessage() {}
 
 func (x *Message_ToolCall_SuggestPrompt_PromptChip) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[127]
+	mi := &file_task_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22970,7 +27806,7 @@ type Message_ToolCall_Subagent_CLISubagent struct {
 
 func (x *Message_ToolCall_Subagent_CLISubagent) Reset() {
 	*x = Message_ToolCall_Subagent_CLISubagent{}
-	mi := &file_task_proto_msgTypes[128]
+	mi := &file_task_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22982,7 +27818,7 @@ func (x *Message_ToolCall_Subagent_CLISubagent) String() string {
 func (*Message_ToolCall_Subagent_CLISubagent) ProtoMessage() {}
 
 func (x *Message_ToolCall_Subagent_CLISubagent) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[128]
+	mi := &file_task_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23049,7 +27885,7 @@ type Message_ToolCall_Subagent_ConversationSearchMetadata struct {
 
 func (x *Message_ToolCall_Subagent_ConversationSearchMetadata) Reset() {
 	*x = Message_ToolCall_Subagent_ConversationSearchMetadata{}
-	mi := &file_task_proto_msgTypes[129]
+	mi := &file_task_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23061,7 +27897,7 @@ func (x *Message_ToolCall_Subagent_ConversationSearchMetadata) String() string {
 func (*Message_ToolCall_Subagent_ConversationSearchMetadata) ProtoMessage() {}
 
 func (x *Message_ToolCall_Subagent_ConversationSearchMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[129]
+	mi := &file_task_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23163,7 +27999,7 @@ type Message_ToolCall_ReadDocuments_Document struct {
 
 func (x *Message_ToolCall_ReadDocuments_Document) Reset() {
 	*x = Message_ToolCall_ReadDocuments_Document{}
-	mi := &file_task_proto_msgTypes[130]
+	mi := &file_task_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23175,7 +28011,7 @@ func (x *Message_ToolCall_ReadDocuments_Document) String() string {
 func (*Message_ToolCall_ReadDocuments_Document) ProtoMessage() {}
 
 func (x *Message_ToolCall_ReadDocuments_Document) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[130]
+	mi := &file_task_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23259,7 +28095,7 @@ type Message_ToolCall_EditDocuments_DocumentDiff struct {
 
 func (x *Message_ToolCall_EditDocuments_DocumentDiff) Reset() {
 	*x = Message_ToolCall_EditDocuments_DocumentDiff{}
-	mi := &file_task_proto_msgTypes[131]
+	mi := &file_task_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23271,7 +28107,7 @@ func (x *Message_ToolCall_EditDocuments_DocumentDiff) String() string {
 func (*Message_ToolCall_EditDocuments_DocumentDiff) ProtoMessage() {}
 
 func (x *Message_ToolCall_EditDocuments_DocumentDiff) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[131]
+	mi := &file_task_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23404,7 +28240,7 @@ type Message_ToolCall_CreateDocuments_NewDocument struct {
 
 func (x *Message_ToolCall_CreateDocuments_NewDocument) Reset() {
 	*x = Message_ToolCall_CreateDocuments_NewDocument{}
-	mi := &file_task_proto_msgTypes[132]
+	mi := &file_task_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23416,7 +28252,7 @@ func (x *Message_ToolCall_CreateDocuments_NewDocument) String() string {
 func (*Message_ToolCall_CreateDocuments_NewDocument) ProtoMessage() {}
 
 func (x *Message_ToolCall_CreateDocuments_NewDocument) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[132]
+	mi := &file_task_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23521,7 +28357,7 @@ type Message_ToolCall_InsertReviewComments_Comment struct {
 
 func (x *Message_ToolCall_InsertReviewComments_Comment) Reset() {
 	*x = Message_ToolCall_InsertReviewComments_Comment{}
-	mi := &file_task_proto_msgTypes[133]
+	mi := &file_task_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23533,7 +28369,7 @@ func (x *Message_ToolCall_InsertReviewComments_Comment) String() string {
 func (*Message_ToolCall_InsertReviewComments_Comment) ProtoMessage() {}
 
 func (x *Message_ToolCall_InsertReviewComments_Comment) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[133]
+	mi := &file_task_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23785,7 +28621,7 @@ type Message_ToolCall_InsertReviewComments_CommentLocation struct {
 
 func (x *Message_ToolCall_InsertReviewComments_CommentLocation) Reset() {
 	*x = Message_ToolCall_InsertReviewComments_CommentLocation{}
-	mi := &file_task_proto_msgTypes[134]
+	mi := &file_task_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23797,7 +28633,7 @@ func (x *Message_ToolCall_InsertReviewComments_CommentLocation) String() string 
 func (*Message_ToolCall_InsertReviewComments_CommentLocation) ProtoMessage() {}
 
 func (x *Message_ToolCall_InsertReviewComments_CommentLocation) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[134]
+	mi := &file_task_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23889,7 +28725,7 @@ type Message_ToolCall_InsertReviewComments_CommentLineRange struct {
 
 func (x *Message_ToolCall_InsertReviewComments_CommentLineRange) Reset() {
 	*x = Message_ToolCall_InsertReviewComments_CommentLineRange{}
-	mi := &file_task_proto_msgTypes[135]
+	mi := &file_task_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23901,7 +28737,7 @@ func (x *Message_ToolCall_InsertReviewComments_CommentLineRange) String() string
 func (*Message_ToolCall_InsertReviewComments_CommentLineRange) ProtoMessage() {}
 
 func (x *Message_ToolCall_InsertReviewComments_CommentLineRange) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[135]
+	mi := &file_task_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24020,7 +28856,7 @@ type Message_ToolCall_UseComputer_Action struct {
 
 func (x *Message_ToolCall_UseComputer_Action) Reset() {
 	*x = Message_ToolCall_UseComputer_Action{}
-	mi := &file_task_proto_msgTypes[136]
+	mi := &file_task_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24032,7 +28868,7 @@ func (x *Message_ToolCall_UseComputer_Action) String() string {
 func (*Message_ToolCall_UseComputer_Action) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer_Action) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[136]
+	mi := &file_task_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24387,7 +29223,7 @@ func (b0 Message_ToolCall_UseComputer_Action_builder) Build() *Message_ToolCall_
 type case_Message_ToolCall_UseComputer_Action_Type protoreflect.FieldNumber
 
 func (x case_Message_ToolCall_UseComputer_Action_Type) String() string {
-	md := file_task_proto_msgTypes[136].Descriptor()
+	md := file_task_proto_msgTypes[159].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -24456,7 +29292,7 @@ type Message_ToolCall_UseComputer_Action_MouseMove struct {
 
 func (x *Message_ToolCall_UseComputer_Action_MouseMove) Reset() {
 	*x = Message_ToolCall_UseComputer_Action_MouseMove{}
-	mi := &file_task_proto_msgTypes[137]
+	mi := &file_task_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24468,7 +29304,7 @@ func (x *Message_ToolCall_UseComputer_Action_MouseMove) String() string {
 func (*Message_ToolCall_UseComputer_Action_MouseMove) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer_Action_MouseMove) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[137]
+	mi := &file_task_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24527,7 +29363,7 @@ type Message_ToolCall_UseComputer_Action_MouseDown struct {
 
 func (x *Message_ToolCall_UseComputer_Action_MouseDown) Reset() {
 	*x = Message_ToolCall_UseComputer_Action_MouseDown{}
-	mi := &file_task_proto_msgTypes[138]
+	mi := &file_task_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24539,7 +29375,7 @@ func (x *Message_ToolCall_UseComputer_Action_MouseDown) String() string {
 func (*Message_ToolCall_UseComputer_Action_MouseDown) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer_Action_MouseDown) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[138]
+	mi := &file_task_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24628,7 +29464,7 @@ type Message_ToolCall_UseComputer_Action_MouseUp struct {
 
 func (x *Message_ToolCall_UseComputer_Action_MouseUp) Reset() {
 	*x = Message_ToolCall_UseComputer_Action_MouseUp{}
-	mi := &file_task_proto_msgTypes[139]
+	mi := &file_task_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24640,7 +29476,7 @@ func (x *Message_ToolCall_UseComputer_Action_MouseUp) String() string {
 func (*Message_ToolCall_UseComputer_Action_MouseUp) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer_Action_MouseUp) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[139]
+	mi := &file_task_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24707,7 +29543,7 @@ type Message_ToolCall_UseComputer_Action_MouseWheel struct {
 
 func (x *Message_ToolCall_UseComputer_Action_MouseWheel) Reset() {
 	*x = Message_ToolCall_UseComputer_Action_MouseWheel{}
-	mi := &file_task_proto_msgTypes[140]
+	mi := &file_task_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24719,7 +29555,7 @@ func (x *Message_ToolCall_UseComputer_Action_MouseWheel) String() string {
 func (*Message_ToolCall_UseComputer_Action_MouseWheel) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer_Action_MouseWheel) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[140]
+	mi := &file_task_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24898,7 +29734,7 @@ func (b0 Message_ToolCall_UseComputer_Action_MouseWheel_builder) Build() *Messag
 type case_Message_ToolCall_UseComputer_Action_MouseWheel_Distance protoreflect.FieldNumber
 
 func (x case_Message_ToolCall_UseComputer_Action_MouseWheel_Distance) String() string {
-	md := file_task_proto_msgTypes[140].Descriptor()
+	md := file_task_proto_msgTypes[163].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -24934,7 +29770,7 @@ type Message_ToolCall_UseComputer_Action_Wait struct {
 
 func (x *Message_ToolCall_UseComputer_Action_Wait) Reset() {
 	*x = Message_ToolCall_UseComputer_Action_Wait{}
-	mi := &file_task_proto_msgTypes[141]
+	mi := &file_task_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24946,7 +29782,7 @@ func (x *Message_ToolCall_UseComputer_Action_Wait) String() string {
 func (*Message_ToolCall_UseComputer_Action_Wait) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer_Action_Wait) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[141]
+	mi := &file_task_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25004,7 +29840,7 @@ type Message_ToolCall_UseComputer_Action_TypeText struct {
 
 func (x *Message_ToolCall_UseComputer_Action_TypeText) Reset() {
 	*x = Message_ToolCall_UseComputer_Action_TypeText{}
-	mi := &file_task_proto_msgTypes[142]
+	mi := &file_task_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25016,7 +29852,7 @@ func (x *Message_ToolCall_UseComputer_Action_TypeText) String() string {
 func (*Message_ToolCall_UseComputer_Action_TypeText) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer_Action_TypeText) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[142]
+	mi := &file_task_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25081,7 +29917,7 @@ type Message_ToolCall_UseComputer_Action_Key struct {
 
 func (x *Message_ToolCall_UseComputer_Action_Key) Reset() {
 	*x = Message_ToolCall_UseComputer_Action_Key{}
-	mi := &file_task_proto_msgTypes[143]
+	mi := &file_task_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25093,7 +29929,7 @@ func (x *Message_ToolCall_UseComputer_Action_Key) String() string {
 func (*Message_ToolCall_UseComputer_Action_Key) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer_Action_Key) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[143]
+	mi := &file_task_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25216,7 +30052,7 @@ func (b0 Message_ToolCall_UseComputer_Action_Key_builder) Build() *Message_ToolC
 type case_Message_ToolCall_UseComputer_Action_Key_Data protoreflect.FieldNumber
 
 func (x case_Message_ToolCall_UseComputer_Action_Key_Data) String() string {
-	md := file_task_proto_msgTypes[143].Descriptor()
+	md := file_task_proto_msgTypes[166].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -25254,7 +30090,7 @@ type Message_ToolCall_UseComputer_Action_KeyDown struct {
 
 func (x *Message_ToolCall_UseComputer_Action_KeyDown) Reset() {
 	*x = Message_ToolCall_UseComputer_Action_KeyDown{}
-	mi := &file_task_proto_msgTypes[144]
+	mi := &file_task_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25266,7 +30102,7 @@ func (x *Message_ToolCall_UseComputer_Action_KeyDown) String() string {
 func (*Message_ToolCall_UseComputer_Action_KeyDown) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer_Action_KeyDown) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[144]
+	mi := &file_task_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25322,7 +30158,7 @@ type Message_ToolCall_UseComputer_Action_KeyUp struct {
 
 func (x *Message_ToolCall_UseComputer_Action_KeyUp) Reset() {
 	*x = Message_ToolCall_UseComputer_Action_KeyUp{}
-	mi := &file_task_proto_msgTypes[145]
+	mi := &file_task_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25334,7 +30170,7 @@ func (x *Message_ToolCall_UseComputer_Action_KeyUp) String() string {
 func (*Message_ToolCall_UseComputer_Action_KeyUp) ProtoMessage() {}
 
 func (x *Message_ToolCall_UseComputer_Action_KeyUp) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[145]
+	mi := &file_task_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25393,7 +30229,7 @@ type Message_ToolCall_ScreenshotParams_Region struct {
 
 func (x *Message_ToolCall_ScreenshotParams_Region) Reset() {
 	*x = Message_ToolCall_ScreenshotParams_Region{}
-	mi := &file_task_proto_msgTypes[146]
+	mi := &file_task_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25405,7 +30241,7 @@ func (x *Message_ToolCall_ScreenshotParams_Region) String() string {
 func (*Message_ToolCall_ScreenshotParams_Region) ProtoMessage() {}
 
 func (x *Message_ToolCall_ScreenshotParams_Region) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[146]
+	mi := &file_task_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25489,7 +30325,7 @@ type Message_ToolCallResult_ServerResult struct {
 
 func (x *Message_ToolCallResult_ServerResult) Reset() {
 	*x = Message_ToolCallResult_ServerResult{}
-	mi := &file_task_proto_msgTypes[147]
+	mi := &file_task_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25501,7 +30337,7 @@ func (x *Message_ToolCallResult_ServerResult) String() string {
 func (*Message_ToolCallResult_ServerResult) ProtoMessage() {}
 
 func (x *Message_ToolCallResult_ServerResult) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[147]
+	mi := &file_task_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25567,7 +30403,7 @@ type Message_ToolCallResult_SubagentResult struct {
 
 func (x *Message_ToolCallResult_SubagentResult) Reset() {
 	*x = Message_ToolCallResult_SubagentResult{}
-	mi := &file_task_proto_msgTypes[148]
+	mi := &file_task_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25579,7 +30415,7 @@ func (x *Message_ToolCallResult_SubagentResult) String() string {
 func (*Message_ToolCallResult_SubagentResult) ProtoMessage() {}
 
 func (x *Message_ToolCallResult_SubagentResult) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[148]
+	mi := &file_task_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25643,7 +30479,7 @@ type Message_UpdateReviewComments_AddressReviewComments struct {
 
 func (x *Message_UpdateReviewComments_AddressReviewComments) Reset() {
 	*x = Message_UpdateReviewComments_AddressReviewComments{}
-	mi := &file_task_proto_msgTypes[149]
+	mi := &file_task_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25655,7 +30491,7 @@ func (x *Message_UpdateReviewComments_AddressReviewComments) String() string {
 func (*Message_UpdateReviewComments_AddressReviewComments) ProtoMessage() {}
 
 func (x *Message_UpdateReviewComments_AddressReviewComments) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[149]
+	mi := &file_task_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25700,7 +30536,7 @@ type Message_WebSearch_Status struct {
 
 func (x *Message_WebSearch_Status) Reset() {
 	*x = Message_WebSearch_Status{}
-	mi := &file_task_proto_msgTypes[150]
+	mi := &file_task_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25712,7 +30548,7 @@ func (x *Message_WebSearch_Status) String() string {
 func (*Message_WebSearch_Status) ProtoMessage() {}
 
 func (x *Message_WebSearch_Status) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[150]
+	mi := &file_task_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25877,7 +30713,7 @@ func (b0 Message_WebSearch_Status_builder) Build() *Message_WebSearch_Status {
 type case_Message_WebSearch_Status_Type protoreflect.FieldNumber
 
 func (x case_Message_WebSearch_Status_Type) String() string {
-	md := file_task_proto_msgTypes[150].Descriptor()
+	md := file_task_proto_msgTypes[173].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -25917,7 +30753,7 @@ type Message_WebSearch_Status_Searching struct {
 
 func (x *Message_WebSearch_Status_Searching) Reset() {
 	*x = Message_WebSearch_Status_Searching{}
-	mi := &file_task_proto_msgTypes[151]
+	mi := &file_task_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25929,7 +30765,7 @@ func (x *Message_WebSearch_Status_Searching) String() string {
 func (*Message_WebSearch_Status_Searching) ProtoMessage() {}
 
 func (x *Message_WebSearch_Status_Searching) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[151]
+	mi := &file_task_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25996,7 +30832,7 @@ type Message_WebSearch_Status_Success struct {
 
 func (x *Message_WebSearch_Status_Success) Reset() {
 	*x = Message_WebSearch_Status_Success{}
-	mi := &file_task_proto_msgTypes[152]
+	mi := &file_task_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26008,7 +30844,7 @@ func (x *Message_WebSearch_Status_Success) String() string {
 func (*Message_WebSearch_Status_Success) ProtoMessage() {}
 
 func (x *Message_WebSearch_Status_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[152]
+	mi := &file_task_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26090,7 +30926,7 @@ type Message_WebSearch_Status_Success_SearchedPage struct {
 
 func (x *Message_WebSearch_Status_Success_SearchedPage) Reset() {
 	*x = Message_WebSearch_Status_Success_SearchedPage{}
-	mi := &file_task_proto_msgTypes[153]
+	mi := &file_task_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26102,7 +30938,7 @@ func (x *Message_WebSearch_Status_Success_SearchedPage) String() string {
 func (*Message_WebSearch_Status_Success_SearchedPage) ProtoMessage() {}
 
 func (x *Message_WebSearch_Status_Success_SearchedPage) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[153]
+	mi := &file_task_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26198,7 +31034,7 @@ type Message_WebFetch_Status struct {
 
 func (x *Message_WebFetch_Status) Reset() {
 	*x = Message_WebFetch_Status{}
-	mi := &file_task_proto_msgTypes[154]
+	mi := &file_task_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26210,7 +31046,7 @@ func (x *Message_WebFetch_Status) String() string {
 func (*Message_WebFetch_Status) ProtoMessage() {}
 
 func (x *Message_WebFetch_Status) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[154]
+	mi := &file_task_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26375,7 +31211,7 @@ func (b0 Message_WebFetch_Status_builder) Build() *Message_WebFetch_Status {
 type case_Message_WebFetch_Status_Type protoreflect.FieldNumber
 
 func (x case_Message_WebFetch_Status_Type) String() string {
-	md := file_task_proto_msgTypes[154].Descriptor()
+	md := file_task_proto_msgTypes[177].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -26413,7 +31249,7 @@ type Message_WebFetch_Status_Fetching struct {
 
 func (x *Message_WebFetch_Status_Fetching) Reset() {
 	*x = Message_WebFetch_Status_Fetching{}
-	mi := &file_task_proto_msgTypes[155]
+	mi := &file_task_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26425,7 +31261,7 @@ func (x *Message_WebFetch_Status_Fetching) String() string {
 func (*Message_WebFetch_Status_Fetching) ProtoMessage() {}
 
 func (x *Message_WebFetch_Status_Fetching) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[155]
+	mi := &file_task_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26470,7 +31306,7 @@ type Message_WebFetch_Status_Success struct {
 
 func (x *Message_WebFetch_Status_Success) Reset() {
 	*x = Message_WebFetch_Status_Success{}
-	mi := &file_task_proto_msgTypes[156]
+	mi := &file_task_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26482,7 +31318,7 @@ func (x *Message_WebFetch_Status_Success) String() string {
 func (*Message_WebFetch_Status_Success) ProtoMessage() {}
 
 func (x *Message_WebFetch_Status_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[156]
+	mi := &file_task_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26533,7 +31369,7 @@ type Message_WebFetch_Status_Success_FetchedPage struct {
 
 func (x *Message_WebFetch_Status_Success_FetchedPage) Reset() {
 	*x = Message_WebFetch_Status_Success_FetchedPage{}
-	mi := &file_task_proto_msgTypes[157]
+	mi := &file_task_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26545,7 +31381,7 @@ func (x *Message_WebFetch_Status_Success_FetchedPage) String() string {
 func (*Message_WebFetch_Status_Success_FetchedPage) ProtoMessage() {}
 
 func (x *Message_WebFetch_Status_Success_FetchedPage) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[157]
+	mi := &file_task_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26673,7 +31509,7 @@ type Message_ArtifactEvent_PullRequestArtifact struct {
 
 func (x *Message_ArtifactEvent_PullRequestArtifact) Reset() {
 	*x = Message_ArtifactEvent_PullRequestArtifact{}
-	mi := &file_task_proto_msgTypes[158]
+	mi := &file_task_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26685,7 +31521,7 @@ func (x *Message_ArtifactEvent_PullRequestArtifact) String() string {
 func (*Message_ArtifactEvent_PullRequestArtifact) ProtoMessage() {}
 
 func (x *Message_ArtifactEvent_PullRequestArtifact) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[158]
+	mi := &file_task_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26785,7 +31621,7 @@ type Message_ArtifactEvent_ScreenshotArtifact struct {
 
 func (x *Message_ArtifactEvent_ScreenshotArtifact) Reset() {
 	*x = Message_ArtifactEvent_ScreenshotArtifact{}
-	mi := &file_task_proto_msgTypes[159]
+	mi := &file_task_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26797,7 +31633,7 @@ func (x *Message_ArtifactEvent_ScreenshotArtifact) String() string {
 func (*Message_ArtifactEvent_ScreenshotArtifact) ProtoMessage() {}
 
 func (x *Message_ArtifactEvent_ScreenshotArtifact) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[159]
+	mi := &file_task_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -26931,7 +31767,7 @@ type Message_ArtifactEvent_FileArtifact struct {
 
 func (x *Message_ArtifactEvent_FileArtifact) Reset() {
 	*x = Message_ArtifactEvent_FileArtifact{}
-	mi := &file_task_proto_msgTypes[160]
+	mi := &file_task_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -26943,7 +31779,7 @@ func (x *Message_ArtifactEvent_FileArtifact) String() string {
 func (*Message_ArtifactEvent_FileArtifact) ProtoMessage() {}
 
 func (x *Message_ArtifactEvent_FileArtifact) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[160]
+	mi := &file_task_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27136,7 +31972,7 @@ type Message_ArtifactEvent_PlanArtifact struct {
 
 func (x *Message_ArtifactEvent_PlanArtifact) Reset() {
 	*x = Message_ArtifactEvent_PlanArtifact{}
-	mi := &file_task_proto_msgTypes[161]
+	mi := &file_task_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27148,7 +31984,7 @@ func (x *Message_ArtifactEvent_PlanArtifact) String() string {
 func (*Message_ArtifactEvent_PlanArtifact) ProtoMessage() {}
 
 func (x *Message_ArtifactEvent_PlanArtifact) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[161]
+	mi := &file_task_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27277,7 +32113,7 @@ type Message_ArtifactEvent_ConversationArtifact struct {
 
 func (x *Message_ArtifactEvent_ConversationArtifact) Reset() {
 	*x = Message_ArtifactEvent_ConversationArtifact{}
-	mi := &file_task_proto_msgTypes[162]
+	mi := &file_task_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27289,7 +32125,7 @@ func (x *Message_ArtifactEvent_ConversationArtifact) String() string {
 func (*Message_ArtifactEvent_ConversationArtifact) ProtoMessage() {}
 
 func (x *Message_ArtifactEvent_ConversationArtifact) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[162]
+	mi := &file_task_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27492,7 +32328,7 @@ func (b0 Message_ArtifactEvent_ConversationArtifact_builder) Build() *Message_Ar
 type case_Message_ArtifactEvent_ConversationArtifact_Artifact protoreflect.FieldNumber
 
 func (x case_Message_ArtifactEvent_ConversationArtifact_Artifact) String() string {
-	md := file_task_proto_msgTypes[162].Descriptor()
+	md := file_task_proto_msgTypes[185].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -27541,7 +32377,7 @@ type Message_ArtifactEvent_ArtifactCreated struct {
 
 func (x *Message_ArtifactEvent_ArtifactCreated) Reset() {
 	*x = Message_ArtifactEvent_ArtifactCreated{}
-	mi := &file_task_proto_msgTypes[163]
+	mi := &file_task_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27553,7 +32389,7 @@ func (x *Message_ArtifactEvent_ArtifactCreated) String() string {
 func (*Message_ArtifactEvent_ArtifactCreated) ProtoMessage() {}
 
 func (x *Message_ArtifactEvent_ArtifactCreated) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[163]
+	mi := &file_task_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27723,7 +32559,7 @@ func (b0 Message_ArtifactEvent_ArtifactCreated_builder) Build() *Message_Artifac
 type case_Message_ArtifactEvent_ArtifactCreated_Artifact protoreflect.FieldNumber
 
 func (x case_Message_ArtifactEvent_ArtifactCreated_Artifact) String() string {
-	md := file_task_proto_msgTypes[163].Descriptor()
+	md := file_task_proto_msgTypes[186].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -27765,7 +32601,7 @@ type Message_ArtifactEvent_ForkArtifacts struct {
 
 func (x *Message_ArtifactEvent_ForkArtifacts) Reset() {
 	*x = Message_ArtifactEvent_ForkArtifacts{}
-	mi := &file_task_proto_msgTypes[164]
+	mi := &file_task_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27777,7 +32613,7 @@ func (x *Message_ArtifactEvent_ForkArtifacts) String() string {
 func (*Message_ArtifactEvent_ForkArtifacts) ProtoMessage() {}
 
 func (x *Message_ArtifactEvent_ForkArtifacts) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[164]
+	mi := &file_task_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27815,6 +32651,84 @@ func (b0 Message_ArtifactEvent_ForkArtifacts_builder) Build() *Message_ArtifactE
 	return m0
 }
 
+type RunShellCommandResult_TerminalBusy struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_RunningCommandId *string                `protobuf:"bytes,1,opt,name=running_command_id,json=runningCommandId"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *RunShellCommandResult_TerminalBusy) Reset() {
+	*x = RunShellCommandResult_TerminalBusy{}
+	mi := &file_task_proto_msgTypes[188]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunShellCommandResult_TerminalBusy) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunShellCommandResult_TerminalBusy) ProtoMessage() {}
+
+func (x *RunShellCommandResult_TerminalBusy) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[188]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunShellCommandResult_TerminalBusy) GetRunningCommandId() string {
+	if x != nil {
+		if x.xxx_hidden_RunningCommandId != nil {
+			return *x.xxx_hidden_RunningCommandId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunShellCommandResult_TerminalBusy) SetRunningCommandId(v string) {
+	x.xxx_hidden_RunningCommandId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *RunShellCommandResult_TerminalBusy) HasRunningCommandId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RunShellCommandResult_TerminalBusy) ClearRunningCommandId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_RunningCommandId = nil
+}
+
+type RunShellCommandResult_TerminalBusy_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	RunningCommandId *string
+}
+
+func (b0 RunShellCommandResult_TerminalBusy_builder) Build() *RunShellCommandResult_TerminalBusy {
+	m0 := &RunShellCommandResult_TerminalBusy{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.RunningCommandId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_RunningCommandId = b.RunningCommandId
+	}
+	return m0
+}
+
 type ReadFilesResult_TextFilesSuccess struct {
 	state            protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Files *[]*FileContent        `protobuf:"bytes,1,rep,name=files"`
@@ -27824,7 +32738,7 @@ type ReadFilesResult_TextFilesSuccess struct {
 
 func (x *ReadFilesResult_TextFilesSuccess) Reset() {
 	*x = ReadFilesResult_TextFilesSuccess{}
-	mi := &file_task_proto_msgTypes[165]
+	mi := &file_task_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27836,7 +32750,7 @@ func (x *ReadFilesResult_TextFilesSuccess) String() string {
 func (*ReadFilesResult_TextFilesSuccess) ProtoMessage() {}
 
 func (x *ReadFilesResult_TextFilesSuccess) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[165]
+	mi := &file_task_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27875,15 +32789,16 @@ func (b0 ReadFilesResult_TextFilesSuccess_builder) Build() *ReadFilesResult_Text
 }
 
 type ReadFilesResult_AnyFilesSuccess struct {
-	state            protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Files *[]*AnyFileContent     `protobuf:"bytes,1,rep,name=files"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state                  protoimpl.MessageState         `protogen:"opaque.v1"`
+	xxx_hidden_Files       *[]*AnyFileContent             `protobuf:"bytes,1,rep,name=files"`
+	xxx_hidden_FailedReads *[]*ReadFilesResult_FailedRead `protobuf:"bytes,2,rep,name=failed_reads,json=failedReads"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *ReadFilesResult_AnyFilesSuccess) Reset() {
 	*x = ReadFilesResult_AnyFilesSuccess{}
-	mi := &file_task_proto_msgTypes[166]
+	mi := &file_task_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27895,7 +32810,7 @@ func (x *ReadFilesResult_AnyFilesSuccess) String() string {
 func (*ReadFilesResult_AnyFilesSuccess) ProtoMessage() {}
 
 func (x *ReadFilesResult_AnyFilesSuccess) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[166]
+	mi := &file_task_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -27915,14 +32830,28 @@ func (x *ReadFilesResult_AnyFilesSuccess) GetFiles() []*AnyFileContent {
 	return nil
 }
 
+func (x *ReadFilesResult_AnyFilesSuccess) GetFailedReads() []*ReadFilesResult_FailedRead {
+	if x != nil {
+		if x.xxx_hidden_FailedReads != nil {
+			return *x.xxx_hidden_FailedReads
+		}
+	}
+	return nil
+}
+
 func (x *ReadFilesResult_AnyFilesSuccess) SetFiles(v []*AnyFileContent) {
 	x.xxx_hidden_Files = &v
+}
+
+func (x *ReadFilesResult_AnyFilesSuccess) SetFailedReads(v []*ReadFilesResult_FailedRead) {
+	x.xxx_hidden_FailedReads = &v
 }
 
 type ReadFilesResult_AnyFilesSuccess_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	Files []*AnyFileContent
+	Files       []*AnyFileContent
+	FailedReads []*ReadFilesResult_FailedRead
 }
 
 func (b0 ReadFilesResult_AnyFilesSuccess_builder) Build() *ReadFilesResult_AnyFilesSuccess {
@@ -27930,6 +32859,118 @@ func (b0 ReadFilesResult_AnyFilesSuccess_builder) Build() *ReadFilesResult_AnyFi
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Files = &b.Files
+	x.xxx_hidden_FailedReads = &b.FailedReads
+	return m0
+}
+
+type ReadFilesResult_FailedRead struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Path        *string                `protobuf:"bytes,1,opt,name=path"`
+	xxx_hidden_Message     *string                `protobuf:"bytes,2,opt,name=message"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ReadFilesResult_FailedRead) Reset() {
+	*x = ReadFilesResult_FailedRead{}
+	mi := &file_task_proto_msgTypes[191]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadFilesResult_FailedRead) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadFilesResult_FailedRead) ProtoMessage() {}
+
+func (x *ReadFilesResult_FailedRead) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[191]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ReadFilesResult_FailedRead) GetPath() string {
+	if x != nil {
+		if x.xxx_hidden_Path != nil {
+			return *x.xxx_hidden_Path
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ReadFilesResult_FailedRead) GetMessage() string {
+	if x != nil {
+		if x.xxx_hidden_Message != nil {
+			return *x.xxx_hidden_Message
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ReadFilesResult_FailedRead) SetPath(v string) {
+	x.xxx_hidden_Path = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *ReadFilesResult_FailedRead) SetMessage(v string) {
+	x.xxx_hidden_Message = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *ReadFilesResult_FailedRead) HasPath() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ReadFilesResult_FailedRead) HasMessage() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ReadFilesResult_FailedRead) ClearPath() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Path = nil
+}
+
+func (x *ReadFilesResult_FailedRead) ClearMessage() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Message = nil
+}
+
+type ReadFilesResult_FailedRead_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Path    *string
+	Message *string
+}
+
+func (b0 ReadFilesResult_FailedRead_builder) Build() *ReadFilesResult_FailedRead {
+	m0 := &ReadFilesResult_FailedRead{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Path != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Path = b.Path
+	}
+	if b.Message != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_Message = b.Message
+	}
 	return m0
 }
 
@@ -27944,7 +32985,7 @@ type ReadFilesResult_Error struct {
 
 func (x *ReadFilesResult_Error) Reset() {
 	*x = ReadFilesResult_Error{}
-	mi := &file_task_proto_msgTypes[167]
+	mi := &file_task_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -27956,7 +32997,7 @@ func (x *ReadFilesResult_Error) String() string {
 func (*ReadFilesResult_Error) ProtoMessage() {}
 
 func (x *ReadFilesResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[167]
+	mi := &file_task_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28020,7 +33061,7 @@ type SearchCodebaseResult_Success struct {
 
 func (x *SearchCodebaseResult_Success) Reset() {
 	*x = SearchCodebaseResult_Success{}
-	mi := &file_task_proto_msgTypes[168]
+	mi := &file_task_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28032,7 +33073,7 @@ func (x *SearchCodebaseResult_Success) String() string {
 func (*SearchCodebaseResult_Success) ProtoMessage() {}
 
 func (x *SearchCodebaseResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[168]
+	mi := &file_task_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28081,7 +33122,7 @@ type SearchCodebaseResult_Error struct {
 
 func (x *SearchCodebaseResult_Error) Reset() {
 	*x = SearchCodebaseResult_Error{}
-	mi := &file_task_proto_msgTypes[169]
+	mi := &file_task_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28093,7 +33134,7 @@ func (x *SearchCodebaseResult_Error) String() string {
 func (*SearchCodebaseResult_Error) ProtoMessage() {}
 
 func (x *SearchCodebaseResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[169]
+	mi := &file_task_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28159,7 +33200,7 @@ type ApplyFileDiffsResult_Success struct {
 
 func (x *ApplyFileDiffsResult_Success) Reset() {
 	*x = ApplyFileDiffsResult_Success{}
-	mi := &file_task_proto_msgTypes[170]
+	mi := &file_task_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28171,7 +33212,7 @@ func (x *ApplyFileDiffsResult_Success) String() string {
 func (*ApplyFileDiffsResult_Success) ProtoMessage() {}
 
 func (x *ApplyFileDiffsResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[170]
+	mi := &file_task_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28256,7 +33297,7 @@ type ApplyFileDiffsResult_Error struct {
 
 func (x *ApplyFileDiffsResult_Error) Reset() {
 	*x = ApplyFileDiffsResult_Error{}
-	mi := &file_task_proto_msgTypes[171]
+	mi := &file_task_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28268,7 +33309,7 @@ func (x *ApplyFileDiffsResult_Error) String() string {
 func (*ApplyFileDiffsResult_Error) ProtoMessage() {}
 
 func (x *ApplyFileDiffsResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[171]
+	mi := &file_task_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28335,7 +33376,7 @@ type ApplyFileDiffsResult_Success_UpdatedFileContent struct {
 
 func (x *ApplyFileDiffsResult_Success_UpdatedFileContent) Reset() {
 	*x = ApplyFileDiffsResult_Success_UpdatedFileContent{}
-	mi := &file_task_proto_msgTypes[172]
+	mi := &file_task_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28347,7 +33388,7 @@ func (x *ApplyFileDiffsResult_Success_UpdatedFileContent) String() string {
 func (*ApplyFileDiffsResult_Success_UpdatedFileContent) ProtoMessage() {}
 
 func (x *ApplyFileDiffsResult_Success_UpdatedFileContent) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[172]
+	mi := &file_task_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28436,7 +33477,7 @@ type ApplyFileDiffsResult_Success_DeletedFile struct {
 
 func (x *ApplyFileDiffsResult_Success_DeletedFile) Reset() {
 	*x = ApplyFileDiffsResult_Success_DeletedFile{}
-	mi := &file_task_proto_msgTypes[173]
+	mi := &file_task_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28448,7 +33489,7 @@ func (x *ApplyFileDiffsResult_Success_DeletedFile) String() string {
 func (*ApplyFileDiffsResult_Success_DeletedFile) ProtoMessage() {}
 
 func (x *ApplyFileDiffsResult_Success_DeletedFile) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[173]
+	mi := &file_task_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28515,7 +33556,7 @@ type SuggestPlanResult_UserEditedPlan struct {
 
 func (x *SuggestPlanResult_UserEditedPlan) Reset() {
 	*x = SuggestPlanResult_UserEditedPlan{}
-	mi := &file_task_proto_msgTypes[174]
+	mi := &file_task_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28527,7 +33568,7 @@ func (x *SuggestPlanResult_UserEditedPlan) String() string {
 func (*SuggestPlanResult_UserEditedPlan) ProtoMessage() {}
 
 func (x *SuggestPlanResult_UserEditedPlan) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[174]
+	mi := &file_task_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28592,7 +33633,7 @@ type GrepResult_Success struct {
 
 func (x *GrepResult_Success) Reset() {
 	*x = GrepResult_Success{}
-	mi := &file_task_proto_msgTypes[175]
+	mi := &file_task_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28604,7 +33645,7 @@ func (x *GrepResult_Success) String() string {
 func (*GrepResult_Success) ProtoMessage() {}
 
 func (x *GrepResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[175]
+	mi := &file_task_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28654,7 +33695,7 @@ type GrepResult_Error struct {
 
 func (x *GrepResult_Error) Reset() {
 	*x = GrepResult_Error{}
-	mi := &file_task_proto_msgTypes[176]
+	mi := &file_task_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28666,7 +33707,7 @@ func (x *GrepResult_Error) String() string {
 func (*GrepResult_Error) ProtoMessage() {}
 
 func (x *GrepResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[176]
+	mi := &file_task_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28733,7 +33774,7 @@ type GrepResult_Success_GrepFileMatch struct {
 
 func (x *GrepResult_Success_GrepFileMatch) Reset() {
 	*x = GrepResult_Success_GrepFileMatch{}
-	mi := &file_task_proto_msgTypes[177]
+	mi := &file_task_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28745,7 +33786,7 @@ func (x *GrepResult_Success_GrepFileMatch) String() string {
 func (*GrepResult_Success_GrepFileMatch) ProtoMessage() {}
 
 func (x *GrepResult_Success_GrepFileMatch) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[177]
+	mi := &file_task_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28828,7 +33869,7 @@ type GrepResult_Success_GrepFileMatch_GrepLineMatch struct {
 
 func (x *GrepResult_Success_GrepFileMatch_GrepLineMatch) Reset() {
 	*x = GrepResult_Success_GrepFileMatch_GrepLineMatch{}
-	mi := &file_task_proto_msgTypes[178]
+	mi := &file_task_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28840,7 +33881,7 @@ func (x *GrepResult_Success_GrepFileMatch_GrepLineMatch) String() string {
 func (*GrepResult_Success_GrepFileMatch_GrepLineMatch) ProtoMessage() {}
 
 func (x *GrepResult_Success_GrepFileMatch_GrepLineMatch) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[178]
+	mi := &file_task_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28906,7 +33947,7 @@ type FileGlobResult_Success struct {
 
 func (x *FileGlobResult_Success) Reset() {
 	*x = FileGlobResult_Success{}
-	mi := &file_task_proto_msgTypes[179]
+	mi := &file_task_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28918,7 +33959,7 @@ func (x *FileGlobResult_Success) String() string {
 func (*FileGlobResult_Success) ProtoMessage() {}
 
 func (x *FileGlobResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[179]
+	mi := &file_task_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -28985,7 +34026,7 @@ type FileGlobResult_Error struct {
 
 func (x *FileGlobResult_Error) Reset() {
 	*x = FileGlobResult_Error{}
-	mi := &file_task_proto_msgTypes[180]
+	mi := &file_task_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -28997,7 +34038,7 @@ func (x *FileGlobResult_Error) String() string {
 func (*FileGlobResult_Error) ProtoMessage() {}
 
 func (x *FileGlobResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[180]
+	mi := &file_task_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29064,7 +34105,7 @@ type FileGlobV2Result_Success struct {
 
 func (x *FileGlobV2Result_Success) Reset() {
 	*x = FileGlobV2Result_Success{}
-	mi := &file_task_proto_msgTypes[181]
+	mi := &file_task_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29076,7 +34117,7 @@ func (x *FileGlobV2Result_Success) String() string {
 func (*FileGlobV2Result_Success) ProtoMessage() {}
 
 func (x *FileGlobV2Result_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[181]
+	mi := &file_task_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29161,7 +34202,7 @@ type FileGlobV2Result_Error struct {
 
 func (x *FileGlobV2Result_Error) Reset() {
 	*x = FileGlobV2Result_Error{}
-	mi := &file_task_proto_msgTypes[182]
+	mi := &file_task_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29173,7 +34214,7 @@ func (x *FileGlobV2Result_Error) String() string {
 func (*FileGlobV2Result_Error) ProtoMessage() {}
 
 func (x *FileGlobV2Result_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[182]
+	mi := &file_task_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29239,7 +34280,7 @@ type FileGlobV2Result_Success_FileGlobMatch struct {
 
 func (x *FileGlobV2Result_Success_FileGlobMatch) Reset() {
 	*x = FileGlobV2Result_Success_FileGlobMatch{}
-	mi := &file_task_proto_msgTypes[183]
+	mi := &file_task_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29251,7 +34292,7 @@ func (x *FileGlobV2Result_Success_FileGlobMatch) String() string {
 func (*FileGlobV2Result_Success_FileGlobMatch) ProtoMessage() {}
 
 func (x *FileGlobV2Result_Success_FileGlobMatch) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[183]
+	mi := &file_task_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29319,7 +34360,7 @@ type MCPResourceContent_Text struct {
 
 func (x *MCPResourceContent_Text) Reset() {
 	*x = MCPResourceContent_Text{}
-	mi := &file_task_proto_msgTypes[184]
+	mi := &file_task_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29331,7 +34372,7 @@ func (x *MCPResourceContent_Text) String() string {
 func (*MCPResourceContent_Text) ProtoMessage() {}
 
 func (x *MCPResourceContent_Text) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[184]
+	mi := &file_task_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29430,7 +34471,7 @@ type MCPResourceContent_Binary struct {
 
 func (x *MCPResourceContent_Binary) Reset() {
 	*x = MCPResourceContent_Binary{}
-	mi := &file_task_proto_msgTypes[185]
+	mi := &file_task_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29442,7 +34483,7 @@ func (x *MCPResourceContent_Binary) String() string {
 func (*MCPResourceContent_Binary) ProtoMessage() {}
 
 func (x *MCPResourceContent_Binary) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[185]
+	mi := &file_task_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29542,7 +34583,7 @@ type ReadMCPResourceResult_Success struct {
 
 func (x *ReadMCPResourceResult_Success) Reset() {
 	*x = ReadMCPResourceResult_Success{}
-	mi := &file_task_proto_msgTypes[186]
+	mi := &file_task_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29554,7 +34595,7 @@ func (x *ReadMCPResourceResult_Success) String() string {
 func (*ReadMCPResourceResult_Success) ProtoMessage() {}
 
 func (x *ReadMCPResourceResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[186]
+	mi := &file_task_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29606,7 +34647,7 @@ type ReadMCPResourceResult_Error struct {
 
 func (x *ReadMCPResourceResult_Error) Reset() {
 	*x = ReadMCPResourceResult_Error{}
-	mi := &file_task_proto_msgTypes[187]
+	mi := &file_task_proto_msgTypes[212]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29618,7 +34659,7 @@ func (x *ReadMCPResourceResult_Error) String() string {
 func (*ReadMCPResourceResult_Error) ProtoMessage() {}
 
 func (x *ReadMCPResourceResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[187]
+	mi := &file_task_proto_msgTypes[212]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29684,7 +34725,7 @@ type SuggestNewConversationResult_Accepted struct {
 
 func (x *SuggestNewConversationResult_Accepted) Reset() {
 	*x = SuggestNewConversationResult_Accepted{}
-	mi := &file_task_proto_msgTypes[188]
+	mi := &file_task_proto_msgTypes[213]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29696,7 +34737,7 @@ func (x *SuggestNewConversationResult_Accepted) String() string {
 func (*SuggestNewConversationResult_Accepted) ProtoMessage() {}
 
 func (x *SuggestNewConversationResult_Accepted) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[188]
+	mi := &file_task_proto_msgTypes[213]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29759,7 +34800,7 @@ type SuggestNewConversationResult_Rejected struct {
 
 func (x *SuggestNewConversationResult_Rejected) Reset() {
 	*x = SuggestNewConversationResult_Rejected{}
-	mi := &file_task_proto_msgTypes[189]
+	mi := &file_task_proto_msgTypes[214]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29771,7 +34812,7 @@ func (x *SuggestNewConversationResult_Rejected) String() string {
 func (*SuggestNewConversationResult_Rejected) ProtoMessage() {}
 
 func (x *SuggestNewConversationResult_Rejected) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[189]
+	mi := &file_task_proto_msgTypes[214]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29803,7 +34844,7 @@ type CallMCPToolResult_Success struct {
 
 func (x *CallMCPToolResult_Success) Reset() {
 	*x = CallMCPToolResult_Success{}
-	mi := &file_task_proto_msgTypes[190]
+	mi := &file_task_proto_msgTypes[215]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29815,7 +34856,7 @@ func (x *CallMCPToolResult_Success) String() string {
 func (*CallMCPToolResult_Success) ProtoMessage() {}
 
 func (x *CallMCPToolResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[190]
+	mi := &file_task_proto_msgTypes[215]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29864,7 +34905,7 @@ type CallMCPToolResult_Error struct {
 
 func (x *CallMCPToolResult_Error) Reset() {
 	*x = CallMCPToolResult_Error{}
-	mi := &file_task_proto_msgTypes[191]
+	mi := &file_task_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29876,7 +34917,7 @@ func (x *CallMCPToolResult_Error) String() string {
 func (*CallMCPToolResult_Error) ProtoMessage() {}
 
 func (x *CallMCPToolResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[191]
+	mi := &file_task_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -29940,7 +34981,7 @@ type CallMCPToolResult_Success_Result struct {
 
 func (x *CallMCPToolResult_Success_Result) Reset() {
 	*x = CallMCPToolResult_Success_Result{}
-	mi := &file_task_proto_msgTypes[192]
+	mi := &file_task_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -29952,7 +34993,7 @@ func (x *CallMCPToolResult_Success_Result) String() string {
 func (*CallMCPToolResult_Success_Result) ProtoMessage() {}
 
 func (x *CallMCPToolResult_Success_Result) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[192]
+	mi := &file_task_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30118,7 +35159,7 @@ func (b0 CallMCPToolResult_Success_Result_builder) Build() *CallMCPToolResult_Su
 type case_CallMCPToolResult_Success_Result_Result protoreflect.FieldNumber
 
 func (x case_CallMCPToolResult_Success_Result_Result) String() string {
-	md := file_task_proto_msgTypes[192].Descriptor()
+	md := file_task_proto_msgTypes[217].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -30159,7 +35200,7 @@ type CallMCPToolResult_Success_Result_Text struct {
 
 func (x *CallMCPToolResult_Success_Result_Text) Reset() {
 	*x = CallMCPToolResult_Success_Result_Text{}
-	mi := &file_task_proto_msgTypes[193]
+	mi := &file_task_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30171,7 +35212,7 @@ func (x *CallMCPToolResult_Success_Result_Text) String() string {
 func (*CallMCPToolResult_Success_Result_Text) ProtoMessage() {}
 
 func (x *CallMCPToolResult_Success_Result_Text) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[193]
+	mi := &file_task_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30238,7 +35279,7 @@ type CallMCPToolResult_Success_Result_Image struct {
 
 func (x *CallMCPToolResult_Success_Result_Image) Reset() {
 	*x = CallMCPToolResult_Success_Result_Image{}
-	mi := &file_task_proto_msgTypes[194]
+	mi := &file_task_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30250,7 +35291,7 @@ func (x *CallMCPToolResult_Success_Result_Image) String() string {
 func (*CallMCPToolResult_Success_Result_Image) ProtoMessage() {}
 
 func (x *CallMCPToolResult_Success_Result_Image) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[194]
+	mi := &file_task_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30350,7 +35391,7 @@ type ReadDocumentsResult_Success struct {
 
 func (x *ReadDocumentsResult_Success) Reset() {
 	*x = ReadDocumentsResult_Success{}
-	mi := &file_task_proto_msgTypes[195]
+	mi := &file_task_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30362,7 +35403,7 @@ func (x *ReadDocumentsResult_Success) String() string {
 func (*ReadDocumentsResult_Success) ProtoMessage() {}
 
 func (x *ReadDocumentsResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[195]
+	mi := &file_task_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30411,7 +35452,7 @@ type ReadDocumentsResult_Error struct {
 
 func (x *ReadDocumentsResult_Error) Reset() {
 	*x = ReadDocumentsResult_Error{}
-	mi := &file_task_proto_msgTypes[196]
+	mi := &file_task_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30423,7 +35464,7 @@ func (x *ReadDocumentsResult_Error) String() string {
 func (*ReadDocumentsResult_Error) ProtoMessage() {}
 
 func (x *ReadDocumentsResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[196]
+	mi := &file_task_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30487,7 +35528,7 @@ type EditDocumentsResult_Success struct {
 
 func (x *EditDocumentsResult_Success) Reset() {
 	*x = EditDocumentsResult_Success{}
-	mi := &file_task_proto_msgTypes[197]
+	mi := &file_task_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30499,7 +35540,7 @@ func (x *EditDocumentsResult_Success) String() string {
 func (*EditDocumentsResult_Success) ProtoMessage() {}
 
 func (x *EditDocumentsResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[197]
+	mi := &file_task_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30548,7 +35589,7 @@ type EditDocumentsResult_Error struct {
 
 func (x *EditDocumentsResult_Error) Reset() {
 	*x = EditDocumentsResult_Error{}
-	mi := &file_task_proto_msgTypes[198]
+	mi := &file_task_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30560,7 +35601,7 @@ func (x *EditDocumentsResult_Error) String() string {
 func (*EditDocumentsResult_Error) ProtoMessage() {}
 
 func (x *EditDocumentsResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[198]
+	mi := &file_task_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30624,7 +35665,7 @@ type CreateDocumentsResult_Success struct {
 
 func (x *CreateDocumentsResult_Success) Reset() {
 	*x = CreateDocumentsResult_Success{}
-	mi := &file_task_proto_msgTypes[199]
+	mi := &file_task_proto_msgTypes[224]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30636,7 +35677,7 @@ func (x *CreateDocumentsResult_Success) String() string {
 func (*CreateDocumentsResult_Success) ProtoMessage() {}
 
 func (x *CreateDocumentsResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[199]
+	mi := &file_task_proto_msgTypes[224]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30685,7 +35726,7 @@ type CreateDocumentsResult_Error struct {
 
 func (x *CreateDocumentsResult_Error) Reset() {
 	*x = CreateDocumentsResult_Error{}
-	mi := &file_task_proto_msgTypes[200]
+	mi := &file_task_proto_msgTypes[225]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30697,7 +35738,7 @@ func (x *CreateDocumentsResult_Error) String() string {
 func (*CreateDocumentsResult_Error) ProtoMessage() {}
 
 func (x *CreateDocumentsResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[200]
+	mi := &file_task_proto_msgTypes[225]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30760,7 +35801,7 @@ type InsertReviewCommentsResult_Success struct {
 
 func (x *InsertReviewCommentsResult_Success) Reset() {
 	*x = InsertReviewCommentsResult_Success{}
-	mi := &file_task_proto_msgTypes[201]
+	mi := &file_task_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30772,7 +35813,7 @@ func (x *InsertReviewCommentsResult_Success) String() string {
 func (*InsertReviewCommentsResult_Success) ProtoMessage() {}
 
 func (x *InsertReviewCommentsResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[201]
+	mi := &file_task_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30806,7 +35847,7 @@ type InsertReviewCommentsResult_Error struct {
 
 func (x *InsertReviewCommentsResult_Error) Reset() {
 	*x = InsertReviewCommentsResult_Error{}
-	mi := &file_task_proto_msgTypes[202]
+	mi := &file_task_proto_msgTypes[227]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30818,7 +35859,7 @@ func (x *InsertReviewCommentsResult_Error) String() string {
 func (*InsertReviewCommentsResult_Error) ProtoMessage() {}
 
 func (x *InsertReviewCommentsResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[202]
+	mi := &file_task_proto_msgTypes[227]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30874,16 +35915,18 @@ func (b0 InsertReviewCommentsResult_Error_builder) Build() *InsertReviewComments
 }
 
 type UseComputerResult_Success struct {
-	state                     protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Screenshot     *RawImage              `protobuf:"bytes,1,opt,name=screenshot"`
-	xxx_hidden_CursorPosition *Coordinates           `protobuf:"bytes,2,opt,name=cursor_position,json=cursorPosition"`
+	state                     protoimpl.MessageState                    `protogen:"opaque.v1"`
+	xxx_hidden_Screenshot     *RawImage                                 `protobuf:"bytes,1,opt,name=screenshot"`
+	xxx_hidden_CursorPosition *Coordinates                              `protobuf:"bytes,2,opt,name=cursor_position,json=cursorPosition"`
+	xxx_hidden_Windows        *[]*WindowInfo                            `protobuf:"bytes,3,rep,name=windows"`
+	xxx_hidden_CapturedWindow *UseComputerResult_Success_CapturedWindow `protobuf:"bytes,4,opt,name=captured_window,json=capturedWindow"`
 	unknownFields             protoimpl.UnknownFields
 	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *UseComputerResult_Success) Reset() {
 	*x = UseComputerResult_Success{}
-	mi := &file_task_proto_msgTypes[203]
+	mi := &file_task_proto_msgTypes[228]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30895,7 +35938,7 @@ func (x *UseComputerResult_Success) String() string {
 func (*UseComputerResult_Success) ProtoMessage() {}
 
 func (x *UseComputerResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[203]
+	mi := &file_task_proto_msgTypes[228]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -30920,12 +35963,36 @@ func (x *UseComputerResult_Success) GetCursorPosition() *Coordinates {
 	return nil
 }
 
+func (x *UseComputerResult_Success) GetWindows() []*WindowInfo {
+	if x != nil {
+		if x.xxx_hidden_Windows != nil {
+			return *x.xxx_hidden_Windows
+		}
+	}
+	return nil
+}
+
+func (x *UseComputerResult_Success) GetCapturedWindow() *UseComputerResult_Success_CapturedWindow {
+	if x != nil {
+		return x.xxx_hidden_CapturedWindow
+	}
+	return nil
+}
+
 func (x *UseComputerResult_Success) SetScreenshot(v *RawImage) {
 	x.xxx_hidden_Screenshot = v
 }
 
 func (x *UseComputerResult_Success) SetCursorPosition(v *Coordinates) {
 	x.xxx_hidden_CursorPosition = v
+}
+
+func (x *UseComputerResult_Success) SetWindows(v []*WindowInfo) {
+	x.xxx_hidden_Windows = &v
+}
+
+func (x *UseComputerResult_Success) SetCapturedWindow(v *UseComputerResult_Success_CapturedWindow) {
+	x.xxx_hidden_CapturedWindow = v
 }
 
 func (x *UseComputerResult_Success) HasScreenshot() bool {
@@ -30942,6 +36009,13 @@ func (x *UseComputerResult_Success) HasCursorPosition() bool {
 	return x.xxx_hidden_CursorPosition != nil
 }
 
+func (x *UseComputerResult_Success) HasCapturedWindow() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_CapturedWindow != nil
+}
+
 func (x *UseComputerResult_Success) ClearScreenshot() {
 	x.xxx_hidden_Screenshot = nil
 }
@@ -30950,11 +36024,17 @@ func (x *UseComputerResult_Success) ClearCursorPosition() {
 	x.xxx_hidden_CursorPosition = nil
 }
 
+func (x *UseComputerResult_Success) ClearCapturedWindow() {
+	x.xxx_hidden_CapturedWindow = nil
+}
+
 type UseComputerResult_Success_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
 	Screenshot     *RawImage
 	CursorPosition *Coordinates
+	Windows        []*WindowInfo
+	CapturedWindow *UseComputerResult_Success_CapturedWindow
 }
 
 func (b0 UseComputerResult_Success_builder) Build() *UseComputerResult_Success {
@@ -30963,6 +36043,8 @@ func (b0 UseComputerResult_Success_builder) Build() *UseComputerResult_Success {
 	_, _ = b, x
 	x.xxx_hidden_Screenshot = b.Screenshot
 	x.xxx_hidden_CursorPosition = b.CursorPosition
+	x.xxx_hidden_Windows = &b.Windows
+	x.xxx_hidden_CapturedWindow = b.CapturedWindow
 	return m0
 }
 
@@ -30977,7 +36059,7 @@ type UseComputerResult_Error struct {
 
 func (x *UseComputerResult_Error) Reset() {
 	*x = UseComputerResult_Error{}
-	mi := &file_task_proto_msgTypes[204]
+	mi := &file_task_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -30989,7 +36071,7 @@ func (x *UseComputerResult_Error) String() string {
 func (*UseComputerResult_Error) ProtoMessage() {}
 
 func (x *UseComputerResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[204]
+	mi := &file_task_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31044,6 +36126,144 @@ func (b0 UseComputerResult_Error_builder) Build() *UseComputerResult_Error {
 	return m0
 }
 
+type UseComputerResult_Success_CapturedWindow struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_WindowId    *string                `protobuf:"bytes,1,opt,name=window_id,json=windowId"`
+	xxx_hidden_WidthPx     int32                  `protobuf:"varint,2,opt,name=width_px,json=widthPx"`
+	xxx_hidden_HeightPx    int32                  `protobuf:"varint,3,opt,name=height_px,json=heightPx"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) Reset() {
+	*x = UseComputerResult_Success_CapturedWindow{}
+	mi := &file_task_proto_msgTypes[230]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UseComputerResult_Success_CapturedWindow) ProtoMessage() {}
+
+func (x *UseComputerResult_Success_CapturedWindow) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[230]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) GetWindowId() string {
+	if x != nil {
+		if x.xxx_hidden_WindowId != nil {
+			return *x.xxx_hidden_WindowId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) GetWidthPx() int32 {
+	if x != nil {
+		return x.xxx_hidden_WidthPx
+	}
+	return 0
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) GetHeightPx() int32 {
+	if x != nil {
+		return x.xxx_hidden_HeightPx
+	}
+	return 0
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) SetWindowId(v string) {
+	x.xxx_hidden_WindowId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) SetWidthPx(v int32) {
+	x.xxx_hidden_WidthPx = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) SetHeightPx(v int32) {
+	x.xxx_hidden_HeightPx = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) HasWindowId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) HasWidthPx() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) HasHeightPx() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) ClearWindowId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_WindowId = nil
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) ClearWidthPx() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_WidthPx = 0
+}
+
+func (x *UseComputerResult_Success_CapturedWindow) ClearHeightPx() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_HeightPx = 0
+}
+
+type UseComputerResult_Success_CapturedWindow_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	WindowId *string
+	WidthPx  *int32
+	HeightPx *int32
+}
+
+func (b0 UseComputerResult_Success_CapturedWindow_builder) Build() *UseComputerResult_Success_CapturedWindow {
+	m0 := &UseComputerResult_Success_CapturedWindow{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.WindowId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_WindowId = b.WindowId
+	}
+	if b.WidthPx != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_WidthPx = *b.WidthPx
+	}
+	if b.HeightPx != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_HeightPx = *b.HeightPx
+	}
+	return m0
+}
+
 type ReadSkillResult_Success struct {
 	state              protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Content *FileContent           `protobuf:"bytes,1,opt,name=content"`
@@ -31053,7 +36273,7 @@ type ReadSkillResult_Success struct {
 
 func (x *ReadSkillResult_Success) Reset() {
 	*x = ReadSkillResult_Success{}
-	mi := &file_task_proto_msgTypes[205]
+	mi := &file_task_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31065,7 +36285,7 @@ func (x *ReadSkillResult_Success) String() string {
 func (*ReadSkillResult_Success) ProtoMessage() {}
 
 func (x *ReadSkillResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[205]
+	mi := &file_task_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31124,7 +36344,7 @@ type ReadSkillResult_Error struct {
 
 func (x *ReadSkillResult_Error) Reset() {
 	*x = ReadSkillResult_Error{}
-	mi := &file_task_proto_msgTypes[206]
+	mi := &file_task_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31136,7 +36356,7 @@ func (x *ReadSkillResult_Error) String() string {
 func (*ReadSkillResult_Error) ProtoMessage() {}
 
 func (x *ReadSkillResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[206]
+	mi := &file_task_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31196,6 +36416,7 @@ type RequestComputerUseResult_Approved struct {
 	xxx_hidden_ScreenDimensions  *ScreenDimensions                          `protobuf:"bytes,1,opt,name=screen_dimensions,json=screenDimensions"`
 	xxx_hidden_InitialScreenshot *RawImage                                  `protobuf:"bytes,2,opt,name=initial_screenshot,json=initialScreenshot"`
 	xxx_hidden_Platform          RequestComputerUseResult_Approved_Platform `protobuf:"varint,3,opt,name=platform,enum=cognix.multi_agent.v1.RequestComputerUseResult_Approved_Platform"`
+	xxx_hidden_Windows           *[]*WindowInfo                             `protobuf:"bytes,4,rep,name=windows"`
 	XXX_raceDetectHookData       protoimpl.RaceDetectHookData
 	XXX_presence                 [1]uint32
 	unknownFields                protoimpl.UnknownFields
@@ -31204,7 +36425,7 @@ type RequestComputerUseResult_Approved struct {
 
 func (x *RequestComputerUseResult_Approved) Reset() {
 	*x = RequestComputerUseResult_Approved{}
-	mi := &file_task_proto_msgTypes[207]
+	mi := &file_task_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31216,7 +36437,7 @@ func (x *RequestComputerUseResult_Approved) String() string {
 func (*RequestComputerUseResult_Approved) ProtoMessage() {}
 
 func (x *RequestComputerUseResult_Approved) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[207]
+	mi := &file_task_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31250,6 +36471,15 @@ func (x *RequestComputerUseResult_Approved) GetPlatform() RequestComputerUseResu
 	return RequestComputerUseResult_Approved_MACOS
 }
 
+func (x *RequestComputerUseResult_Approved) GetWindows() []*WindowInfo {
+	if x != nil {
+		if x.xxx_hidden_Windows != nil {
+			return *x.xxx_hidden_Windows
+		}
+	}
+	return nil
+}
+
 func (x *RequestComputerUseResult_Approved) SetScreenDimensions(v *ScreenDimensions) {
 	x.xxx_hidden_ScreenDimensions = v
 }
@@ -31260,7 +36490,11 @@ func (x *RequestComputerUseResult_Approved) SetInitialScreenshot(v *RawImage) {
 
 func (x *RequestComputerUseResult_Approved) SetPlatform(v RequestComputerUseResult_Approved_Platform) {
 	x.xxx_hidden_Platform = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *RequestComputerUseResult_Approved) SetWindows(v []*WindowInfo) {
+	x.xxx_hidden_Windows = &v
 }
 
 func (x *RequestComputerUseResult_Approved) HasScreenDimensions() bool {
@@ -31306,6 +36540,7 @@ type RequestComputerUseResult_Approved_builder struct {
 	InitialScreenshot *RawImage
 	// That platform that computer use is running on.
 	Platform *RequestComputerUseResult_Approved_Platform
+	Windows  []*WindowInfo
 }
 
 func (b0 RequestComputerUseResult_Approved_builder) Build() *RequestComputerUseResult_Approved {
@@ -31315,9 +36550,10 @@ func (b0 RequestComputerUseResult_Approved_builder) Build() *RequestComputerUseR
 	x.xxx_hidden_ScreenDimensions = b.ScreenDimensions
 	x.xxx_hidden_InitialScreenshot = b.InitialScreenshot
 	if b.Platform != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
 		x.xxx_hidden_Platform = *b.Platform
 	}
+	x.xxx_hidden_Windows = &b.Windows
 	return m0
 }
 
@@ -31329,7 +36565,7 @@ type RequestComputerUseResult_Rejected struct {
 
 func (x *RequestComputerUseResult_Rejected) Reset() {
 	*x = RequestComputerUseResult_Rejected{}
-	mi := &file_task_proto_msgTypes[208]
+	mi := &file_task_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31341,7 +36577,7 @@ func (x *RequestComputerUseResult_Rejected) String() string {
 func (*RequestComputerUseResult_Rejected) ProtoMessage() {}
 
 func (x *RequestComputerUseResult_Rejected) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[208]
+	mi := &file_task_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31375,7 +36611,7 @@ type RequestComputerUseResult_Error struct {
 
 func (x *RequestComputerUseResult_Error) Reset() {
 	*x = RequestComputerUseResult_Error{}
-	mi := &file_task_proto_msgTypes[209]
+	mi := &file_task_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31387,7 +36623,7 @@ func (x *RequestComputerUseResult_Error) String() string {
 func (*RequestComputerUseResult_Error) ProtoMessage() {}
 
 func (x *RequestComputerUseResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[209]
+	mi := &file_task_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31453,7 +36689,7 @@ type FetchConversationResult_Success struct {
 
 func (x *FetchConversationResult_Success) Reset() {
 	*x = FetchConversationResult_Success{}
-	mi := &file_task_proto_msgTypes[210]
+	mi := &file_task_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31465,7 +36701,7 @@ func (x *FetchConversationResult_Success) String() string {
 func (*FetchConversationResult_Success) ProtoMessage() {}
 
 func (x *FetchConversationResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[210]
+	mi := &file_task_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31533,7 +36769,7 @@ type FetchConversationResult_Error struct {
 
 func (x *FetchConversationResult_Error) Reset() {
 	*x = FetchConversationResult_Error{}
-	mi := &file_task_proto_msgTypes[211]
+	mi := &file_task_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31545,7 +36781,7 @@ func (x *FetchConversationResult_Error) String() string {
 func (*FetchConversationResult_Error) ProtoMessage() {}
 
 func (x *FetchConversationResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[211]
+	mi := &file_task_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31609,7 +36845,7 @@ type StartAgent_LifecycleSubscription struct {
 
 func (x *StartAgent_LifecycleSubscription) Reset() {
 	*x = StartAgent_LifecycleSubscription{}
-	mi := &file_task_proto_msgTypes[212]
+	mi := &file_task_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31621,7 +36857,7 @@ func (x *StartAgent_LifecycleSubscription) String() string {
 func (*StartAgent_LifecycleSubscription) ProtoMessage() {}
 
 func (x *StartAgent_LifecycleSubscription) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[212]
+	mi := &file_task_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31668,7 +36904,7 @@ type StartAgent_ExecutionMode struct {
 
 func (x *StartAgent_ExecutionMode) Reset() {
 	*x = StartAgent_ExecutionMode{}
-	mi := &file_task_proto_msgTypes[213]
+	mi := &file_task_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31680,7 +36916,7 @@ func (x *StartAgent_ExecutionMode) String() string {
 func (*StartAgent_ExecutionMode) ProtoMessage() {}
 
 func (x *StartAgent_ExecutionMode) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[213]
+	mi := &file_task_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31807,7 +37043,7 @@ func (b0 StartAgent_ExecutionMode_builder) Build() *StartAgent_ExecutionMode {
 type case_StartAgent_ExecutionMode_Mode protoreflect.FieldNumber
 
 func (x case_StartAgent_ExecutionMode_Mode) String() string {
-	md := file_task_proto_msgTypes[213].Descriptor()
+	md := file_task_proto_msgTypes[239].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -31841,7 +37077,7 @@ type StartAgent_ExecutionMode_Remote struct {
 
 func (x *StartAgent_ExecutionMode_Remote) Reset() {
 	*x = StartAgent_ExecutionMode_Remote{}
-	mi := &file_task_proto_msgTypes[214]
+	mi := &file_task_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31853,7 +37089,7 @@ func (x *StartAgent_ExecutionMode_Remote) String() string {
 func (*StartAgent_ExecutionMode_Remote) ProtoMessage() {}
 
 func (x *StartAgent_ExecutionMode_Remote) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[214]
+	mi := &file_task_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31920,7 +37156,7 @@ type StartAgentResult_Success struct {
 
 func (x *StartAgentResult_Success) Reset() {
 	*x = StartAgentResult_Success{}
-	mi := &file_task_proto_msgTypes[215]
+	mi := &file_task_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -31932,7 +37168,7 @@ func (x *StartAgentResult_Success) String() string {
 func (*StartAgentResult_Success) ProtoMessage() {}
 
 func (x *StartAgentResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[215]
+	mi := &file_task_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -31999,7 +37235,7 @@ type StartAgentResult_Error struct {
 
 func (x *StartAgentResult_Error) Reset() {
 	*x = StartAgentResult_Error{}
-	mi := &file_task_proto_msgTypes[216]
+	mi := &file_task_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32011,7 +37247,7 @@ func (x *StartAgentResult_Error) String() string {
 func (*StartAgentResult_Error) ProtoMessage() {}
 
 func (x *StartAgentResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[216]
+	mi := &file_task_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32075,7 +37311,7 @@ type StartAgentV2_LifecycleSubscription struct {
 
 func (x *StartAgentV2_LifecycleSubscription) Reset() {
 	*x = StartAgentV2_LifecycleSubscription{}
-	mi := &file_task_proto_msgTypes[217]
+	mi := &file_task_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32087,7 +37323,7 @@ func (x *StartAgentV2_LifecycleSubscription) String() string {
 func (*StartAgentV2_LifecycleSubscription) ProtoMessage() {}
 
 func (x *StartAgentV2_LifecycleSubscription) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[217]
+	mi := &file_task_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32134,7 +37370,7 @@ type StartAgentV2_ExecutionMode struct {
 
 func (x *StartAgentV2_ExecutionMode) Reset() {
 	*x = StartAgentV2_ExecutionMode{}
-	mi := &file_task_proto_msgTypes[218]
+	mi := &file_task_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32146,7 +37382,7 @@ func (x *StartAgentV2_ExecutionMode) String() string {
 func (*StartAgentV2_ExecutionMode) ProtoMessage() {}
 
 func (x *StartAgentV2_ExecutionMode) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[218]
+	mi := &file_task_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32273,7 +37509,7 @@ func (b0 StartAgentV2_ExecutionMode_builder) Build() *StartAgentV2_ExecutionMode
 type case_StartAgentV2_ExecutionMode_Mode protoreflect.FieldNumber
 
 func (x case_StartAgentV2_ExecutionMode_Mode) String() string {
-	md := file_task_proto_msgTypes[218].Descriptor()
+	md := file_task_proto_msgTypes[244].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -32307,7 +37543,7 @@ type StartAgentV2_ExecutionMode_Harness struct {
 
 func (x *StartAgentV2_ExecutionMode_Harness) Reset() {
 	*x = StartAgentV2_ExecutionMode_Harness{}
-	mi := &file_task_proto_msgTypes[219]
+	mi := &file_task_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32319,7 +37555,7 @@ func (x *StartAgentV2_ExecutionMode_Harness) String() string {
 func (*StartAgentV2_ExecutionMode_Harness) ProtoMessage() {}
 
 func (x *StartAgentV2_ExecutionMode_Harness) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[219]
+	mi := &file_task_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32384,7 +37620,7 @@ type StartAgentV2_ExecutionMode_Local struct {
 
 func (x *StartAgentV2_ExecutionMode_Local) Reset() {
 	*x = StartAgentV2_ExecutionMode_Local{}
-	mi := &file_task_proto_msgTypes[220]
+	mi := &file_task_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32396,7 +37632,7 @@ func (x *StartAgentV2_ExecutionMode_Local) String() string {
 func (*StartAgentV2_ExecutionMode_Local) ProtoMessage() {}
 
 func (x *StartAgentV2_ExecutionMode_Local) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[220]
+	mi := &file_task_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32461,7 +37697,7 @@ type StartAgentV2_ExecutionMode_Remote struct {
 
 func (x *StartAgentV2_ExecutionMode_Remote) Reset() {
 	*x = StartAgentV2_ExecutionMode_Remote{}
-	mi := &file_task_proto_msgTypes[221]
+	mi := &file_task_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32473,7 +37709,7 @@ func (x *StartAgentV2_ExecutionMode_Remote) String() string {
 func (*StartAgentV2_ExecutionMode_Remote) ProtoMessage() {}
 
 func (x *StartAgentV2_ExecutionMode_Remote) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[221]
+	mi := &file_task_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32710,7 +37946,7 @@ type StartAgentV2Result_Success struct {
 
 func (x *StartAgentV2Result_Success) Reset() {
 	*x = StartAgentV2Result_Success{}
-	mi := &file_task_proto_msgTypes[222]
+	mi := &file_task_proto_msgTypes[248]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32722,7 +37958,7 @@ func (x *StartAgentV2Result_Success) String() string {
 func (*StartAgentV2Result_Success) ProtoMessage() {}
 
 func (x *StartAgentV2Result_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[222]
+	mi := &file_task_proto_msgTypes[248]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32789,7 +38025,7 @@ type StartAgentV2Result_Error struct {
 
 func (x *StartAgentV2Result_Error) Reset() {
 	*x = StartAgentV2Result_Error{}
-	mi := &file_task_proto_msgTypes[223]
+	mi := &file_task_proto_msgTypes[249]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32801,7 +38037,7 @@ func (x *StartAgentV2Result_Error) String() string {
 func (*StartAgentV2Result_Error) ProtoMessage() {}
 
 func (x *StartAgentV2Result_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[223]
+	mi := &file_task_proto_msgTypes[249]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32867,7 +38103,7 @@ type SendMessageToAgentResult_Success struct {
 
 func (x *SendMessageToAgentResult_Success) Reset() {
 	*x = SendMessageToAgentResult_Success{}
-	mi := &file_task_proto_msgTypes[224]
+	mi := &file_task_proto_msgTypes[250]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32879,7 +38115,7 @@ func (x *SendMessageToAgentResult_Success) String() string {
 func (*SendMessageToAgentResult_Success) ProtoMessage() {}
 
 func (x *SendMessageToAgentResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[224]
+	mi := &file_task_proto_msgTypes[250]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -32946,7 +38182,7 @@ type SendMessageToAgentResult_Error struct {
 
 func (x *SendMessageToAgentResult_Error) Reset() {
 	*x = SendMessageToAgentResult_Error{}
-	mi := &file_task_proto_msgTypes[225]
+	mi := &file_task_proto_msgTypes[251]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -32958,7 +38194,7 @@ func (x *SendMessageToAgentResult_Error) String() string {
 func (*SendMessageToAgentResult_Error) ProtoMessage() {}
 
 func (x *SendMessageToAgentResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[225]
+	mi := &file_task_proto_msgTypes[251]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33025,7 +38261,7 @@ type AskUserQuestion_Option struct {
 
 func (x *AskUserQuestion_Option) Reset() {
 	*x = AskUserQuestion_Option{}
-	mi := &file_task_proto_msgTypes[226]
+	mi := &file_task_proto_msgTypes[252]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33037,7 +38273,7 @@ func (x *AskUserQuestion_Option) String() string {
 func (*AskUserQuestion_Option) ProtoMessage() {}
 
 func (x *AskUserQuestion_Option) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[226]
+	mi := &file_task_proto_msgTypes[252]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33107,7 +38343,7 @@ type AskUserQuestion_MultipleChoice struct {
 
 func (x *AskUserQuestion_MultipleChoice) Reset() {
 	*x = AskUserQuestion_MultipleChoice{}
-	mi := &file_task_proto_msgTypes[227]
+	mi := &file_task_proto_msgTypes[253]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33119,7 +38355,7 @@ func (x *AskUserQuestion_MultipleChoice) String() string {
 func (*AskUserQuestion_MultipleChoice) ProtoMessage() {}
 
 func (x *AskUserQuestion_MultipleChoice) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[227]
+	mi := &file_task_proto_msgTypes[253]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33261,7 +38497,7 @@ type AskUserQuestion_Question struct {
 
 func (x *AskUserQuestion_Question) Reset() {
 	*x = AskUserQuestion_Question{}
-	mi := &file_task_proto_msgTypes[228]
+	mi := &file_task_proto_msgTypes[254]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33273,7 +38509,7 @@ func (x *AskUserQuestion_Question) String() string {
 func (*AskUserQuestion_Question) ProtoMessage() {}
 
 func (x *AskUserQuestion_Question) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[228]
+	mi := &file_task_proto_msgTypes[254]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33426,7 +38662,7 @@ func (b0 AskUserQuestion_Question_builder) Build() *AskUserQuestion_Question {
 type case_AskUserQuestion_Question_QuestionType protoreflect.FieldNumber
 
 func (x case_AskUserQuestion_Question_QuestionType) String() string {
-	md := file_task_proto_msgTypes[228].Descriptor()
+	md := file_task_proto_msgTypes[254].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -33452,7 +38688,7 @@ type AskUserQuestionResult_Success struct {
 
 func (x *AskUserQuestionResult_Success) Reset() {
 	*x = AskUserQuestionResult_Success{}
-	mi := &file_task_proto_msgTypes[229]
+	mi := &file_task_proto_msgTypes[255]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33464,7 +38700,7 @@ func (x *AskUserQuestionResult_Success) String() string {
 func (*AskUserQuestionResult_Success) ProtoMessage() {}
 
 func (x *AskUserQuestionResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[229]
+	mi := &file_task_proto_msgTypes[255]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33513,7 +38749,7 @@ type AskUserQuestionResult_Error struct {
 
 func (x *AskUserQuestionResult_Error) Reset() {
 	*x = AskUserQuestionResult_Error{}
-	mi := &file_task_proto_msgTypes[230]
+	mi := &file_task_proto_msgTypes[256]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33525,7 +38761,7 @@ func (x *AskUserQuestionResult_Error) String() string {
 func (*AskUserQuestionResult_Error) ProtoMessage() {}
 
 func (x *AskUserQuestionResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[230]
+	mi := &file_task_proto_msgTypes[256]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33593,7 +38829,7 @@ type AskUserQuestionResult_AnswerItem struct {
 
 func (x *AskUserQuestionResult_AnswerItem) Reset() {
 	*x = AskUserQuestionResult_AnswerItem{}
-	mi := &file_task_proto_msgTypes[231]
+	mi := &file_task_proto_msgTypes[257]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33605,7 +38841,7 @@ func (x *AskUserQuestionResult_AnswerItem) String() string {
 func (*AskUserQuestionResult_AnswerItem) ProtoMessage() {}
 
 func (x *AskUserQuestionResult_AnswerItem) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[231]
+	mi := &file_task_proto_msgTypes[257]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33764,7 +39000,7 @@ func (b0 AskUserQuestionResult_AnswerItem_builder) Build() *AskUserQuestionResul
 type case_AskUserQuestionResult_AnswerItem_Answer protoreflect.FieldNumber
 
 func (x case_AskUserQuestionResult_AnswerItem_Answer) String() string {
-	md := file_task_proto_msgTypes[231].Descriptor()
+	md := file_task_proto_msgTypes[257].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -33799,7 +39035,7 @@ type AskUserQuestionResult_AnswerItem_MultipleChoiceAnswer struct {
 
 func (x *AskUserQuestionResult_AnswerItem_MultipleChoiceAnswer) Reset() {
 	*x = AskUserQuestionResult_AnswerItem_MultipleChoiceAnswer{}
-	mi := &file_task_proto_msgTypes[232]
+	mi := &file_task_proto_msgTypes[258]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33811,7 +39047,7 @@ func (x *AskUserQuestionResult_AnswerItem_MultipleChoiceAnswer) String() string 
 func (*AskUserQuestionResult_AnswerItem_MultipleChoiceAnswer) ProtoMessage() {}
 
 func (x *AskUserQuestionResult_AnswerItem_MultipleChoiceAnswer) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[232]
+	mi := &file_task_proto_msgTypes[258]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -33893,7 +39129,7 @@ type UploadFileArtifactResult_Success struct {
 
 func (x *UploadFileArtifactResult_Success) Reset() {
 	*x = UploadFileArtifactResult_Success{}
-	mi := &file_task_proto_msgTypes[233]
+	mi := &file_task_proto_msgTypes[259]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -33905,7 +39141,7 @@ func (x *UploadFileArtifactResult_Success) String() string {
 func (*UploadFileArtifactResult_Success) ProtoMessage() {}
 
 func (x *UploadFileArtifactResult_Success) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[233]
+	mi := &file_task_proto_msgTypes[259]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34032,7 +39268,7 @@ type UploadFileArtifactResult_Error struct {
 
 func (x *UploadFileArtifactResult_Error) Reset() {
 	*x = UploadFileArtifactResult_Error{}
-	mi := &file_task_proto_msgTypes[234]
+	mi := &file_task_proto_msgTypes[260]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34044,7 +39280,7 @@ func (x *UploadFileArtifactResult_Error) String() string {
 func (*UploadFileArtifactResult_Error) ProtoMessage() {}
 
 func (x *UploadFileArtifactResult_Error) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[234]
+	mi := &file_task_proto_msgTypes[260]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34099,6 +39335,482 @@ func (b0 UploadFileArtifactResult_Error_builder) Build() *UploadFileArtifactResu
 	return m0
 }
 
+type RunAgents_GitHubCommitAttribution struct {
+	state                      protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_CoauthorUserUid *string                `protobuf:"bytes,1,opt,name=coauthor_user_uid,json=coauthorUserUid"`
+	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
+	XXX_presence               [1]uint32
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *RunAgents_GitHubCommitAttribution) Reset() {
+	*x = RunAgents_GitHubCommitAttribution{}
+	mi := &file_task_proto_msgTypes[262]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgents_GitHubCommitAttribution) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgents_GitHubCommitAttribution) ProtoMessage() {}
+
+func (x *RunAgents_GitHubCommitAttribution) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[262]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgents_GitHubCommitAttribution) GetCoauthorUserUid() string {
+	if x != nil {
+		if x.xxx_hidden_CoauthorUserUid != nil {
+			return *x.xxx_hidden_CoauthorUserUid
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents_GitHubCommitAttribution) SetCoauthorUserUid(v string) {
+	x.xxx_hidden_CoauthorUserUid = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *RunAgents_GitHubCommitAttribution) HasCoauthorUserUid() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RunAgents_GitHubCommitAttribution) ClearCoauthorUserUid() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_CoauthorUserUid = nil
+}
+
+type RunAgents_GitHubCommitAttribution_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	CoauthorUserUid *string
+}
+
+func (b0 RunAgents_GitHubCommitAttribution_builder) Build() *RunAgents_GitHubCommitAttribution {
+	m0 := &RunAgents_GitHubCommitAttribution{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.CoauthorUserUid != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_CoauthorUserUid = b.CoauthorUserUid
+	}
+	return m0
+}
+
+type RunAgents_AgentRunConfig struct {
+	state                       protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Metadata         map[string]string      `protobuf:"bytes,1,rep,name=metadata" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	xxx_hidden_Name             *string                `protobuf:"bytes,2,opt,name=name"`
+	xxx_hidden_Prompt           *string                `protobuf:"bytes,3,opt,name=prompt"`
+	xxx_hidden_Title            *string                `protobuf:"bytes,4,opt,name=title"`
+	xxx_hidden_AgentIdentityUid *string                `protobuf:"bytes,5,opt,name=agent_identity_uid,json=agentIdentityUid"`
+	xxx_hidden_ModelId          *string                `protobuf:"bytes,6,opt,name=model_id,json=modelId"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
+}
+
+func (x *RunAgents_AgentRunConfig) Reset() {
+	*x = RunAgents_AgentRunConfig{}
+	mi := &file_task_proto_msgTypes[263]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgents_AgentRunConfig) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgents_AgentRunConfig) ProtoMessage() {}
+
+func (x *RunAgents_AgentRunConfig) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[263]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgents_AgentRunConfig) GetMetadata() map[string]string {
+	if x != nil {
+		return x.xxx_hidden_Metadata
+	}
+	return nil
+}
+
+func (x *RunAgents_AgentRunConfig) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents_AgentRunConfig) GetPrompt() string {
+	if x != nil {
+		if x.xxx_hidden_Prompt != nil {
+			return *x.xxx_hidden_Prompt
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents_AgentRunConfig) GetTitle() string {
+	if x != nil {
+		if x.xxx_hidden_Title != nil {
+			return *x.xxx_hidden_Title
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents_AgentRunConfig) GetAgentIdentityUid() string {
+	if x != nil {
+		if x.xxx_hidden_AgentIdentityUid != nil {
+			return *x.xxx_hidden_AgentIdentityUid
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents_AgentRunConfig) GetModelId() string {
+	if x != nil {
+		if x.xxx_hidden_ModelId != nil {
+			return *x.xxx_hidden_ModelId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents_AgentRunConfig) SetMetadata(v map[string]string) {
+	x.xxx_hidden_Metadata = v
+}
+
+func (x *RunAgents_AgentRunConfig) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
+}
+
+func (x *RunAgents_AgentRunConfig) SetPrompt(v string) {
+	x.xxx_hidden_Prompt = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
+}
+
+func (x *RunAgents_AgentRunConfig) SetTitle(v string) {
+	x.xxx_hidden_Title = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
+}
+
+func (x *RunAgents_AgentRunConfig) SetAgentIdentityUid(v string) {
+	x.xxx_hidden_AgentIdentityUid = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 6)
+}
+
+func (x *RunAgents_AgentRunConfig) SetModelId(v string) {
+	x.xxx_hidden_ModelId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 6)
+}
+
+func (x *RunAgents_AgentRunConfig) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *RunAgents_AgentRunConfig) HasPrompt() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *RunAgents_AgentRunConfig) HasTitle() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *RunAgents_AgentRunConfig) HasAgentIdentityUid() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *RunAgents_AgentRunConfig) HasModelId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *RunAgents_AgentRunConfig) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *RunAgents_AgentRunConfig) ClearPrompt() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Prompt = nil
+}
+
+func (x *RunAgents_AgentRunConfig) ClearTitle() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Title = nil
+}
+
+func (x *RunAgents_AgentRunConfig) ClearAgentIdentityUid() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_AgentIdentityUid = nil
+}
+
+func (x *RunAgents_AgentRunConfig) ClearModelId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_ModelId = nil
+}
+
+type RunAgents_AgentRunConfig_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Metadata         map[string]string
+	Name             *string
+	Prompt           *string
+	Title            *string
+	AgentIdentityUid *string
+	ModelId          *string
+}
+
+func (b0 RunAgents_AgentRunConfig_builder) Build() *RunAgents_AgentRunConfig {
+	m0 := &RunAgents_AgentRunConfig{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Metadata = b.Metadata
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.Prompt != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
+		x.xxx_hidden_Prompt = b.Prompt
+	}
+	if b.Title != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
+		x.xxx_hidden_Title = b.Title
+	}
+	if b.AgentIdentityUid != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 6)
+		x.xxx_hidden_AgentIdentityUid = b.AgentIdentityUid
+	}
+	if b.ModelId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 6)
+		x.xxx_hidden_ModelId = b.ModelId
+	}
+	return m0
+}
+
+type RunAgents_Remote struct {
+	state                         protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_EnvironmentId      *string                `protobuf:"bytes,1,opt,name=environment_id,json=environmentId"`
+	xxx_hidden_WorkerHost         *string                `protobuf:"bytes,2,opt,name=worker_host,json=workerHost"`
+	xxx_hidden_ComputerUseEnabled bool                   `protobuf:"varint,3,opt,name=computer_use_enabled,json=computerUseEnabled"`
+	xxx_hidden_RunnerId           *string                `protobuf:"bytes,4,opt,name=runner_id,json=runnerId"`
+	XXX_raceDetectHookData        protoimpl.RaceDetectHookData
+	XXX_presence                  [1]uint32
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
+}
+
+func (x *RunAgents_Remote) Reset() {
+	*x = RunAgents_Remote{}
+	mi := &file_task_proto_msgTypes[264]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgents_Remote) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgents_Remote) ProtoMessage() {}
+
+func (x *RunAgents_Remote) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[264]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgents_Remote) GetEnvironmentId() string {
+	if x != nil {
+		if x.xxx_hidden_EnvironmentId != nil {
+			return *x.xxx_hidden_EnvironmentId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents_Remote) GetWorkerHost() string {
+	if x != nil {
+		if x.xxx_hidden_WorkerHost != nil {
+			return *x.xxx_hidden_WorkerHost
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents_Remote) GetComputerUseEnabled() bool {
+	if x != nil {
+		return x.xxx_hidden_ComputerUseEnabled
+	}
+	return false
+}
+
+func (x *RunAgents_Remote) GetRunnerId() string {
+	if x != nil {
+		if x.xxx_hidden_RunnerId != nil {
+			return *x.xxx_hidden_RunnerId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgents_Remote) SetEnvironmentId(v string) {
+	x.xxx_hidden_EnvironmentId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+}
+
+func (x *RunAgents_Remote) SetWorkerHost(v string) {
+	x.xxx_hidden_WorkerHost = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *RunAgents_Remote) SetComputerUseEnabled(v bool) {
+	x.xxx_hidden_ComputerUseEnabled = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *RunAgents_Remote) SetRunnerId(v string) {
+	x.xxx_hidden_RunnerId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+}
+
+func (x *RunAgents_Remote) HasEnvironmentId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RunAgents_Remote) HasWorkerHost() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *RunAgents_Remote) HasComputerUseEnabled() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *RunAgents_Remote) HasRunnerId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *RunAgents_Remote) ClearEnvironmentId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_EnvironmentId = nil
+}
+
+func (x *RunAgents_Remote) ClearWorkerHost() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_WorkerHost = nil
+}
+
+func (x *RunAgents_Remote) ClearComputerUseEnabled() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_ComputerUseEnabled = false
+}
+
+func (x *RunAgents_Remote) ClearRunnerId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_RunnerId = nil
+}
+
+type RunAgents_Remote_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	EnvironmentId      *string
+	WorkerHost         *string
+	ComputerUseEnabled *bool
+	RunnerId           *string
+}
+
+func (b0 RunAgents_Remote_builder) Build() *RunAgents_Remote {
+	m0 := &RunAgents_Remote{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.EnvironmentId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		x.xxx_hidden_EnvironmentId = b.EnvironmentId
+	}
+	if b.WorkerHost != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_WorkerHost = b.WorkerHost
+	}
+	if b.ComputerUseEnabled != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_ComputerUseEnabled = *b.ComputerUseEnabled
+	}
+	if b.RunnerId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		x.xxx_hidden_RunnerId = b.RunnerId
+	}
+	return m0
+}
+
 type PassiveSuggestionResultType_AgentResponseCompleted struct {
 	state         protoimpl.MessageState `protogen:"opaque.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -34107,7 +39819,7 @@ type PassiveSuggestionResultType_AgentResponseCompleted struct {
 
 func (x *PassiveSuggestionResultType_AgentResponseCompleted) Reset() {
 	*x = PassiveSuggestionResultType_AgentResponseCompleted{}
-	mi := &file_task_proto_msgTypes[235]
+	mi := &file_task_proto_msgTypes[266]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34119,7 +39831,7 @@ func (x *PassiveSuggestionResultType_AgentResponseCompleted) String() string {
 func (*PassiveSuggestionResultType_AgentResponseCompleted) ProtoMessage() {}
 
 func (x *PassiveSuggestionResultType_AgentResponseCompleted) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[235]
+	mi := &file_task_proto_msgTypes[266]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34153,7 +39865,7 @@ type PassiveSuggestionResultType_Prompt struct {
 
 func (x *PassiveSuggestionResultType_Prompt) Reset() {
 	*x = PassiveSuggestionResultType_Prompt{}
-	mi := &file_task_proto_msgTypes[236]
+	mi := &file_task_proto_msgTypes[267]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34165,7 +39877,7 @@ func (x *PassiveSuggestionResultType_Prompt) String() string {
 func (*PassiveSuggestionResultType_Prompt) ProtoMessage() {}
 
 func (x *PassiveSuggestionResultType_Prompt) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[236]
+	mi := &file_task_proto_msgTypes[267]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34233,7 +39945,7 @@ type PassiveSuggestionResultType_CodeDiff struct {
 
 func (x *PassiveSuggestionResultType_CodeDiff) Reset() {
 	*x = PassiveSuggestionResultType_CodeDiff{}
-	mi := &file_task_proto_msgTypes[237]
+	mi := &file_task_proto_msgTypes[268]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34245,7 +39957,7 @@ func (x *PassiveSuggestionResultType_CodeDiff) String() string {
 func (*PassiveSuggestionResultType_CodeDiff) ProtoMessage() {}
 
 func (x *PassiveSuggestionResultType_CodeDiff) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[237]
+	mi := &file_task_proto_msgTypes[268]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34360,7 +40072,7 @@ type PassiveSuggestionResultType_CodeDiff_Diff struct {
 
 func (x *PassiveSuggestionResultType_CodeDiff_Diff) Reset() {
 	*x = PassiveSuggestionResultType_CodeDiff_Diff{}
-	mi := &file_task_proto_msgTypes[238]
+	mi := &file_task_proto_msgTypes[269]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -34372,7 +40084,7 @@ func (x *PassiveSuggestionResultType_CodeDiff_Diff) String() string {
 func (*PassiveSuggestionResultType_CodeDiff_Diff) ProtoMessage() {}
 
 func (x *PassiveSuggestionResultType_CodeDiff_Diff) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[238]
+	mi := &file_task_proto_msgTypes[269]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -34491,13 +40203,2466 @@ func (b0 PassiveSuggestionResultType_CodeDiff_Diff_builder) Build() *PassiveSugg
 	return m0
 }
 
+type StartRecordingResult_Success struct {
+	state                  protoimpl.MessageState                `protogen:"opaque.v1"`
+	xxx_hidden_RecordingId *string                               `protobuf:"bytes,1,opt,name=recording_id,json=recordingId"`
+	xxx_hidden_StartedAt   *timestamppb.Timestamp                `protobuf:"bytes,2,opt,name=started_at,json=startedAt"`
+	xxx_hidden_Settings    *StartRecordingResult_CaptureSettings `protobuf:"bytes,3,opt,name=settings"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *StartRecordingResult_Success) Reset() {
+	*x = StartRecordingResult_Success{}
+	mi := &file_task_proto_msgTypes[270]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartRecordingResult_Success) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartRecordingResult_Success) ProtoMessage() {}
+
+func (x *StartRecordingResult_Success) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[270]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *StartRecordingResult_Success) GetRecordingId() string {
+	if x != nil {
+		if x.xxx_hidden_RecordingId != nil {
+			return *x.xxx_hidden_RecordingId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *StartRecordingResult_Success) GetStartedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.xxx_hidden_StartedAt
+	}
+	return nil
+}
+
+func (x *StartRecordingResult_Success) GetSettings() *StartRecordingResult_CaptureSettings {
+	if x != nil {
+		return x.xxx_hidden_Settings
+	}
+	return nil
+}
+
+func (x *StartRecordingResult_Success) SetRecordingId(v string) {
+	x.xxx_hidden_RecordingId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *StartRecordingResult_Success) SetStartedAt(v *timestamppb.Timestamp) {
+	x.xxx_hidden_StartedAt = v
+}
+
+func (x *StartRecordingResult_Success) SetSettings(v *StartRecordingResult_CaptureSettings) {
+	x.xxx_hidden_Settings = v
+}
+
+func (x *StartRecordingResult_Success) HasRecordingId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *StartRecordingResult_Success) HasStartedAt() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_StartedAt != nil
+}
+
+func (x *StartRecordingResult_Success) HasSettings() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Settings != nil
+}
+
+func (x *StartRecordingResult_Success) ClearRecordingId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_RecordingId = nil
+}
+
+func (x *StartRecordingResult_Success) ClearStartedAt() {
+	x.xxx_hidden_StartedAt = nil
+}
+
+func (x *StartRecordingResult_Success) ClearSettings() {
+	x.xxx_hidden_Settings = nil
+}
+
+type StartRecordingResult_Success_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	RecordingId *string
+	StartedAt   *timestamppb.Timestamp
+	Settings    *StartRecordingResult_CaptureSettings
+}
+
+func (b0 StartRecordingResult_Success_builder) Build() *StartRecordingResult_Success {
+	m0 := &StartRecordingResult_Success{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.RecordingId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_RecordingId = b.RecordingId
+	}
+	x.xxx_hidden_StartedAt = b.StartedAt
+	x.xxx_hidden_Settings = b.Settings
+	return m0
+}
+
+type StartRecordingResult_CaptureSettings struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_WidthPx     int32                  `protobuf:"varint,1,opt,name=width_px,json=widthPx"`
+	xxx_hidden_HeightPx    int32                  `protobuf:"varint,2,opt,name=height_px,json=heightPx"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *StartRecordingResult_CaptureSettings) Reset() {
+	*x = StartRecordingResult_CaptureSettings{}
+	mi := &file_task_proto_msgTypes[271]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartRecordingResult_CaptureSettings) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartRecordingResult_CaptureSettings) ProtoMessage() {}
+
+func (x *StartRecordingResult_CaptureSettings) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[271]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *StartRecordingResult_CaptureSettings) GetWidthPx() int32 {
+	if x != nil {
+		return x.xxx_hidden_WidthPx
+	}
+	return 0
+}
+
+func (x *StartRecordingResult_CaptureSettings) GetHeightPx() int32 {
+	if x != nil {
+		return x.xxx_hidden_HeightPx
+	}
+	return 0
+}
+
+func (x *StartRecordingResult_CaptureSettings) SetWidthPx(v int32) {
+	x.xxx_hidden_WidthPx = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *StartRecordingResult_CaptureSettings) SetHeightPx(v int32) {
+	x.xxx_hidden_HeightPx = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *StartRecordingResult_CaptureSettings) HasWidthPx() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *StartRecordingResult_CaptureSettings) HasHeightPx() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *StartRecordingResult_CaptureSettings) ClearWidthPx() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_WidthPx = 0
+}
+
+func (x *StartRecordingResult_CaptureSettings) ClearHeightPx() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_HeightPx = 0
+}
+
+type StartRecordingResult_CaptureSettings_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	WidthPx  *int32
+	HeightPx *int32
+}
+
+func (b0 StartRecordingResult_CaptureSettings_builder) Build() *StartRecordingResult_CaptureSettings {
+	m0 := &StartRecordingResult_CaptureSettings{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.WidthPx != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_WidthPx = *b.WidthPx
+	}
+	if b.HeightPx != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_HeightPx = *b.HeightPx
+	}
+	return m0
+}
+
+type StartRecordingResult_Error struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Message     *string                `protobuf:"bytes,1,opt,name=message"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *StartRecordingResult_Error) Reset() {
+	*x = StartRecordingResult_Error{}
+	mi := &file_task_proto_msgTypes[272]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartRecordingResult_Error) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartRecordingResult_Error) ProtoMessage() {}
+
+func (x *StartRecordingResult_Error) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[272]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *StartRecordingResult_Error) GetMessage() string {
+	if x != nil {
+		if x.xxx_hidden_Message != nil {
+			return *x.xxx_hidden_Message
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *StartRecordingResult_Error) SetMessage(v string) {
+	x.xxx_hidden_Message = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *StartRecordingResult_Error) HasMessage() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *StartRecordingResult_Error) ClearMessage() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Message = nil
+}
+
+type StartRecordingResult_Error_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Message *string
+}
+
+func (b0 StartRecordingResult_Error_builder) Build() *StartRecordingResult_Error {
+	m0 := &StartRecordingResult_Error{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Message != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Message = b.Message
+	}
+	return m0
+}
+
+type NarrateResult_Success struct {
+	state         protoimpl.MessageState `protogen:"opaque.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NarrateResult_Success) Reset() {
+	*x = NarrateResult_Success{}
+	mi := &file_task_proto_msgTypes[273]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NarrateResult_Success) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NarrateResult_Success) ProtoMessage() {}
+
+func (x *NarrateResult_Success) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[273]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+type NarrateResult_Success_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+}
+
+func (b0 NarrateResult_Success_builder) Build() *NarrateResult_Success {
+	m0 := &NarrateResult_Success{}
+	b, x := &b0, m0
+	_, _ = b, x
+	return m0
+}
+
+type NarrateResult_Error struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Message     *string                `protobuf:"bytes,1,opt,name=message"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *NarrateResult_Error) Reset() {
+	*x = NarrateResult_Error{}
+	mi := &file_task_proto_msgTypes[274]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NarrateResult_Error) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NarrateResult_Error) ProtoMessage() {}
+
+func (x *NarrateResult_Error) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[274]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *NarrateResult_Error) GetMessage() string {
+	if x != nil {
+		if x.xxx_hidden_Message != nil {
+			return *x.xxx_hidden_Message
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *NarrateResult_Error) SetMessage(v string) {
+	x.xxx_hidden_Message = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *NarrateResult_Error) HasMessage() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *NarrateResult_Error) ClearMessage() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Message = nil
+}
+
+type NarrateResult_Error_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Message *string
+}
+
+func (b0 NarrateResult_Error_builder) Build() *NarrateResult_Error {
+	m0 := &NarrateResult_Error{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Message != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Message = b.Message
+	}
+	return m0
+}
+
+type StopRecordingResult_Success struct {
+	state                        protoimpl.MessageState               `protogen:"opaque.v1"`
+	xxx_hidden_ArtifactUid       *string                              `protobuf:"bytes,1,opt,name=artifact_uid,json=artifactUid"`
+	xxx_hidden_Duration          *durationpb.Duration                 `protobuf:"bytes,2,opt,name=duration"`
+	xxx_hidden_WidthPx           int32                                `protobuf:"varint,3,opt,name=width_px,json=widthPx"`
+	xxx_hidden_HeightPx          int32                                `protobuf:"varint,4,opt,name=height_px,json=heightPx"`
+	xxx_hidden_SizeBytes         int64                                `protobuf:"varint,5,opt,name=size_bytes,json=sizeBytes"`
+	xxx_hidden_CompletionStatus  StopRecordingResult_CompletionStatus `protobuf:"varint,6,opt,name=completion_status,json=completionStatus,enum=cognix.multi_agent.v1.StopRecordingResult_CompletionStatus"`
+	xxx_hidden_TerminationReason *string                              `protobuf:"bytes,7,opt,name=termination_reason,json=terminationReason"`
+	XXX_raceDetectHookData       protoimpl.RaceDetectHookData
+	XXX_presence                 [1]uint32
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
+}
+
+func (x *StopRecordingResult_Success) Reset() {
+	*x = StopRecordingResult_Success{}
+	mi := &file_task_proto_msgTypes[275]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StopRecordingResult_Success) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StopRecordingResult_Success) ProtoMessage() {}
+
+func (x *StopRecordingResult_Success) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[275]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *StopRecordingResult_Success) GetArtifactUid() string {
+	if x != nil {
+		if x.xxx_hidden_ArtifactUid != nil {
+			return *x.xxx_hidden_ArtifactUid
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *StopRecordingResult_Success) GetDuration() *durationpb.Duration {
+	if x != nil {
+		return x.xxx_hidden_Duration
+	}
+	return nil
+}
+
+func (x *StopRecordingResult_Success) GetWidthPx() int32 {
+	if x != nil {
+		return x.xxx_hidden_WidthPx
+	}
+	return 0
+}
+
+func (x *StopRecordingResult_Success) GetHeightPx() int32 {
+	if x != nil {
+		return x.xxx_hidden_HeightPx
+	}
+	return 0
+}
+
+func (x *StopRecordingResult_Success) GetSizeBytes() int64 {
+	if x != nil {
+		return x.xxx_hidden_SizeBytes
+	}
+	return 0
+}
+
+func (x *StopRecordingResult_Success) GetCompletionStatus() StopRecordingResult_CompletionStatus {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 5) {
+			return x.xxx_hidden_CompletionStatus
+		}
+	}
+	return StopRecordingResult_COMPLETE
+}
+
+func (x *StopRecordingResult_Success) GetTerminationReason() string {
+	if x != nil {
+		if x.xxx_hidden_TerminationReason != nil {
+			return *x.xxx_hidden_TerminationReason
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *StopRecordingResult_Success) SetArtifactUid(v string) {
+	x.xxx_hidden_ArtifactUid = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+}
+
+func (x *StopRecordingResult_Success) SetDuration(v *durationpb.Duration) {
+	x.xxx_hidden_Duration = v
+}
+
+func (x *StopRecordingResult_Success) SetWidthPx(v int32) {
+	x.xxx_hidden_WidthPx = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 7)
+}
+
+func (x *StopRecordingResult_Success) SetHeightPx(v int32) {
+	x.xxx_hidden_HeightPx = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+}
+
+func (x *StopRecordingResult_Success) SetSizeBytes(v int64) {
+	x.xxx_hidden_SizeBytes = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 7)
+}
+
+func (x *StopRecordingResult_Success) SetCompletionStatus(v StopRecordingResult_CompletionStatus) {
+	x.xxx_hidden_CompletionStatus = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 7)
+}
+
+func (x *StopRecordingResult_Success) SetTerminationReason(v string) {
+	x.xxx_hidden_TerminationReason = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 7)
+}
+
+func (x *StopRecordingResult_Success) HasArtifactUid() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *StopRecordingResult_Success) HasDuration() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Duration != nil
+}
+
+func (x *StopRecordingResult_Success) HasWidthPx() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *StopRecordingResult_Success) HasHeightPx() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *StopRecordingResult_Success) HasSizeBytes() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *StopRecordingResult_Success) HasCompletionStatus() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 5)
+}
+
+func (x *StopRecordingResult_Success) HasTerminationReason() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 6)
+}
+
+func (x *StopRecordingResult_Success) ClearArtifactUid() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_ArtifactUid = nil
+}
+
+func (x *StopRecordingResult_Success) ClearDuration() {
+	x.xxx_hidden_Duration = nil
+}
+
+func (x *StopRecordingResult_Success) ClearWidthPx() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_WidthPx = 0
+}
+
+func (x *StopRecordingResult_Success) ClearHeightPx() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_HeightPx = 0
+}
+
+func (x *StopRecordingResult_Success) ClearSizeBytes() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_SizeBytes = 0
+}
+
+func (x *StopRecordingResult_Success) ClearCompletionStatus() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 5)
+	x.xxx_hidden_CompletionStatus = StopRecordingResult_COMPLETE
+}
+
+func (x *StopRecordingResult_Success) ClearTerminationReason() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 6)
+	x.xxx_hidden_TerminationReason = nil
+}
+
+type StopRecordingResult_Success_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	ArtifactUid       *string
+	Duration          *durationpb.Duration
+	WidthPx           *int32
+	HeightPx          *int32
+	SizeBytes         *int64
+	CompletionStatus  *StopRecordingResult_CompletionStatus
+	TerminationReason *string
+}
+
+func (b0 StopRecordingResult_Success_builder) Build() *StopRecordingResult_Success {
+	m0 := &StopRecordingResult_Success{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.ArtifactUid != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		x.xxx_hidden_ArtifactUid = b.ArtifactUid
+	}
+	x.xxx_hidden_Duration = b.Duration
+	if b.WidthPx != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 7)
+		x.xxx_hidden_WidthPx = *b.WidthPx
+	}
+	if b.HeightPx != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
+		x.xxx_hidden_HeightPx = *b.HeightPx
+	}
+	if b.SizeBytes != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 7)
+		x.xxx_hidden_SizeBytes = *b.SizeBytes
+	}
+	if b.CompletionStatus != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 7)
+		x.xxx_hidden_CompletionStatus = *b.CompletionStatus
+	}
+	if b.TerminationReason != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 7)
+		x.xxx_hidden_TerminationReason = b.TerminationReason
+	}
+	return m0
+}
+
+type StopRecordingResult_Error struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Message     *string                `protobuf:"bytes,1,opt,name=message"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *StopRecordingResult_Error) Reset() {
+	*x = StopRecordingResult_Error{}
+	mi := &file_task_proto_msgTypes[276]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StopRecordingResult_Error) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StopRecordingResult_Error) ProtoMessage() {}
+
+func (x *StopRecordingResult_Error) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[276]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *StopRecordingResult_Error) GetMessage() string {
+	if x != nil {
+		if x.xxx_hidden_Message != nil {
+			return *x.xxx_hidden_Message
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *StopRecordingResult_Error) SetMessage(v string) {
+	x.xxx_hidden_Message = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *StopRecordingResult_Error) HasMessage() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *StopRecordingResult_Error) ClearMessage() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Message = nil
+}
+
+type StopRecordingResult_Error_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Message *string
+}
+
+func (b0 StopRecordingResult_Error_builder) Build() *StopRecordingResult_Error {
+	m0 := &StopRecordingResult_Error{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Message != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Message = b.Message
+	}
+	return m0
+}
+
+type StopRecordingResult_Discarded struct {
+	state         protoimpl.MessageState `protogen:"opaque.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StopRecordingResult_Discarded) Reset() {
+	*x = StopRecordingResult_Discarded{}
+	mi := &file_task_proto_msgTypes[277]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StopRecordingResult_Discarded) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StopRecordingResult_Discarded) ProtoMessage() {}
+
+func (x *StopRecordingResult_Discarded) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[277]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+type StopRecordingResult_Discarded_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+}
+
+func (b0 StopRecordingResult_Discarded_builder) Build() *StopRecordingResult_Discarded {
+	m0 := &StopRecordingResult_Discarded{}
+	b, x := &b0, m0
+	_, _ = b, x
+	return m0
+}
+
+type RunAgentsResult_Launched struct {
+	state                            protoimpl.MessageState                           `protogen:"opaque.v1"`
+	xxx_hidden_Agents                *[]*RunAgentsResult_AgentOutcome                 `protobuf:"bytes,1,rep,name=agents"`
+	xxx_hidden_ResolvedModelId       *string                                          `protobuf:"bytes,2,opt,name=resolved_model_id,json=resolvedModelId"`
+	xxx_hidden_ResolvedHarness       *Harness                                         `protobuf:"bytes,3,opt,name=resolved_harness,json=resolvedHarness"`
+	xxx_hidden_ResolvedExecutionMode isRunAgentsResult_Launched_ResolvedExecutionMode `protobuf_oneof:"resolved_execution_mode"`
+	XXX_raceDetectHookData           protoimpl.RaceDetectHookData
+	XXX_presence                     [1]uint32
+	unknownFields                    protoimpl.UnknownFields
+	sizeCache                        protoimpl.SizeCache
+}
+
+func (x *RunAgentsResult_Launched) Reset() {
+	*x = RunAgentsResult_Launched{}
+	mi := &file_task_proto_msgTypes[278]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgentsResult_Launched) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgentsResult_Launched) ProtoMessage() {}
+
+func (x *RunAgentsResult_Launched) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[278]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgentsResult_Launched) GetAgents() []*RunAgentsResult_AgentOutcome {
+	if x != nil {
+		if x.xxx_hidden_Agents != nil {
+			return *x.xxx_hidden_Agents
+		}
+	}
+	return nil
+}
+
+func (x *RunAgentsResult_Launched) GetResolvedModelId() string {
+	if x != nil {
+		if x.xxx_hidden_ResolvedModelId != nil {
+			return *x.xxx_hidden_ResolvedModelId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_Launched) GetResolvedHarness() *Harness {
+	if x != nil {
+		return x.xxx_hidden_ResolvedHarness
+	}
+	return nil
+}
+
+func (x *RunAgentsResult_Launched) GetLocal() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_ResolvedExecutionMode.(*runAgentsResult_Launched_Local); ok {
+			return x.Local
+		}
+	}
+	return nil
+}
+
+func (x *RunAgentsResult_Launched) GetRemote() *RunAgentsResult_Launched_Remote {
+	if x != nil {
+		if x, ok := x.xxx_hidden_ResolvedExecutionMode.(*runAgentsResult_Launched_Remote_); ok {
+			return x.Remote
+		}
+	}
+	return nil
+}
+
+func (x *RunAgentsResult_Launched) SetAgents(v []*RunAgentsResult_AgentOutcome) {
+	x.xxx_hidden_Agents = &v
+}
+
+func (x *RunAgentsResult_Launched) SetResolvedModelId(v string) {
+	x.xxx_hidden_ResolvedModelId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *RunAgentsResult_Launched) SetResolvedHarness(v *Harness) {
+	x.xxx_hidden_ResolvedHarness = v
+}
+
+func (x *RunAgentsResult_Launched) SetLocal(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_ResolvedExecutionMode = nil
+		return
+	}
+	x.xxx_hidden_ResolvedExecutionMode = &runAgentsResult_Launched_Local{v}
+}
+
+func (x *RunAgentsResult_Launched) SetRemote(v *RunAgentsResult_Launched_Remote) {
+	if v == nil {
+		x.xxx_hidden_ResolvedExecutionMode = nil
+		return
+	}
+	x.xxx_hidden_ResolvedExecutionMode = &runAgentsResult_Launched_Remote_{v}
+}
+
+func (x *RunAgentsResult_Launched) HasResolvedModelId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *RunAgentsResult_Launched) HasResolvedHarness() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ResolvedHarness != nil
+}
+
+func (x *RunAgentsResult_Launched) HasResolvedExecutionMode() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ResolvedExecutionMode != nil
+}
+
+func (x *RunAgentsResult_Launched) HasLocal() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_ResolvedExecutionMode.(*runAgentsResult_Launched_Local)
+	return ok
+}
+
+func (x *RunAgentsResult_Launched) HasRemote() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_ResolvedExecutionMode.(*runAgentsResult_Launched_Remote_)
+	return ok
+}
+
+func (x *RunAgentsResult_Launched) ClearResolvedModelId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_ResolvedModelId = nil
+}
+
+func (x *RunAgentsResult_Launched) ClearResolvedHarness() {
+	x.xxx_hidden_ResolvedHarness = nil
+}
+
+func (x *RunAgentsResult_Launched) ClearResolvedExecutionMode() {
+	x.xxx_hidden_ResolvedExecutionMode = nil
+}
+
+func (x *RunAgentsResult_Launched) ClearLocal() {
+	if _, ok := x.xxx_hidden_ResolvedExecutionMode.(*runAgentsResult_Launched_Local); ok {
+		x.xxx_hidden_ResolvedExecutionMode = nil
+	}
+}
+
+func (x *RunAgentsResult_Launched) ClearRemote() {
+	if _, ok := x.xxx_hidden_ResolvedExecutionMode.(*runAgentsResult_Launched_Remote_); ok {
+		x.xxx_hidden_ResolvedExecutionMode = nil
+	}
+}
+
+const RunAgentsResult_Launched_ResolvedExecutionMode_not_set_case case_RunAgentsResult_Launched_ResolvedExecutionMode = 0
+const RunAgentsResult_Launched_Local_case case_RunAgentsResult_Launched_ResolvedExecutionMode = 4
+const RunAgentsResult_Launched_Remote_case case_RunAgentsResult_Launched_ResolvedExecutionMode = 5
+
+func (x *RunAgentsResult_Launched) WhichResolvedExecutionMode() case_RunAgentsResult_Launched_ResolvedExecutionMode {
+	if x == nil {
+		return RunAgentsResult_Launched_ResolvedExecutionMode_not_set_case
+	}
+	switch x.xxx_hidden_ResolvedExecutionMode.(type) {
+	case *runAgentsResult_Launched_Local:
+		return RunAgentsResult_Launched_Local_case
+	case *runAgentsResult_Launched_Remote_:
+		return RunAgentsResult_Launched_Remote_case
+	default:
+		return RunAgentsResult_Launched_ResolvedExecutionMode_not_set_case
+	}
+}
+
+type RunAgentsResult_Launched_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Agents          []*RunAgentsResult_AgentOutcome
+	ResolvedModelId *string
+	ResolvedHarness *Harness
+	// Fields of oneof xxx_hidden_ResolvedExecutionMode:
+	Local  *emptypb.Empty
+	Remote *RunAgentsResult_Launched_Remote
+	// -- end of xxx_hidden_ResolvedExecutionMode
+}
+
+func (b0 RunAgentsResult_Launched_builder) Build() *RunAgentsResult_Launched {
+	m0 := &RunAgentsResult_Launched{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Agents = &b.Agents
+	if b.ResolvedModelId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_ResolvedModelId = b.ResolvedModelId
+	}
+	x.xxx_hidden_ResolvedHarness = b.ResolvedHarness
+	if b.Local != nil {
+		x.xxx_hidden_ResolvedExecutionMode = &runAgentsResult_Launched_Local{b.Local}
+	}
+	if b.Remote != nil {
+		x.xxx_hidden_ResolvedExecutionMode = &runAgentsResult_Launched_Remote_{b.Remote}
+	}
+	return m0
+}
+
+type case_RunAgentsResult_Launched_ResolvedExecutionMode protoreflect.FieldNumber
+
+func (x case_RunAgentsResult_Launched_ResolvedExecutionMode) String() string {
+	md := file_task_proto_msgTypes[278].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isRunAgentsResult_Launched_ResolvedExecutionMode interface {
+	isRunAgentsResult_Launched_ResolvedExecutionMode()
+}
+
+type runAgentsResult_Launched_Local struct {
+	Local *emptypb.Empty `protobuf:"bytes,4,opt,name=local,oneof"`
+}
+
+type runAgentsResult_Launched_Remote_ struct {
+	Remote *RunAgentsResult_Launched_Remote `protobuf:"bytes,5,opt,name=remote,oneof"`
+}
+
+func (*runAgentsResult_Launched_Local) isRunAgentsResult_Launched_ResolvedExecutionMode() {}
+
+func (*runAgentsResult_Launched_Remote_) isRunAgentsResult_Launched_ResolvedExecutionMode() {}
+
+type RunAgentsResult_Denied struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Reason      *string                `protobuf:"bytes,1,opt,name=reason"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *RunAgentsResult_Denied) Reset() {
+	*x = RunAgentsResult_Denied{}
+	mi := &file_task_proto_msgTypes[279]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgentsResult_Denied) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgentsResult_Denied) ProtoMessage() {}
+
+func (x *RunAgentsResult_Denied) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[279]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgentsResult_Denied) GetReason() string {
+	if x != nil {
+		if x.xxx_hidden_Reason != nil {
+			return *x.xxx_hidden_Reason
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_Denied) SetReason(v string) {
+	x.xxx_hidden_Reason = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *RunAgentsResult_Denied) HasReason() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RunAgentsResult_Denied) ClearReason() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Reason = nil
+}
+
+type RunAgentsResult_Denied_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Reason *string
+}
+
+func (b0 RunAgentsResult_Denied_builder) Build() *RunAgentsResult_Denied {
+	m0 := &RunAgentsResult_Denied{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Reason != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Reason = b.Reason
+	}
+	return m0
+}
+
+type RunAgentsResult_Failure struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Error       *string                `protobuf:"bytes,1,opt,name=error"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *RunAgentsResult_Failure) Reset() {
+	*x = RunAgentsResult_Failure{}
+	mi := &file_task_proto_msgTypes[280]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgentsResult_Failure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgentsResult_Failure) ProtoMessage() {}
+
+func (x *RunAgentsResult_Failure) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[280]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgentsResult_Failure) GetError() string {
+	if x != nil {
+		if x.xxx_hidden_Error != nil {
+			return *x.xxx_hidden_Error
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_Failure) SetError(v string) {
+	x.xxx_hidden_Error = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *RunAgentsResult_Failure) HasError() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RunAgentsResult_Failure) ClearError() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Error = nil
+}
+
+type RunAgentsResult_Failure_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Error *string
+}
+
+func (b0 RunAgentsResult_Failure_builder) Build() *RunAgentsResult_Failure {
+	m0 := &RunAgentsResult_Failure{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Error != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Error = b.Error
+	}
+	return m0
+}
+
+type RunAgentsResult_AgentOutcome struct {
+	state                    protoimpl.MessageState                      `protogen:"opaque.v1"`
+	xxx_hidden_Name          *string                                     `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Result        isRunAgentsResult_AgentOutcome_Result       `protobuf_oneof:"result"`
+	xxx_hidden_ModelId       *string                                     `protobuf:"bytes,4,opt,name=model_id,json=modelId"`
+	xxx_hidden_Harness       *Harness                                    `protobuf:"bytes,5,opt,name=harness"`
+	xxx_hidden_ExecutionMode *RunAgentsResult_AgentOutcome_ExecutionMode `protobuf:"bytes,6,opt,name=execution_mode,json=executionMode"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *RunAgentsResult_AgentOutcome) Reset() {
+	*x = RunAgentsResult_AgentOutcome{}
+	mi := &file_task_proto_msgTypes[281]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgentsResult_AgentOutcome) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgentsResult_AgentOutcome) ProtoMessage() {}
+
+func (x *RunAgentsResult_AgentOutcome) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[281]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgentsResult_AgentOutcome) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_AgentOutcome) GetLaunched() *RunAgentsResult_LaunchedAgent {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*runAgentsResult_AgentOutcome_Launched); ok {
+			return x.Launched
+		}
+	}
+	return nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) GetFailed() *RunAgentsResult_FailedAgent {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*runAgentsResult_AgentOutcome_Failed); ok {
+			return x.Failed
+		}
+	}
+	return nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) GetModelId() string {
+	if x != nil {
+		if x.xxx_hidden_ModelId != nil {
+			return *x.xxx_hidden_ModelId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_AgentOutcome) GetHarness() *Harness {
+	if x != nil {
+		return x.xxx_hidden_Harness
+	}
+	return nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) GetExecutionMode() *RunAgentsResult_AgentOutcome_ExecutionMode {
+	if x != nil {
+		return x.xxx_hidden_ExecutionMode
+	}
+	return nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
+}
+
+func (x *RunAgentsResult_AgentOutcome) SetLaunched(v *RunAgentsResult_LaunchedAgent) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &runAgentsResult_AgentOutcome_Launched{v}
+}
+
+func (x *RunAgentsResult_AgentOutcome) SetFailed(v *RunAgentsResult_FailedAgent) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &runAgentsResult_AgentOutcome_Failed{v}
+}
+
+func (x *RunAgentsResult_AgentOutcome) SetModelId(v string) {
+	x.xxx_hidden_ModelId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *RunAgentsResult_AgentOutcome) SetHarness(v *Harness) {
+	x.xxx_hidden_Harness = v
+}
+
+func (x *RunAgentsResult_AgentOutcome) SetExecutionMode(v *RunAgentsResult_AgentOutcome_ExecutionMode) {
+	x.xxx_hidden_ExecutionMode = v
+}
+
+func (x *RunAgentsResult_AgentOutcome) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RunAgentsResult_AgentOutcome) HasResult() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Result != nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) HasLaunched() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*runAgentsResult_AgentOutcome_Launched)
+	return ok
+}
+
+func (x *RunAgentsResult_AgentOutcome) HasFailed() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*runAgentsResult_AgentOutcome_Failed)
+	return ok
+}
+
+func (x *RunAgentsResult_AgentOutcome) HasModelId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *RunAgentsResult_AgentOutcome) HasHarness() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Harness != nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) HasExecutionMode() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ExecutionMode != nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) ClearResult() {
+	x.xxx_hidden_Result = nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) ClearLaunched() {
+	if _, ok := x.xxx_hidden_Result.(*runAgentsResult_AgentOutcome_Launched); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *RunAgentsResult_AgentOutcome) ClearFailed() {
+	if _, ok := x.xxx_hidden_Result.(*runAgentsResult_AgentOutcome_Failed); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
+func (x *RunAgentsResult_AgentOutcome) ClearModelId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_ModelId = nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) ClearHarness() {
+	x.xxx_hidden_Harness = nil
+}
+
+func (x *RunAgentsResult_AgentOutcome) ClearExecutionMode() {
+	x.xxx_hidden_ExecutionMode = nil
+}
+
+const RunAgentsResult_AgentOutcome_Result_not_set_case case_RunAgentsResult_AgentOutcome_Result = 0
+const RunAgentsResult_AgentOutcome_Launched_case case_RunAgentsResult_AgentOutcome_Result = 2
+const RunAgentsResult_AgentOutcome_Failed_case case_RunAgentsResult_AgentOutcome_Result = 3
+
+func (x *RunAgentsResult_AgentOutcome) WhichResult() case_RunAgentsResult_AgentOutcome_Result {
+	if x == nil {
+		return RunAgentsResult_AgentOutcome_Result_not_set_case
+	}
+	switch x.xxx_hidden_Result.(type) {
+	case *runAgentsResult_AgentOutcome_Launched:
+		return RunAgentsResult_AgentOutcome_Launched_case
+	case *runAgentsResult_AgentOutcome_Failed:
+		return RunAgentsResult_AgentOutcome_Failed_case
+	default:
+		return RunAgentsResult_AgentOutcome_Result_not_set_case
+	}
+}
+
+type RunAgentsResult_AgentOutcome_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Name *string
+	// Fields of oneof xxx_hidden_Result:
+	Launched *RunAgentsResult_LaunchedAgent
+	Failed   *RunAgentsResult_FailedAgent
+	// -- end of xxx_hidden_Result
+	ModelId       *string
+	Harness       *Harness
+	ExecutionMode *RunAgentsResult_AgentOutcome_ExecutionMode
+}
+
+func (b0 RunAgentsResult_AgentOutcome_builder) Build() *RunAgentsResult_AgentOutcome {
+	m0 := &RunAgentsResult_AgentOutcome{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.Launched != nil {
+		x.xxx_hidden_Result = &runAgentsResult_AgentOutcome_Launched{b.Launched}
+	}
+	if b.Failed != nil {
+		x.xxx_hidden_Result = &runAgentsResult_AgentOutcome_Failed{b.Failed}
+	}
+	if b.ModelId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		x.xxx_hidden_ModelId = b.ModelId
+	}
+	x.xxx_hidden_Harness = b.Harness
+	x.xxx_hidden_ExecutionMode = b.ExecutionMode
+	return m0
+}
+
+type case_RunAgentsResult_AgentOutcome_Result protoreflect.FieldNumber
+
+func (x case_RunAgentsResult_AgentOutcome_Result) String() string {
+	md := file_task_proto_msgTypes[281].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isRunAgentsResult_AgentOutcome_Result interface {
+	isRunAgentsResult_AgentOutcome_Result()
+}
+
+type runAgentsResult_AgentOutcome_Launched struct {
+	Launched *RunAgentsResult_LaunchedAgent `protobuf:"bytes,2,opt,name=launched,oneof"`
+}
+
+type runAgentsResult_AgentOutcome_Failed struct {
+	Failed *RunAgentsResult_FailedAgent `protobuf:"bytes,3,opt,name=failed,oneof"`
+}
+
+func (*runAgentsResult_AgentOutcome_Launched) isRunAgentsResult_AgentOutcome_Result() {}
+
+func (*runAgentsResult_AgentOutcome_Failed) isRunAgentsResult_AgentOutcome_Result() {}
+
+type RunAgentsResult_LaunchedAgent struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_AgentId     *string                `protobuf:"bytes,1,opt,name=agent_id,json=agentId"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *RunAgentsResult_LaunchedAgent) Reset() {
+	*x = RunAgentsResult_LaunchedAgent{}
+	mi := &file_task_proto_msgTypes[282]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgentsResult_LaunchedAgent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgentsResult_LaunchedAgent) ProtoMessage() {}
+
+func (x *RunAgentsResult_LaunchedAgent) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[282]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgentsResult_LaunchedAgent) GetAgentId() string {
+	if x != nil {
+		if x.xxx_hidden_AgentId != nil {
+			return *x.xxx_hidden_AgentId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_LaunchedAgent) SetAgentId(v string) {
+	x.xxx_hidden_AgentId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *RunAgentsResult_LaunchedAgent) HasAgentId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RunAgentsResult_LaunchedAgent) ClearAgentId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_AgentId = nil
+}
+
+type RunAgentsResult_LaunchedAgent_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	AgentId *string
+}
+
+func (b0 RunAgentsResult_LaunchedAgent_builder) Build() *RunAgentsResult_LaunchedAgent {
+	m0 := &RunAgentsResult_LaunchedAgent{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.AgentId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_AgentId = b.AgentId
+	}
+	return m0
+}
+
+type RunAgentsResult_FailedAgent struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Error       *string                `protobuf:"bytes,1,opt,name=error"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *RunAgentsResult_FailedAgent) Reset() {
+	*x = RunAgentsResult_FailedAgent{}
+	mi := &file_task_proto_msgTypes[283]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgentsResult_FailedAgent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgentsResult_FailedAgent) ProtoMessage() {}
+
+func (x *RunAgentsResult_FailedAgent) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[283]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgentsResult_FailedAgent) GetError() string {
+	if x != nil {
+		if x.xxx_hidden_Error != nil {
+			return *x.xxx_hidden_Error
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_FailedAgent) SetError(v string) {
+	x.xxx_hidden_Error = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *RunAgentsResult_FailedAgent) HasError() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RunAgentsResult_FailedAgent) ClearError() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Error = nil
+}
+
+type RunAgentsResult_FailedAgent_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Error *string
+}
+
+func (b0 RunAgentsResult_FailedAgent_builder) Build() *RunAgentsResult_FailedAgent {
+	m0 := &RunAgentsResult_FailedAgent{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Error != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Error = b.Error
+	}
+	return m0
+}
+
+type RunAgentsResult_Launched_Remote struct {
+	state                         protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_EnvironmentId      *string                `protobuf:"bytes,1,opt,name=environment_id,json=environmentId"`
+	xxx_hidden_WorkerHost         *string                `protobuf:"bytes,2,opt,name=worker_host,json=workerHost"`
+	xxx_hidden_ComputerUseEnabled bool                   `protobuf:"varint,3,opt,name=computer_use_enabled,json=computerUseEnabled"`
+	xxx_hidden_RunnerId           *string                `protobuf:"bytes,4,opt,name=runner_id,json=runnerId"`
+	XXX_raceDetectHookData        protoimpl.RaceDetectHookData
+	XXX_presence                  [1]uint32
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
+}
+
+func (x *RunAgentsResult_Launched_Remote) Reset() {
+	*x = RunAgentsResult_Launched_Remote{}
+	mi := &file_task_proto_msgTypes[284]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgentsResult_Launched_Remote) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgentsResult_Launched_Remote) ProtoMessage() {}
+
+func (x *RunAgentsResult_Launched_Remote) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[284]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgentsResult_Launched_Remote) GetEnvironmentId() string {
+	if x != nil {
+		if x.xxx_hidden_EnvironmentId != nil {
+			return *x.xxx_hidden_EnvironmentId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_Launched_Remote) GetWorkerHost() string {
+	if x != nil {
+		if x.xxx_hidden_WorkerHost != nil {
+			return *x.xxx_hidden_WorkerHost
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_Launched_Remote) GetComputerUseEnabled() bool {
+	if x != nil {
+		return x.xxx_hidden_ComputerUseEnabled
+	}
+	return false
+}
+
+func (x *RunAgentsResult_Launched_Remote) GetRunnerId() string {
+	if x != nil {
+		if x.xxx_hidden_RunnerId != nil {
+			return *x.xxx_hidden_RunnerId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_Launched_Remote) SetEnvironmentId(v string) {
+	x.xxx_hidden_EnvironmentId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+}
+
+func (x *RunAgentsResult_Launched_Remote) SetWorkerHost(v string) {
+	x.xxx_hidden_WorkerHost = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *RunAgentsResult_Launched_Remote) SetComputerUseEnabled(v bool) {
+	x.xxx_hidden_ComputerUseEnabled = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *RunAgentsResult_Launched_Remote) SetRunnerId(v string) {
+	x.xxx_hidden_RunnerId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+}
+
+func (x *RunAgentsResult_Launched_Remote) HasEnvironmentId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RunAgentsResult_Launched_Remote) HasWorkerHost() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *RunAgentsResult_Launched_Remote) HasComputerUseEnabled() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *RunAgentsResult_Launched_Remote) HasRunnerId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *RunAgentsResult_Launched_Remote) ClearEnvironmentId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_EnvironmentId = nil
+}
+
+func (x *RunAgentsResult_Launched_Remote) ClearWorkerHost() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_WorkerHost = nil
+}
+
+func (x *RunAgentsResult_Launched_Remote) ClearComputerUseEnabled() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_ComputerUseEnabled = false
+}
+
+func (x *RunAgentsResult_Launched_Remote) ClearRunnerId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_RunnerId = nil
+}
+
+type RunAgentsResult_Launched_Remote_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	EnvironmentId      *string
+	WorkerHost         *string
+	ComputerUseEnabled *bool
+	RunnerId           *string
+}
+
+func (b0 RunAgentsResult_Launched_Remote_builder) Build() *RunAgentsResult_Launched_Remote {
+	m0 := &RunAgentsResult_Launched_Remote{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.EnvironmentId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		x.xxx_hidden_EnvironmentId = b.EnvironmentId
+	}
+	if b.WorkerHost != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_WorkerHost = b.WorkerHost
+	}
+	if b.ComputerUseEnabled != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_ComputerUseEnabled = *b.ComputerUseEnabled
+	}
+	if b.RunnerId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		x.xxx_hidden_RunnerId = b.RunnerId
+	}
+	return m0
+}
+
+type RunAgentsResult_AgentOutcome_ExecutionMode struct {
+	state           protoimpl.MessageState                            `protogen:"opaque.v1"`
+	xxx_hidden_Mode isRunAgentsResult_AgentOutcome_ExecutionMode_Mode `protobuf_oneof:"mode"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) Reset() {
+	*x = RunAgentsResult_AgentOutcome_ExecutionMode{}
+	mi := &file_task_proto_msgTypes[285]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgentsResult_AgentOutcome_ExecutionMode) ProtoMessage() {}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[285]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) GetLocal() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Mode.(*runAgentsResult_AgentOutcome_ExecutionMode_Local); ok {
+			return x.Local
+		}
+	}
+	return nil
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) GetRemote() *RunAgentsResult_AgentOutcome_ExecutionMode_Remote {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Mode.(*runAgentsResult_AgentOutcome_ExecutionMode_Remote_); ok {
+			return x.Remote
+		}
+	}
+	return nil
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) SetLocal(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Mode = nil
+		return
+	}
+	x.xxx_hidden_Mode = &runAgentsResult_AgentOutcome_ExecutionMode_Local{v}
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) SetRemote(v *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) {
+	if v == nil {
+		x.xxx_hidden_Mode = nil
+		return
+	}
+	x.xxx_hidden_Mode = &runAgentsResult_AgentOutcome_ExecutionMode_Remote_{v}
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) HasMode() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Mode != nil
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) HasLocal() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Mode.(*runAgentsResult_AgentOutcome_ExecutionMode_Local)
+	return ok
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) HasRemote() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Mode.(*runAgentsResult_AgentOutcome_ExecutionMode_Remote_)
+	return ok
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) ClearMode() {
+	x.xxx_hidden_Mode = nil
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) ClearLocal() {
+	if _, ok := x.xxx_hidden_Mode.(*runAgentsResult_AgentOutcome_ExecutionMode_Local); ok {
+		x.xxx_hidden_Mode = nil
+	}
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) ClearRemote() {
+	if _, ok := x.xxx_hidden_Mode.(*runAgentsResult_AgentOutcome_ExecutionMode_Remote_); ok {
+		x.xxx_hidden_Mode = nil
+	}
+}
+
+const RunAgentsResult_AgentOutcome_ExecutionMode_Mode_not_set_case case_RunAgentsResult_AgentOutcome_ExecutionMode_Mode = 0
+const RunAgentsResult_AgentOutcome_ExecutionMode_Local_case case_RunAgentsResult_AgentOutcome_ExecutionMode_Mode = 1
+const RunAgentsResult_AgentOutcome_ExecutionMode_Remote_case case_RunAgentsResult_AgentOutcome_ExecutionMode_Mode = 2
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode) WhichMode() case_RunAgentsResult_AgentOutcome_ExecutionMode_Mode {
+	if x == nil {
+		return RunAgentsResult_AgentOutcome_ExecutionMode_Mode_not_set_case
+	}
+	switch x.xxx_hidden_Mode.(type) {
+	case *runAgentsResult_AgentOutcome_ExecutionMode_Local:
+		return RunAgentsResult_AgentOutcome_ExecutionMode_Local_case
+	case *runAgentsResult_AgentOutcome_ExecutionMode_Remote_:
+		return RunAgentsResult_AgentOutcome_ExecutionMode_Remote_case
+	default:
+		return RunAgentsResult_AgentOutcome_ExecutionMode_Mode_not_set_case
+	}
+}
+
+type RunAgentsResult_AgentOutcome_ExecutionMode_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Fields of oneof xxx_hidden_Mode:
+	Local  *emptypb.Empty
+	Remote *RunAgentsResult_AgentOutcome_ExecutionMode_Remote
+	// -- end of xxx_hidden_Mode
+}
+
+func (b0 RunAgentsResult_AgentOutcome_ExecutionMode_builder) Build() *RunAgentsResult_AgentOutcome_ExecutionMode {
+	m0 := &RunAgentsResult_AgentOutcome_ExecutionMode{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Local != nil {
+		x.xxx_hidden_Mode = &runAgentsResult_AgentOutcome_ExecutionMode_Local{b.Local}
+	}
+	if b.Remote != nil {
+		x.xxx_hidden_Mode = &runAgentsResult_AgentOutcome_ExecutionMode_Remote_{b.Remote}
+	}
+	return m0
+}
+
+type case_RunAgentsResult_AgentOutcome_ExecutionMode_Mode protoreflect.FieldNumber
+
+func (x case_RunAgentsResult_AgentOutcome_ExecutionMode_Mode) String() string {
+	md := file_task_proto_msgTypes[285].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isRunAgentsResult_AgentOutcome_ExecutionMode_Mode interface {
+	isRunAgentsResult_AgentOutcome_ExecutionMode_Mode()
+}
+
+type runAgentsResult_AgentOutcome_ExecutionMode_Local struct {
+	Local *emptypb.Empty `protobuf:"bytes,1,opt,name=local,oneof"`
+}
+
+type runAgentsResult_AgentOutcome_ExecutionMode_Remote_ struct {
+	Remote *RunAgentsResult_AgentOutcome_ExecutionMode_Remote `protobuf:"bytes,2,opt,name=remote,oneof"`
+}
+
+func (*runAgentsResult_AgentOutcome_ExecutionMode_Local) isRunAgentsResult_AgentOutcome_ExecutionMode_Mode() {
+}
+
+func (*runAgentsResult_AgentOutcome_ExecutionMode_Remote_) isRunAgentsResult_AgentOutcome_ExecutionMode_Mode() {
+}
+
+type RunAgentsResult_AgentOutcome_ExecutionMode_Remote struct {
+	state                         protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_EnvironmentId      *string                `protobuf:"bytes,1,opt,name=environment_id,json=environmentId"`
+	xxx_hidden_WorkerHost         *string                `protobuf:"bytes,2,opt,name=worker_host,json=workerHost"`
+	xxx_hidden_ComputerUseEnabled bool                   `protobuf:"varint,3,opt,name=computer_use_enabled,json=computerUseEnabled"`
+	xxx_hidden_RunnerId           *string                `protobuf:"bytes,4,opt,name=runner_id,json=runnerId"`
+	XXX_raceDetectHookData        protoimpl.RaceDetectHookData
+	XXX_presence                  [1]uint32
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) Reset() {
+	*x = RunAgentsResult_AgentOutcome_ExecutionMode_Remote{}
+	mi := &file_task_proto_msgTypes[286]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunAgentsResult_AgentOutcome_ExecutionMode_Remote) ProtoMessage() {}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[286]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) GetEnvironmentId() string {
+	if x != nil {
+		if x.xxx_hidden_EnvironmentId != nil {
+			return *x.xxx_hidden_EnvironmentId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) GetWorkerHost() string {
+	if x != nil {
+		if x.xxx_hidden_WorkerHost != nil {
+			return *x.xxx_hidden_WorkerHost
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) GetComputerUseEnabled() bool {
+	if x != nil {
+		return x.xxx_hidden_ComputerUseEnabled
+	}
+	return false
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) GetRunnerId() string {
+	if x != nil {
+		if x.xxx_hidden_RunnerId != nil {
+			return *x.xxx_hidden_RunnerId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) SetEnvironmentId(v string) {
+	x.xxx_hidden_EnvironmentId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) SetWorkerHost(v string) {
+	x.xxx_hidden_WorkerHost = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) SetComputerUseEnabled(v bool) {
+	x.xxx_hidden_ComputerUseEnabled = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) SetRunnerId(v string) {
+	x.xxx_hidden_RunnerId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) HasEnvironmentId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) HasWorkerHost() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) HasComputerUseEnabled() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) HasRunnerId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) ClearEnvironmentId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_EnvironmentId = nil
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) ClearWorkerHost() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_WorkerHost = nil
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) ClearComputerUseEnabled() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_ComputerUseEnabled = false
+}
+
+func (x *RunAgentsResult_AgentOutcome_ExecutionMode_Remote) ClearRunnerId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_RunnerId = nil
+}
+
+type RunAgentsResult_AgentOutcome_ExecutionMode_Remote_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	EnvironmentId      *string
+	WorkerHost         *string
+	ComputerUseEnabled *bool
+	RunnerId           *string
+}
+
+func (b0 RunAgentsResult_AgentOutcome_ExecutionMode_Remote_builder) Build() *RunAgentsResult_AgentOutcome_ExecutionMode_Remote {
+	m0 := &RunAgentsResult_AgentOutcome_ExecutionMode_Remote{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.EnvironmentId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		x.xxx_hidden_EnvironmentId = b.EnvironmentId
+	}
+	if b.WorkerHost != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_WorkerHost = b.WorkerHost
+	}
+	if b.ComputerUseEnabled != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_ComputerUseEnabled = *b.ComputerUseEnabled
+	}
+	if b.RunnerId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		x.xxx_hidden_RunnerId = b.RunnerId
+	}
+	return m0
+}
+
+type OrchestrationConfig_Local struct {
+	state         protoimpl.MessageState `protogen:"opaque.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrchestrationConfig_Local) Reset() {
+	*x = OrchestrationConfig_Local{}
+	mi := &file_task_proto_msgTypes[287]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrchestrationConfig_Local) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrchestrationConfig_Local) ProtoMessage() {}
+
+func (x *OrchestrationConfig_Local) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[287]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+type OrchestrationConfig_Local_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+}
+
+func (b0 OrchestrationConfig_Local_builder) Build() *OrchestrationConfig_Local {
+	m0 := &OrchestrationConfig_Local{}
+	b, x := &b0, m0
+	_, _ = b, x
+	return m0
+}
+
+type OrchestrationConfig_Remote struct {
+	state                    protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_EnvironmentId *string                `protobuf:"bytes,1,opt,name=environment_id,json=environmentId"`
+	xxx_hidden_WorkerHost    *string                `protobuf:"bytes,2,opt,name=worker_host,json=workerHost"`
+	xxx_hidden_RunnerId      *string                `protobuf:"bytes,3,opt,name=runner_id,json=runnerId"`
+	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
+	XXX_presence             [1]uint32
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *OrchestrationConfig_Remote) Reset() {
+	*x = OrchestrationConfig_Remote{}
+	mi := &file_task_proto_msgTypes[288]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrchestrationConfig_Remote) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrchestrationConfig_Remote) ProtoMessage() {}
+
+func (x *OrchestrationConfig_Remote) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[288]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *OrchestrationConfig_Remote) GetEnvironmentId() string {
+	if x != nil {
+		if x.xxx_hidden_EnvironmentId != nil {
+			return *x.xxx_hidden_EnvironmentId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *OrchestrationConfig_Remote) GetWorkerHost() string {
+	if x != nil {
+		if x.xxx_hidden_WorkerHost != nil {
+			return *x.xxx_hidden_WorkerHost
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *OrchestrationConfig_Remote) GetRunnerId() string {
+	if x != nil {
+		if x.xxx_hidden_RunnerId != nil {
+			return *x.xxx_hidden_RunnerId
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *OrchestrationConfig_Remote) SetEnvironmentId(v string) {
+	x.xxx_hidden_EnvironmentId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *OrchestrationConfig_Remote) SetWorkerHost(v string) {
+	x.xxx_hidden_WorkerHost = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *OrchestrationConfig_Remote) SetRunnerId(v string) {
+	x.xxx_hidden_RunnerId = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *OrchestrationConfig_Remote) HasEnvironmentId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *OrchestrationConfig_Remote) HasWorkerHost() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *OrchestrationConfig_Remote) HasRunnerId() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *OrchestrationConfig_Remote) ClearEnvironmentId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_EnvironmentId = nil
+}
+
+func (x *OrchestrationConfig_Remote) ClearWorkerHost() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_WorkerHost = nil
+}
+
+func (x *OrchestrationConfig_Remote) ClearRunnerId() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_RunnerId = nil
+}
+
+type OrchestrationConfig_Remote_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	EnvironmentId *string
+	WorkerHost    *string
+	RunnerId      *string
+}
+
+func (b0 OrchestrationConfig_Remote_builder) Build() *OrchestrationConfig_Remote {
+	m0 := &OrchestrationConfig_Remote{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.EnvironmentId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_EnvironmentId = b.EnvironmentId
+	}
+	if b.WorkerHost != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_WorkerHost = b.WorkerHost
+	}
+	if b.RunnerId != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_RunnerId = b.RunnerId
+	}
+	return m0
+}
+
+type OrchestrationStatus_Approved struct {
+	state         protoimpl.MessageState `protogen:"opaque.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrchestrationStatus_Approved) Reset() {
+	*x = OrchestrationStatus_Approved{}
+	mi := &file_task_proto_msgTypes[289]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrchestrationStatus_Approved) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrchestrationStatus_Approved) ProtoMessage() {}
+
+func (x *OrchestrationStatus_Approved) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[289]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+type OrchestrationStatus_Approved_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+}
+
+func (b0 OrchestrationStatus_Approved_builder) Build() *OrchestrationStatus_Approved {
+	m0 := &OrchestrationStatus_Approved{}
+	b, x := &b0, m0
+	_, _ = b, x
+	return m0
+}
+
+type OrchestrationStatus_Disapproved struct {
+	state         protoimpl.MessageState `protogen:"opaque.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrchestrationStatus_Disapproved) Reset() {
+	*x = OrchestrationStatus_Disapproved{}
+	mi := &file_task_proto_msgTypes[290]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrchestrationStatus_Disapproved) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrchestrationStatus_Disapproved) ProtoMessage() {}
+
+func (x *OrchestrationStatus_Disapproved) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[290]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+type OrchestrationStatus_Disapproved_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+}
+
+func (b0 OrchestrationStatus_Disapproved_builder) Build() *OrchestrationStatus_Disapproved {
+	m0 := &OrchestrationStatus_Disapproved{}
+	b, x := &b0, m0
+	_, _ = b, x
+	return m0
+}
+
 var File_task_proto protoreflect.FileDescriptor
 
 const file_task_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
 	"task.proto\x12\x15cognix.multi_agent.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a!google/protobuf/go_features.proto\x1a google/protobuf/descriptor.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x0fcitations.proto\x1a\x13input_context.proto\x1a\x10attachment.proto\x1a\x12file_content.proto\x1a\x16document_content.proto\x1a\roptions.proto\x1a\n" +
-	"todo.proto\x1a\vskill.proto\"\xdd\x02\n" +
+	"todo.proto\x1a\vskill.proto\x1a\vusage.proto\"\xdd\x02\n" +
 	"\x04Task\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12L\n" +
@@ -34555,7 +42720,7 @@ const file_task_proto_rawDesc = "" +
 	"\x10CommentedDiffset\x12;\n" +
 	"\acurrent\x18\x01 \x01(\v2!.cognix.multi_agent.v1.CurrentRefR\acurrent\x122\n" +
 	"\x04base\x18\x02 \x01(\v2\x1e.cognix.multi_agent.v1.BaseRefR\x04baseB\x10\n" +
-	"\x0ecomment_target\"\xfb\xbd\x01\n" +
+	"\x0ecomment_target\"\xdf\xd7\x01\n" +
 	"\aMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\atask_id\x18\v \x01(\tR\x06taskId\x12\x1d\n" +
@@ -34588,7 +42753,40 @@ const file_task_proto_rawDesc = "" +
 	"\n" +
 	"model_used\x18\x19 \x01(\v2(.cognix.multi_agent.v1.Message.ModelUsedH\x00R\tmodelUsed\x12_\n" +
 	"\x12events_from_agents\x18\x1a \x01(\v2/.cognix.multi_agent.v1.Message.EventsFromAgentsH\x00R\x10eventsFromAgents\x12t\n" +
-	"\x19passive_suggestion_result\x18\x1b \x01(\v26.cognix.multi_agent.v1.Message.PassiveSuggestionResultH\x00R\x17passiveSuggestionResult\x1a\xa4\x01\n" +
+	"\x19passive_suggestion_result\x18\x1b \x01(\v26.cognix.multi_agent.v1.Message.PassiveSuggestionResultH\x00R\x17passiveSuggestionResult\x12[\n" +
+	"\x10request_metadata\x18\x1c \x01(\v2..cognix.multi_agent.v1.Message.RequestMetadataH\x00R\x0frequestMetadata\x12\x80\x01\n" +
+	"\x1dorchestration_config_snapshot\x18\x1d \x01(\v2:.cognix.multi_agent.v1.Message.OrchestrationConfigSnapshotH\x00R\x1borchestrationConfigSnapshot\x1a\xb7\x06\n" +
+	"\x0fRequestMetadata\x12<\n" +
+	"\x06timing\x18\x01 \x01(\v2$.cognix.multi_agent.v1.RequestTimingR\x06timing\x12?\n" +
+	"\acharges\x18\x02 \x01(\v2%.cognix.multi_agent.v1.RequestChargesR\acharges\x12\x1e\n" +
+	"\n" +
+	"incomplete\x18\x03 \x01(\bR\n" +
+	"incomplete\x12P\n" +
+	"\aoutcome\x18\x04 \x01(\x0e26.cognix.multi_agent.v1.Message.RequestMetadata.OutcomeR\aoutcome\x12j\n" +
+	"\x11tool_call_summary\x18\x05 \x01(\v2>.cognix.multi_agent.v1.Message.RequestMetadata.ToolCallSummaryR\x0ftoolCallSummary\x12c\n" +
+	"\x0econtext_window\x18\x06 \x01(\v2<.cognix.multi_agent.v1.Message.RequestMetadata.ContextWindowR\rcontextWindow\x12\x19\n" +
+	"\bmodel_id\x18\a \x01(\tR\amodelId\x1a\xc8\x01\n" +
+	"\x0fToolCallSummary\x12\x1d\n" +
+	"\n" +
+	"tool_calls\x18\x01 \x01(\rR\ttoolCalls\x12+\n" +
+	"\x11commands_executed\x18\x02 \x01(\rR\x10commandsExecuted\x12#\n" +
+	"\rfiles_changed\x18\x03 \x01(\rR\ffilesChanged\x12\x1f\n" +
+	"\vlines_added\x18\x04 \x01(\rR\n" +
+	"linesAdded\x12#\n" +
+	"\rlines_removed\x18\x05 \x01(\rR\flinesRemoved\x1a%\n" +
+	"\rContextWindow\x12\x14\n" +
+	"\x05usage\x18\x01 \x01(\x02R\x05usage\"U\n" +
+	"\aOutcome\x12\x0f\n" +
+	"\vUNSPECIFIED\x10\x00\x12\r\n" +
+	"\tCOMPLETED\x10\x01\x12\n" +
+	"\n" +
+	"\x06FAILED\x10\x02\x12\r\n" +
+	"\tCANCELLED\x10\x03\x12\x0f\n" +
+	"\vINTERRUPTED\x10\x04\x1a\xbe\x01\n" +
+	"\x1bOrchestrationConfigSnapshot\x12\x17\n" +
+	"\aplan_id\x18\x01 \x01(\tR\x06planId\x12B\n" +
+	"\x06config\x18\x02 \x01(\v2*.cognix.multi_agent.v1.OrchestrationConfigR\x06config\x12B\n" +
+	"\x06status\x18\x03 \x01(\v2*.cognix.multi_agent.v1.OrchestrationStatusR\x06status\x1a\xa4\x01\n" +
 	"\x17PassiveSuggestionResult\x12J\n" +
 	"\x06result\x18\x01 \x01(\v22.cognix.multi_agent.v1.PassiveSuggestionResultTypeR\x06result\x12=\n" +
 	"\acontext\x18\x02 \x01(\v2#.cognix.multi_agent.v1.InputContextR\acontext\x1a\xc5\x02\n" +
@@ -34662,7 +42860,7 @@ const file_task_proto_rawDesc = "" +
 	"CodeReview\x12A\n" +
 	"\bcomments\x18\x01 \x01(\v2%.cognix.multi_agent.v1.ReviewCommentsR\bcomments\x1a8\n" +
 	"\x13FetchReviewComments\x12!\n" +
-	"\trepo_path\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\brepoPath\x1a\xb7\\\n" +
+	"\trepo_path\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\brepoPath\x1a\xa5i\n" +
 	"\bToolCall\x12 \n" +
 	"\ftool_call_id\x18\x01 \x01(\tR\n" +
 	"toolCallId\x12e\n" +
@@ -34703,7 +42901,38 @@ const file_task_proto_rawDesc = "" +
 	"&transfer_shell_command_control_to_user\x18\x1f \x01(\v2I.cognix.multi_agent.v1.Message.ToolCall.TransferShellCommandControlToUserH\x00R!transferShellCommandControlToUser\x12T\n" +
 	"\x11ask_user_question\x18  \x01(\v2&.cognix.multi_agent.v1.AskUserQuestionH\x00R\x0faskUserQuestion\x12K\n" +
 	"\x0estart_agent_v2\x18! \x01(\v2#.cognix.multi_agent.v1.StartAgentV2H\x00R\fstartAgentV2\x12]\n" +
-	"\x14upload_file_artifact\x18\" \x01(\v2).cognix.multi_agent.v1.UploadFileArtifactH\x00R\x12uploadFileArtifact\x1a<\n" +
+	"\x14upload_file_artifact\x18\" \x01(\v2).cognix.multi_agent.v1.UploadFileArtifactH\x00R\x12uploadFileArtifact\x12A\n" +
+	"\n" +
+	"run_agents\x18# \x01(\v2 .cognix.multi_agent.v1.RunAgentsH\x00R\trunAgents\x12a\n" +
+	"\x0fstart_recording\x18$ \x01(\v26.cognix.multi_agent.v1.Message.ToolCall.StartRecordingH\x00R\x0estartRecording\x12^\n" +
+	"\x0estop_recording\x18% \x01(\v25.cognix.multi_agent.v1.Message.ToolCall.StopRecordingH\x00R\rstopRecording\x12K\n" +
+	"\anarrate\x18& \x01(\v2/.cognix.multi_agent.v1.Message.ToolCall.NarrateH\x00R\anarrate\x12_\n" +
+	"\x0fwait_for_events\x18' \x01(\v25.cognix.multi_agent.v1.Message.ToolCall.WaitForEventsH\x00R\rwaitForEvents\x1a\xe4\x01\n" +
+	"\x11ComputerUseTarget\x12Z\n" +
+	"\x06window\x18\x01 \x01(\v2@.cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.WindowH\x00R\x06window\x120\n" +
+	"\x06screen\x18\x02 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x06screen\x1a7\n" +
+	"\x06Window\x12\x1b\n" +
+	"\twindow_id\x18\x01 \x01(\tR\bwindowId\x12\x10\n" +
+	"\x03pid\x18\x02 \x01(\x05R\x03pidB\b\n" +
+	"\x06target\x1a\xbf\x03\n" +
+	"\x0eStartRecording\x12Q\n" +
+	"\x06target\x18\x01 \x01(\v29.cognix.multi_agent.v1.Message.ToolCall.ComputerUseTargetR\x06target\x12\x1d\n" +
+	"\n" +
+	"frame_rate\x18\x02 \x01(\x05R\tframeRate\x12U\n" +
+	"\x06limits\x18\x03 \x01(\v2=.cognix.multi_agent.v1.Message.ToolCall.StartRecording.LimitsR\x06limits\x12\x18\n" +
+	"\asummary\x18\x04 \x01(\tR\asummary\x12 \n" +
+	"\vdescription\x18\x05 \x01(\tR\vdescription\x12:\n" +
+	"\x19playback_speed_multiplier\x18\x06 \x01(\x05R\x17playbackSpeedMultiplier\x1al\n" +
+	"\x06Limits\x12<\n" +
+	"\fmax_duration\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\vmaxDuration\x12$\n" +
+	"\x0emax_size_bytes\x18\x02 \x01(\x03R\fmaxSizeBytes\x1aL\n" +
+	"\rStopRecording\x12!\n" +
+	"\frecording_id\x18\x01 \x01(\tR\vrecordingId\x12\x18\n" +
+	"\adiscard\x18\x02 \x01(\bR\adiscard\x1a\x1d\n" +
+	"\aNarrate\x12\x12\n" +
+	"\x04text\x18\x01 \x01(\tR\x04text\x1aA\n" +
+	"\rWaitForEvents\x120\n" +
+	"\x14idle_timeout_seconds\x18\x01 \x01(\x05R\x12idleTimeoutSeconds\x1a<\n" +
 	"\x11FetchConversation\x12'\n" +
 	"\x0fconversation_id\x18\x01 \x01(\tR\x0econversationId\x1a\"\n" +
 	"\x06Server\x12\x18\n" +
@@ -34743,7 +42972,7 @@ const file_task_proto_rawDesc = "" +
 	"\x0eSearchCodebase\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\x12!\n" +
 	"\fpath_filters\x18\x02 \x03(\tR\vpathFilters\x12#\n" +
-	"\rcodebase_path\x18\x03 \x01(\tR\fcodebasePath\x1a\xb6\a\n" +
+	"\rcodebase_path\x18\x03 \x01(\tR\fcodebasePath\x1a\xc4\t\n" +
 	"\x0eApplyFileDiffs\x12\x18\n" +
 	"\asummary\x18\x01 \x01(\tR\asummary\x12U\n" +
 	"\x05diffs\x18\x02 \x03(\v2?.cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.FileDiffR\x05diffs\x12[\n" +
@@ -34754,21 +42983,29 @@ const file_task_proto_rawDesc = "" +
 	"\bFileDiff\x12\x1b\n" +
 	"\tfile_path\x18\x01 \x01(\tR\bfilePath\x12\x16\n" +
 	"\x06search\x18\x02 \x01(\tR\x06search\x12\x18\n" +
-	"\areplace\x18\x03 \x01(\tR\areplace\x1a\xbe\x02\n" +
+	"\areplace\x18\x03 \x01(\tR\areplace\x1a\xa3\x04\n" +
 	"\rV4AFileUpdate\x12\x1b\n" +
 	"\tfile_path\x18\x01 \x01(\tR\bfilePath\x12\x17\n" +
 	"\amove_to\x18\x02 \x01(\tR\x06moveTo\x12_\n" +
-	"\x05hunks\x18\x03 \x03(\v2I.cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.HunkR\x05hunks\x1a\x95\x01\n" +
+	"\x05hunks\x18\x03 \x03(\v2I.cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.HunkR\x05hunks\x1a\xfa\x02\n" +
 	"\x04Hunk\x12%\n" +
 	"\x0echange_context\x18\x01 \x03(\tR\rchangeContext\x12\x1f\n" +
 	"\vpre_context\x18\x02 \x01(\tR\n" +
 	"preContext\x12\x10\n" +
 	"\x03old\x18\x03 \x01(\tR\x03old\x12\x10\n" +
 	"\x03new\x18\x04 \x01(\tR\x03new\x12!\n" +
-	"\fpost_context\x18\x05 \x01(\tR\vpostContext\x1a@\n" +
+	"\fpost_context\x18\x05 \x01(\tR\vpostContext\x12o\n" +
+	"\tline_data\x18\x06 \x01(\v2R.cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk.LineDataR\blineData\x1ar\n" +
+	"\bLineData\x12\x1f\n" +
+	"\vpre_context\x18\x01 \x03(\tR\n" +
+	"preContext\x12\x10\n" +
+	"\x03old\x18\x02 \x03(\tR\x03old\x12\x10\n" +
+	"\x03new\x18\x03 \x03(\tR\x03new\x12!\n" +
+	"\fpost_context\x18\x04 \x03(\tR\vpostContext\x1ai\n" +
 	"\aNewFile\x12\x1b\n" +
 	"\tfile_path\x18\x01 \x01(\tR\bfilePath\x12\x18\n" +
-	"\acontent\x18\x02 \x01(\tR\acontent\x1a)\n" +
+	"\acontent\x18\x02 \x01(\tR\acontent\x12'\n" +
+	"\x0fallow_overwrite\x18\x03 \x01(\bR\x0eallowOverwrite\x1a)\n" +
 	"\n" +
 	"DeleteFile\x12\x1b\n" +
 	"\tfile_path\x18\x01 \x01(\tR\bfilePath\x1ak\n" +
@@ -34945,16 +43182,17 @@ const file_task_proto_rawDesc = "" +
 	"\x04type\x1a\xa4\x01\n" +
 	"\x12RequestComputerUse\x12'\n" +
 	"\ftask_summary\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\vtaskSummary\x12e\n" +
-	"\x11screenshot_params\x18\x02 \x01(\v28.cognix.multi_agent.v1.Message.ToolCall.ScreenshotParamsR\x10screenshotParams\x1a\xc7\x02\n" +
+	"\x11screenshot_params\x18\x02 \x01(\v28.cognix.multi_agent.v1.Message.ToolCall.ScreenshotParamsR\x10screenshotParams\x1a\x9a\x03\n" +
 	"\x10ScreenshotParams\x12'\n" +
 	"\x10max_long_edge_px\x18\x01 \x01(\x05R\rmaxLongEdgePx\x12 \n" +
 	"\fmax_total_px\x18\x02 \x01(\x05R\n" +
 	"maxTotalPx\x12W\n" +
-	"\x06region\x18\x03 \x01(\v2?.cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.RegionR\x06region\x1a\x8e\x01\n" +
+	"\x06region\x18\x03 \x01(\v2?.cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.RegionR\x06region\x12Q\n" +
+	"\x06target\x18\x04 \x01(\v29.cognix.multi_agent.v1.Message.ToolCall.ComputerUseTargetR\x06target\x1a\x8e\x01\n" +
 	"\x06Region\x12=\n" +
 	"\btop_left\x18\x01 \x01(\v2\".cognix.multi_agent.v1.CoordinatesR\atopLeft\x12E\n" +
 	"\fbottom_right\x18\x02 \x01(\v2\".cognix.multi_agent.v1.CoordinatesR\vbottomRightB\x06\n" +
-	"\x04tool\x1a\xfd\x19\n" +
+	"\x04tool\x1a\x98\x1d\n" +
 	"\x0eToolCallResult\x12 \n" +
 	"\ftool_call_id\x18\x01 \x01(\tR\n" +
 	"toolCallId\x12=\n" +
@@ -34997,7 +43235,12 @@ const file_task_proto_rawDesc = "" +
 	"&transfer_shell_command_control_to_user\x18# \x01(\v2>.cognix.multi_agent.v1.TransferShellCommandControlToUserResultH\x00R!transferShellCommandControlToUser\x12Z\n" +
 	"\x11ask_user_question\x18$ \x01(\v2,.cognix.multi_agent.v1.AskUserQuestionResultH\x00R\x0faskUserQuestion\x12Q\n" +
 	"\x0estart_agent_v2\x18% \x01(\v2).cognix.multi_agent.v1.StartAgentV2ResultH\x00R\fstartAgentV2\x12c\n" +
-	"\x14upload_file_artifact\x18& \x01(\v2/.cognix.multi_agent.v1.UploadFileArtifactResultH\x00R\x12uploadFileArtifact\x1a;\n" +
+	"\x14upload_file_artifact\x18& \x01(\v2/.cognix.multi_agent.v1.UploadFileArtifactResultH\x00R\x12uploadFileArtifact\x12T\n" +
+	"\x11run_agents_result\x18' \x01(\v2&.cognix.multi_agent.v1.RunAgentsResultH\x00R\x0frunAgentsResult\x12V\n" +
+	"\x0fstart_recording\x18( \x01(\v2+.cognix.multi_agent.v1.StartRecordingResultH\x00R\x0estartRecording\x12S\n" +
+	"\x0estop_recording\x18) \x01(\v2*.cognix.multi_agent.v1.StopRecordingResultH\x00R\rstopRecording\x12@\n" +
+	"\anarrate\x18* \x01(\v2$.cognix.multi_agent.v1.NarrateResultH\x00R\anarrate\x12T\n" +
+	"\x0fwait_for_events\x18+ \x01(\v2*.cognix.multi_agent.v1.WaitForEventsResultH\x00R\rwaitForEvents\x1a;\n" +
 	"\fServerResult\x12+\n" +
 	"\x11serialized_result\x18\x01 \x01(\tR\x10serializedResult\x1a*\n" +
 	"\x0eSubagentResult\x12\x18\n" +
@@ -35099,23 +43342,31 @@ const file_task_proto_rawDesc = "" +
 	"\x12model_display_name\x18\x02 \x01(\tR\x10modelDisplayName\x12\x1f\n" +
 	"\vis_fallback\x18\x03 \x01(\bR\n" +
 	"isFallbackB\t\n" +
-	"\amessageJ\x04\b\f\x10\rR\x12started_child_task\"\xb1\x03\n" +
+	"\amessageJ\x04\b\f\x10\rR\x12started_child_task\"\xd1\x04\n" +
 	"\x15RunShellCommandResult\x12\x1e\n" +
 	"\acommand\x18\x03 \x01(\tB\x04\x80\xb5\x18\x01R\acommand\x12{\n" +
 	"\x1dlong_running_command_snapshot\x18\x04 \x01(\v26.cognix.multi_agent.v1.LongRunningShellCommandSnapshotH\x00R\x1alongRunningCommandSnapshot\x12X\n" +
 	"\x10command_finished\x18\x05 \x01(\v2+.cognix.multi_agent.v1.ShellCommandFinishedH\x00R\x0fcommandFinished\x12V\n" +
-	"\x11permission_denied\x18\x06 \x01(\v2'.cognix.multi_agent.v1.PermissionDeniedH\x00R\x10permissionDenied\x12\x1e\n" +
+	"\x11permission_denied\x18\x06 \x01(\v2'.cognix.multi_agent.v1.PermissionDeniedH\x00R\x10permissionDenied\x12`\n" +
+	"\rterminal_busy\x18\a \x01(\v29.cognix.multi_agent.v1.RunShellCommandResult.TerminalBusyH\x00R\fterminalBusy\x12\x1e\n" +
 	"\x06output\x18\x01 \x01(\tB\x06\x80\xb5\x18\x01\x18\x01R\x06output\x12\x1f\n" +
-	"\texit_code\x18\x02 \x01(\x05B\x02\x18\x01R\bexitCodeB\b\n" +
-	"\x06result\"\xf7\x03\n" +
+	"\texit_code\x18\x02 \x01(\x05B\x02\x18\x01R\bexitCode\x1a<\n" +
+	"\fTerminalBusy\x12,\n" +
+	"\x12running_command_id\x18\x01 \x01(\tR\x10runningCommandIdB\b\n" +
+	"\x06result\"\x90\x05\n" +
 	"\x0fReadFilesResult\x12g\n" +
 	"\x12text_files_success\x18\x01 \x01(\v27.cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccessH\x00R\x10textFilesSuccess\x12d\n" +
 	"\x11any_files_success\x18\x03 \x01(\v26.cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccessH\x00R\x0fanyFilesSuccess\x12D\n" +
 	"\x05error\x18\x02 \x01(\v2,.cognix.multi_agent.v1.ReadFilesResult.ErrorH\x00R\x05error\x1aL\n" +
 	"\x10TextFilesSuccess\x128\n" +
-	"\x05files\x18\x01 \x03(\v2\".cognix.multi_agent.v1.FileContentR\x05files\x1aN\n" +
+	"\x05files\x18\x01 \x03(\v2\".cognix.multi_agent.v1.FileContentR\x05files\x1a\xa4\x01\n" +
 	"\x0fAnyFilesSuccess\x12;\n" +
-	"\x05files\x18\x01 \x03(\v2%.cognix.multi_agent.v1.AnyFileContentR\x05files\x1a'\n" +
+	"\x05files\x18\x01 \x03(\v2%.cognix.multi_agent.v1.AnyFileContentR\x05files\x12T\n" +
+	"\ffailed_reads\x18\x02 \x03(\v21.cognix.multi_agent.v1.ReadFilesResult.FailedReadR\vfailedReads\x1a@\n" +
+	"\n" +
+	"FailedRead\x12\x18\n" +
+	"\x04path\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\x04path\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x1a'\n" +
 	"\x05Error\x12\x1e\n" +
 	"\amessage\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\amessageB\b\n" +
 	"\x06result\"\xaa\x02\n" +
@@ -35221,12 +43472,14 @@ const file_task_proto_rawDesc = "" +
 	"message_id\x18\x01 \x01(\tR\tmessageId\x1a\n" +
 	"\n" +
 	"\bRejectedB\b\n" +
-	"\x06result\"p\n" +
+	"\x06result\"\xe0\x01\n" +
 	"\x14ShellCommandFinished\x12\x1c\n" +
 	"\x06output\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\x06output\x12\x1b\n" +
 	"\texit_code\x18\x02 \x01(\x05R\bexitCode\x12\x1d\n" +
 	"\n" +
-	"command_id\x18\x03 \x01(\tR\tcommandId\"e\n" +
+	"command_id\x18\x03 \x01(\tR\tcommandId\x125\n" +
+	"\bstart_ts\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\astartTs\x127\n" +
+	"\tfinish_ts\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\bfinishTs\"e\n" +
 	"\x10PermissionDenied\x12G\n" +
 	"\x12denylisted_command\x18\x01 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x11denylistedCommandB\b\n" +
 	"\x06reason\"\xa6\x05\n" +
@@ -35294,15 +43547,21 @@ const file_task_proto_rawDesc = "" +
 	"\x06result\")\n" +
 	"\vCoordinates\x12\f\n" +
 	"\x01x\x18\x01 \x01(\x05R\x01x\x12\f\n" +
-	"\x01y\x18\x02 \x01(\x05R\x01y\"\xf6\x02\n" +
+	"\x01y\x18\x02 \x01(\x05R\x01y\"\x84\x05\n" +
 	"\x11UseComputerResult\x12L\n" +
 	"\asuccess\x18\x01 \x01(\v20.cognix.multi_agent.v1.UseComputerResult.SuccessH\x00R\asuccess\x12F\n" +
-	"\x05error\x18\x02 \x01(\v2..cognix.multi_agent.v1.UseComputerResult.ErrorH\x00R\x05error\x1a\x97\x01\n" +
+	"\x05error\x18\x02 \x01(\v2..cognix.multi_agent.v1.UseComputerResult.ErrorH\x00R\x05error\x1a\xa5\x03\n" +
 	"\aSuccess\x12?\n" +
 	"\n" +
 	"screenshot\x18\x01 \x01(\v2\x1f.cognix.multi_agent.v1.RawImageR\n" +
 	"screenshot\x12K\n" +
-	"\x0fcursor_position\x18\x02 \x01(\v2\".cognix.multi_agent.v1.CoordinatesR\x0ecursorPosition\x1a'\n" +
+	"\x0fcursor_position\x18\x02 \x01(\v2\".cognix.multi_agent.v1.CoordinatesR\x0ecursorPosition\x12;\n" +
+	"\awindows\x18\x03 \x03(\v2!.cognix.multi_agent.v1.WindowInfoR\awindows\x12h\n" +
+	"\x0fcaptured_window\x18\x04 \x01(\v2?.cognix.multi_agent.v1.UseComputerResult.Success.CapturedWindowR\x0ecapturedWindow\x1ae\n" +
+	"\x0eCapturedWindow\x12\x1b\n" +
+	"\twindow_id\x18\x01 \x01(\tR\bwindowId\x12\x19\n" +
+	"\bwidth_px\x18\x02 \x01(\x05R\awidthPx\x12\x1b\n" +
+	"\theight_px\x18\x03 \x01(\x05R\bheightPx\x1a'\n" +
 	"\x05Error\x12\x1e\n" +
 	"\amessage\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\amessageB\b\n" +
 	"\x06result\"\x9f\x02\n" +
@@ -35316,15 +43575,16 @@ const file_task_proto_rawDesc = "" +
 	"\x06result\"J\n" +
 	"\x10ScreenDimensions\x12\x19\n" +
 	"\bwidth_px\x18\x01 \x01(\x05R\awidthPx\x12\x1b\n" +
-	"\theight_px\x18\x02 \x01(\x05R\bheightPx\"\xb0\x05\n" +
+	"\theight_px\x18\x02 \x01(\x05R\bheightPx\"\xed\x05\n" +
 	"\x18RequestComputerUseResult\x12V\n" +
 	"\bapproved\x18\x01 \x01(\v28.cognix.multi_agent.v1.RequestComputerUseResult.ApprovedH\x00R\bapproved\x12V\n" +
 	"\brejected\x18\x02 \x01(\v28.cognix.multi_agent.v1.RequestComputerUseResult.RejectedH\x00R\brejected\x12M\n" +
-	"\x05error\x18\x03 \x01(\v25.cognix.multi_agent.v1.RequestComputerUseResult.ErrorH\x00R\x05error\x1a\xd5\x02\n" +
+	"\x05error\x18\x03 \x01(\v25.cognix.multi_agent.v1.RequestComputerUseResult.ErrorH\x00R\x05error\x1a\x92\x03\n" +
 	"\bApproved\x12T\n" +
 	"\x11screen_dimensions\x18\x01 \x01(\v2'.cognix.multi_agent.v1.ScreenDimensionsR\x10screenDimensions\x12N\n" +
 	"\x12initial_screenshot\x18\x02 \x01(\v2\x1f.cognix.multi_agent.v1.RawImageR\x11initialScreenshot\x12]\n" +
-	"\bplatform\x18\x03 \x01(\x0e2A.cognix.multi_agent.v1.RequestComputerUseResult.Approved.PlatformR\bplatform\"D\n" +
+	"\bplatform\x18\x03 \x01(\x0e2A.cognix.multi_agent.v1.RequestComputerUseResult.Approved.PlatformR\bplatform\x12;\n" +
+	"\awindows\x18\x04 \x03(\v2!.cognix.multi_agent.v1.WindowInfoR\awindows\"D\n" +
 	"\bPlatform\x12\t\n" +
 	"\x05MACOS\x10\x00\x12\v\n" +
 	"\aWINDOWS\x10\x01\x12\r\n" +
@@ -35405,11 +43665,12 @@ const file_task_proto_rawDesc = "" +
 	"\bagent_id\x18\x01 \x01(\tR\aagentId\x1a\x1d\n" +
 	"\x05Error\x12\x14\n" +
 	"\x05error\x18\x01 \x01(\tR\x05errorB\b\n" +
-	"\x06result\"r\n" +
+	"\x06result\"\xe8\x01\n" +
 	"\x12SendMessageToAgent\x12\x1c\n" +
 	"\taddresses\x18\x01 \x03(\tR\taddresses\x12\x1e\n" +
 	"\asubject\x18\x02 \x01(\tB\x04\x80\xb5\x18\x01R\asubject\x12\x1e\n" +
-	"\amessage\x18\x03 \x01(\tB\x04\x80\xb5\x18\x01R\amessage\"\x9b\x02\n" +
+	"\amessage\x18\x03 \x01(\tB\x04\x80\xb5\x18\x01R\amessage\x12t\n" +
+	"\x19github_commit_attribution\x18\x04 \x01(\v28.cognix.multi_agent.v1.RunAgents.GitHubCommitAttributionR\x17githubCommitAttribution\"\x9b\x02\n" +
 	"\x18SendMessageToAgentResult\x12S\n" +
 	"\asuccess\x18\x01 \x01(\v27.cognix.multi_agent.v1.SendMessageToAgentResult.SuccessH\x00R\asuccess\x12M\n" +
 	"\x05error\x18\x02 \x01(\v25.cognix.multi_agent.v1.SendMessageToAgentResult.ErrorH\x00R\x05error\x1a(\n" +
@@ -35466,7 +43727,44 @@ const file_task_proto_rawDesc = "" +
 	"size_bytes\x18\x03 \x01(\x03R\tsizeBytes\x1a'\n" +
 	"\x05Error\x12\x1e\n" +
 	"\amessage\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\amessageB\b\n" +
-	"\x06result\"\x82\x06\n" +
+	"\x06result\"\xff\t\n" +
+	"\tRunAgents\x12t\n" +
+	"\x19github_commit_attribution\x18\x01 \x01(\v28.cognix.multi_agent.v1.RunAgents.GitHubCommitAttributionR\x17githubCommitAttribution\x12J\n" +
+	"\bmetadata\x18\x02 \x03(\v2..cognix.multi_agent.v1.RunAgents.MetadataEntryR\bmetadata\x12\x18\n" +
+	"\asummary\x18\x03 \x01(\tR\asummary\x12%\n" +
+	"\vbase_prompt\x18\x04 \x01(\tB\x04\x80\xb5\x18\x01R\n" +
+	"basePrompt\x127\n" +
+	"\x06skills\x18\x05 \x03(\v2\x1f.cognix.multi_agent.v1.SkillRefR\x06skills\x12\x19\n" +
+	"\bmodel_id\x18\x06 \x01(\tR\amodelId\x128\n" +
+	"\aharness\x18\a \x01(\v2\x1e.cognix.multi_agent.v1.HarnessR\aharness\x12[\n" +
+	"\x11agent_run_configs\x18\b \x03(\v2/.cognix.multi_agent.v1.RunAgents.AgentRunConfigR\x0fagentRunConfigs\x12.\n" +
+	"\x05local\x18\t \x01(\v2\x16.google.protobuf.EmptyH\x00R\x05local\x12A\n" +
+	"\x06remote\x18\n" +
+	" \x01(\v2'.cognix.multi_agent.v1.RunAgents.RemoteH\x00R\x06remote\x12\x17\n" +
+	"\aplan_id\x18\v \x01(\tR\x06planId\x1a;\n" +
+	"\rMetadataEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aE\n" +
+	"\x17GitHubCommitAttribution\x12*\n" +
+	"\x11coauthor_user_uid\x18\x01 \x01(\tR\x0fcoauthorUserUid\x1a\xbf\x02\n" +
+	"\x0eAgentRunConfig\x12Y\n" +
+	"\bmetadata\x18\x01 \x03(\v2=.cognix.multi_agent.v1.RunAgents.AgentRunConfig.MetadataEntryR\bmetadata\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1c\n" +
+	"\x06prompt\x18\x03 \x01(\tB\x04\x80\xb5\x18\x01R\x06prompt\x12\x1a\n" +
+	"\x05title\x18\x04 \x01(\tB\x04\x80\xb5\x18\x01R\x05title\x12,\n" +
+	"\x12agent_identity_uid\x18\x05 \x01(\tR\x10agentIdentityUid\x12\x19\n" +
+	"\bmodel_id\x18\x06 \x01(\tR\amodelId\x1a;\n" +
+	"\rMetadataEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a\x9f\x01\n" +
+	"\x06Remote\x12%\n" +
+	"\x0eenvironment_id\x18\x01 \x01(\tR\renvironmentId\x12\x1f\n" +
+	"\vworker_host\x18\x02 \x01(\tR\n" +
+	"workerHost\x120\n" +
+	"\x14computer_use_enabled\x18\x03 \x01(\bR\x12computerUseEnabled\x12\x1b\n" +
+	"\trunner_id\x18\x04 \x01(\tR\brunnerIdB\x10\n" +
+	"\x0eexecution_mode\"\x15\n" +
+	"\x13WaitForEventsResult\"\x82\x06\n" +
 	"\x1bPassiveSuggestionResultType\x12c\n" +
 	"\x16executed_shell_command\x18\x01 \x01(\v2+.cognix.multi_agent.v1.ExecutedShellCommandH\x00R\x14executedShellCommand\x12\x85\x01\n" +
 	"\x18agent_response_completed\x18\x02 \x01(\v2I.cognix.multi_agent.v1.PassiveSuggestionResultType.AgentResponseCompletedH\x00R\x16agentResponseCompleted\x12S\n" +
@@ -35485,12 +43783,141 @@ const file_task_proto_rawDesc = "" +
 	"\areplace\x18\x03 \x01(\tR\areplaceB\t\n" +
 	"\atriggerB\f\n" +
 	"\n" +
-	"suggestion\"o\n" +
-	"\bRawImage\x12\x18\n" +
-	"\x04data\x18\x01 \x01(\fB\x04\x80\xb5\x18\x01R\x04data\x12\x1b\n" +
+	"suggestion\"\xc8\x01\n" +
+	"\bRawImage\x12\x1a\n" +
+	"\x04data\x18\x01 \x01(\fB\x04\x80\xb5\x18\x01H\x00R\x04data\x12K\n" +
+	"\n" +
+	"stored_ref\x18\x05 \x01(\v2*.cognix.multi_agent.v1.StoredScreenshotRefH\x00R\tstoredRef\x12\x1b\n" +
 	"\tmime_type\x18\x02 \x01(\tR\bmimeType\x12\x14\n" +
 	"\x05width\x18\x03 \x01(\x05R\x05width\x12\x16\n" +
-	"\x06height\x18\x04 \x01(\x05R\x06height*\xfe\x02\n" +
+	"\x06height\x18\x04 \x01(\x05R\x06heightB\b\n" +
+	"\x06source\"\x84\x01\n" +
+	"\x13StoredScreenshotRef\x12%\n" +
+	"\x0escreenshot_uid\x18\x01 \x01(\tR\rscreenshotUid\x12'\n" +
+	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\x12\x1d\n" +
+	"\n" +
+	"size_bytes\x18\x03 \x01(\x03R\tsizeBytes\"\x8e\x01\n" +
+	"\n" +
+	"WindowInfo\x12\x1b\n" +
+	"\twindow_id\x18\x01 \x01(\tR\bwindowId\x12\x10\n" +
+	"\x03pid\x18\x02 \x01(\x05R\x03pid\x12\x1f\n" +
+	"\bapp_name\x18\x03 \x01(\tB\x04\x80\xb5\x18\x01R\aappName\x12\x1a\n" +
+	"\x05title\x18\x04 \x01(\tB\x04\x80\xb5\x18\x01R\x05title\x12\x14\n" +
+	"\x05layer\x18\x05 \x01(\x05R\x05layer\"\xed\x03\n" +
+	"\x14StartRecordingResult\x12O\n" +
+	"\asuccess\x18\x01 \x01(\v23.cognix.multi_agent.v1.StartRecordingResult.SuccessH\x00R\asuccess\x12I\n" +
+	"\x05error\x18\x02 \x01(\v21.cognix.multi_agent.v1.StartRecordingResult.ErrorH\x00R\x05error\x1a\xc0\x01\n" +
+	"\aSuccess\x12!\n" +
+	"\frecording_id\x18\x01 \x01(\tR\vrecordingId\x129\n" +
+	"\n" +
+	"started_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x12W\n" +
+	"\bsettings\x18\x03 \x01(\v2;.cognix.multi_agent.v1.StartRecordingResult.CaptureSettingsR\bsettings\x1aI\n" +
+	"\x0fCaptureSettings\x12\x19\n" +
+	"\bwidth_px\x18\x01 \x01(\x05R\awidthPx\x12\x1b\n" +
+	"\theight_px\x18\x02 \x01(\x05R\bheightPx\x1a!\n" +
+	"\x05Error\x12\x18\n" +
+	"\amessage\x18\x01 \x01(\tR\amessageB\b\n" +
+	"\x06result\"\xd5\x01\n" +
+	"\rNarrateResult\x12H\n" +
+	"\asuccess\x18\x01 \x01(\v2,.cognix.multi_agent.v1.NarrateResult.SuccessH\x00R\asuccess\x12B\n" +
+	"\x05error\x18\x02 \x01(\v2*.cognix.multi_agent.v1.NarrateResult.ErrorH\x00R\x05error\x1a\t\n" +
+	"\aSuccess\x1a!\n" +
+	"\x05Error\x12\x18\n" +
+	"\amessage\x18\x01 \x01(\tR\amessageB\b\n" +
+	"\x06result\"\xc7\x05\n" +
+	"\x13StopRecordingResult\x12N\n" +
+	"\asuccess\x18\x01 \x01(\v22.cognix.multi_agent.v1.StopRecordingResult.SuccessH\x00R\asuccess\x12H\n" +
+	"\x05error\x18\x02 \x01(\v20.cognix.multi_agent.v1.StopRecordingResult.ErrorH\x00R\x05error\x12T\n" +
+	"\tdiscarded\x18\x03 \x01(\v24.cognix.multi_agent.v1.StopRecordingResult.DiscardedH\x00R\tdiscarded\x1a\xd3\x02\n" +
+	"\aSuccess\x12!\n" +
+	"\fartifact_uid\x18\x01 \x01(\tR\vartifactUid\x125\n" +
+	"\bduration\x18\x02 \x01(\v2\x19.google.protobuf.DurationR\bduration\x12\x19\n" +
+	"\bwidth_px\x18\x03 \x01(\x05R\awidthPx\x12\x1b\n" +
+	"\theight_px\x18\x04 \x01(\x05R\bheightPx\x12\x1d\n" +
+	"\n" +
+	"size_bytes\x18\x05 \x01(\x03R\tsizeBytes\x12h\n" +
+	"\x11completion_status\x18\x06 \x01(\x0e2;.cognix.multi_agent.v1.StopRecordingResult.CompletionStatusR\x10completionStatus\x12-\n" +
+	"\x12termination_reason\x18\a \x01(\tR\x11terminationReason\x1a!\n" +
+	"\x05Error\x12\x18\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage\x1a\v\n" +
+	"\tDiscarded\"0\n" +
+	"\x10CompletionStatus\x12\f\n" +
+	"\bCOMPLETE\x10\x00\x12\x0e\n" +
+	"\n" +
+	"INCOMPLETE\x10\x01B\b\n" +
+	"\x06result\"\x84\r\n" +
+	"\x0fRunAgentsResult\x12M\n" +
+	"\blaunched\x18\x01 \x01(\v2/.cognix.multi_agent.v1.RunAgentsResult.LaunchedH\x00R\blaunched\x12G\n" +
+	"\x06denied\x18\x02 \x01(\v2-.cognix.multi_agent.v1.RunAgentsResult.DeniedH\x00R\x06denied\x12J\n" +
+	"\afailure\x18\x03 \x01(\v2..cognix.multi_agent.v1.RunAgentsResult.FailureH\x00R\afailure\x1a\x8d\x04\n" +
+	"\bLaunched\x12K\n" +
+	"\x06agents\x18\x01 \x03(\v23.cognix.multi_agent.v1.RunAgentsResult.AgentOutcomeR\x06agents\x12*\n" +
+	"\x11resolved_model_id\x18\x02 \x01(\tR\x0fresolvedModelId\x12I\n" +
+	"\x10resolved_harness\x18\x03 \x01(\v2\x1e.cognix.multi_agent.v1.HarnessR\x0fresolvedHarness\x12.\n" +
+	"\x05local\x18\x04 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x05local\x12P\n" +
+	"\x06remote\x18\x05 \x01(\v26.cognix.multi_agent.v1.RunAgentsResult.Launched.RemoteH\x00R\x06remote\x1a\x9f\x01\n" +
+	"\x06Remote\x12%\n" +
+	"\x0eenvironment_id\x18\x01 \x01(\tR\renvironmentId\x12\x1f\n" +
+	"\vworker_host\x18\x02 \x01(\tR\n" +
+	"workerHost\x120\n" +
+	"\x14computer_use_enabled\x18\x03 \x01(\bR\x12computerUseEnabled\x12\x1b\n" +
+	"\trunner_id\x18\x04 \x01(\tR\brunnerIdB\x19\n" +
+	"\x17resolved_execution_mode\x1a \n" +
+	"\x06Denied\x12\x16\n" +
+	"\x06reason\x18\x01 \x01(\tR\x06reason\x1a\x1f\n" +
+	"\aFailure\x12\x14\n" +
+	"\x05error\x18\x01 \x01(\tR\x05error\x1a\xdd\x05\n" +
+	"\fAgentOutcome\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12R\n" +
+	"\blaunched\x18\x02 \x01(\v24.cognix.multi_agent.v1.RunAgentsResult.LaunchedAgentH\x00R\blaunched\x12L\n" +
+	"\x06failed\x18\x03 \x01(\v22.cognix.multi_agent.v1.RunAgentsResult.FailedAgentH\x00R\x06failed\x12\x19\n" +
+	"\bmodel_id\x18\x04 \x01(\tR\amodelId\x128\n" +
+	"\aharness\x18\x05 \x01(\v2\x1e.cognix.multi_agent.v1.HarnessR\aharness\x12h\n" +
+	"\x0eexecution_mode\x18\x06 \x01(\v2A.cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionModeR\rexecutionMode\x1a\xcd\x02\n" +
+	"\rExecutionMode\x12.\n" +
+	"\x05local\x18\x01 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x05local\x12b\n" +
+	"\x06remote\x18\x02 \x01(\v2H.cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.RemoteH\x00R\x06remote\x1a\x9f\x01\n" +
+	"\x06Remote\x12%\n" +
+	"\x0eenvironment_id\x18\x01 \x01(\tR\renvironmentId\x12\x1f\n" +
+	"\vworker_host\x18\x02 \x01(\tR\n" +
+	"workerHost\x120\n" +
+	"\x14computer_use_enabled\x18\x03 \x01(\bR\x12computerUseEnabled\x12\x1b\n" +
+	"\trunner_id\x18\x04 \x01(\tR\brunnerIdB\x06\n" +
+	"\x04modeB\b\n" +
+	"\x06result\x1a*\n" +
+	"\rLaunchedAgent\x12\x19\n" +
+	"\bagent_id\x18\x01 \x01(\tR\aagentId\x1a#\n" +
+	"\vFailedAgent\x12\x14\n" +
+	"\x05error\x18\x01 \x01(\tR\x05errorB\t\n" +
+	"\aoutcome\"\x8b\x03\n" +
+	"\x13OrchestrationConfig\x12\x19\n" +
+	"\bmodel_id\x18\x01 \x01(\tR\amodelId\x128\n" +
+	"\aharness\x18\x02 \x01(\v2\x1e.cognix.multi_agent.v1.HarnessR\aharness\x12H\n" +
+	"\x05local\x18\x03 \x01(\v20.cognix.multi_agent.v1.OrchestrationConfig.LocalH\x00R\x05local\x12K\n" +
+	"\x06remote\x18\x04 \x01(\v21.cognix.multi_agent.v1.OrchestrationConfig.RemoteH\x00R\x06remote\x1a\a\n" +
+	"\x05Local\x1am\n" +
+	"\x06Remote\x12%\n" +
+	"\x0eenvironment_id\x18\x01 \x01(\tR\renvironmentId\x12\x1f\n" +
+	"\vworker_host\x18\x02 \x01(\tR\n" +
+	"workerHost\x12\x1b\n" +
+	"\trunner_id\x18\x03 \x01(\tR\brunnerIdB\x10\n" +
+	"\x0eexecution_mode\"\xe9\x01\n" +
+	"\x13OrchestrationStatus\x12Q\n" +
+	"\bapproved\x18\x01 \x01(\v23.cognix.multi_agent.v1.OrchestrationStatus.ApprovedH\x00R\bapproved\x12Z\n" +
+	"\vdisapproved\x18\x02 \x01(\v26.cognix.multi_agent.v1.OrchestrationStatus.DisapprovedH\x00R\vdisapproved\x1a\n" +
+	"\n" +
+	"\bApproved\x1a\r\n" +
+	"\vDisapprovedB\b\n" +
+	"\x06status\"\xc4\x02\n" +
+	"\aHarness\x120\n" +
+	"\x06cognix\x18\x01 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x06cognix\x129\n" +
+	"\vclaude_code\x18\x02 \x01(\v2\x16.google.protobuf.EmptyH\x00R\n" +
+	"claudeCode\x125\n" +
+	"\topen_code\x18\x03 \x01(\v2\x16.google.protobuf.EmptyH\x00R\bopenCode\x120\n" +
+	"\x06gemini\x18\x04 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x06gemini\x12.\n" +
+	"\x05codex\x18\x05 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x05codex\x12(\n" +
+	"\x02pi\x18\x06 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x02piB\t\n" +
+	"\avariant*\xfe\x02\n" +
 	"\x12LifecycleEventType\x12$\n" +
 	" LIFECYCLE_EVENT_TYPE_UNSPECIFIED\x10\x00\x12$\n" +
 	"\x1cLIFECYCLE_EVENT_TYPE_STARTED\x10\x01\x1a\x02\b\x01\x12!\n" +
@@ -35501,7 +43928,7 @@ const file_task_proto_rawDesc = "" +
 	"\x1cLIFECYCLE_EVENT_TYPE_BLOCKED\x10\x06\x12$\n" +
 	" LIFECYCLE_EVENT_TYPE_IN_PROGRESS\x10\a\x12\"\n" +
 	"\x1eLIFECYCLE_EVENT_TYPE_SUCCEEDED\x10\b\x12\x1f\n" +
-	"\x1bLIFECYCLE_EVENT_TYPE_FAILED\x10\t*\xd7\x05\n" +
+	"\x1bLIFECYCLE_EVENT_TYPE_FAILED\x10\t*\xb2\x06\n" +
 	"\bToolType\x12\x15\n" +
 	"\x11RUN_SHELL_COMMAND\x10\x00\x12\x13\n" +
 	"\x0fSEARCH_CODEBASE\x10\x01\x12\x0e\n" +
@@ -35537,7 +43964,13 @@ const file_task_proto_rawDesc = "" +
 	"&TRANSFER_SHELL_COMMAND_CONTROL_TO_USER\x10\x1c\x12\x15\n" +
 	"\x11ASK_USER_QUESTION\x10\x1d\x12\x12\n" +
 	"\x0eSTART_AGENT_V2\x10\x1e\x12\x18\n" +
-	"\x14UPLOAD_FILE_ARTIFACT\x10\x1f*O\n" +
+	"\x14UPLOAD_FILE_ARTIFACT\x10\x1f\x12\x0e\n" +
+	"\n" +
+	"RUN_AGENTS\x10 \x12\x13\n" +
+	"\x0fSTART_RECORDING\x10!\x12\x12\n" +
+	"\x0eSTOP_RECORDING\x10\"\x12\v\n" +
+	"\aNARRATE\x10#\x12\x13\n" +
+	"\x0fWAIT_FOR_EVENTS\x10$*O\n" +
 	"\tAgentType\x12\x16\n" +
 	"\x12AGENT_TYPE_UNKNOWN\x10\x00\x12\x16\n" +
 	"\x12AGENT_TYPE_PRIMARY\x10\x01\x12\x12\n" +
@@ -35550,629 +43983,763 @@ const file_task_proto_rawDesc = "" +
 	"\x1dRISK_CATEGORY_EXTERNAL_CHANGE\x10\x04\x12\x17\n" +
 	"\x13RISK_CATEGORY_RISKY\x10\x05BKZAgithub.com/nrelab/cognix-proto-apis/apis/multi_agent/v1/gen/go;v1\x92\x03\x05\xd2>\x02\x10\x03b\beditionsp\xe8\a"
 
-var file_task_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
-var file_task_proto_msgTypes = make([]protoimpl.MessageInfo, 239)
+var file_task_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
+var file_task_proto_msgTypes = make([]protoimpl.MessageInfo, 291)
 var file_task_proto_goTypes = []any{
-	(LifecycleEventType)(0), // 0: cognix.multi_agent.v1.LifecycleEventType
-	(ToolType)(0),           // 1: cognix.multi_agent.v1.ToolType
-	(AgentType)(0),          // 2: cognix.multi_agent.v1.AgentType
-	(RiskCategory)(0),       // 3: cognix.multi_agent.v1.RiskCategory
-	(Message_ToolCall_InsertReviewComments_CommentSide)(0),        // 4: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentSide
-	(Message_ToolCall_UseComputer_Action_MouseButton)(0),          // 5: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseButton
-	(Message_ToolCall_UseComputer_Action_MouseWheel_Direction)(0), // 6: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.Direction
-	(RequestComputerUseResult_Approved_Platform)(0),               // 7: cognix.multi_agent.v1.RequestComputerUseResult.Approved.Platform
-	(*Task)(nil),                                               // 8: cognix.multi_agent.v1.Task
-	(*AgentEvent)(nil),                                         // 9: cognix.multi_agent.v1.AgentEvent
-	(*ReviewComments)(nil),                                     // 10: cognix.multi_agent.v1.ReviewComments
-	(*ReviewComment)(nil),                                      // 11: cognix.multi_agent.v1.ReviewComment
-	(*Message)(nil),                                            // 12: cognix.multi_agent.v1.Message
-	(*RunShellCommandResult)(nil),                              // 13: cognix.multi_agent.v1.RunShellCommandResult
-	(*ReadFilesResult)(nil),                                    // 14: cognix.multi_agent.v1.ReadFilesResult
-	(*SearchCodebaseResult)(nil),                               // 15: cognix.multi_agent.v1.SearchCodebaseResult
-	(*ApplyFileDiffsResult)(nil),                               // 16: cognix.multi_agent.v1.ApplyFileDiffsResult
-	(*SuggestCreatePlanResult)(nil),                            // 17: cognix.multi_agent.v1.SuggestCreatePlanResult
-	(*SuggestPlanResult)(nil),                                  // 18: cognix.multi_agent.v1.SuggestPlanResult
-	(*GrepResult)(nil),                                         // 19: cognix.multi_agent.v1.GrepResult
-	(*FileGlobResult)(nil),                                     // 20: cognix.multi_agent.v1.FileGlobResult
-	(*FileGlobV2Result)(nil),                                   // 21: cognix.multi_agent.v1.FileGlobV2Result
-	(*MCPResourceContent)(nil),                                 // 22: cognix.multi_agent.v1.MCPResourceContent
-	(*ReadMCPResourceResult)(nil),                              // 23: cognix.multi_agent.v1.ReadMCPResourceResult
-	(*WriteToLongRunningShellCommandResult)(nil),               // 24: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult
-	(*TransferShellCommandControlToUserResult)(nil),            // 25: cognix.multi_agent.v1.TransferShellCommandControlToUserResult
-	(*SuggestNewConversationResult)(nil),                       // 26: cognix.multi_agent.v1.SuggestNewConversationResult
-	(*ShellCommandFinished)(nil),                               // 27: cognix.multi_agent.v1.ShellCommandFinished
-	(*PermissionDenied)(nil),                                   // 28: cognix.multi_agent.v1.PermissionDenied
-	(*CallMCPToolResult)(nil),                                  // 29: cognix.multi_agent.v1.CallMCPToolResult
-	(*SuggestPromptResult)(nil),                                // 30: cognix.multi_agent.v1.SuggestPromptResult
-	(*OpenCodeReviewResult)(nil),                               // 31: cognix.multi_agent.v1.OpenCodeReviewResult
-	(*InitProjectResult)(nil),                                  // 32: cognix.multi_agent.v1.InitProjectResult
-	(*ReadDocumentsResult)(nil),                                // 33: cognix.multi_agent.v1.ReadDocumentsResult
-	(*EditDocumentsResult)(nil),                                // 34: cognix.multi_agent.v1.EditDocumentsResult
-	(*CreateDocumentsResult)(nil),                              // 35: cognix.multi_agent.v1.CreateDocumentsResult
-	(*ReadShellCommandOutputResult)(nil),                       // 36: cognix.multi_agent.v1.ReadShellCommandOutputResult
-	(*InsertReviewCommentsResult)(nil),                         // 37: cognix.multi_agent.v1.InsertReviewCommentsResult
-	(*Coordinates)(nil),                                        // 38: cognix.multi_agent.v1.Coordinates
-	(*UseComputerResult)(nil),                                  // 39: cognix.multi_agent.v1.UseComputerResult
-	(*ReadSkillResult)(nil),                                    // 40: cognix.multi_agent.v1.ReadSkillResult
-	(*ScreenDimensions)(nil),                                   // 41: cognix.multi_agent.v1.ScreenDimensions
-	(*RequestComputerUseResult)(nil),                           // 42: cognix.multi_agent.v1.RequestComputerUseResult
-	(*FetchConversationResult)(nil),                            // 43: cognix.multi_agent.v1.FetchConversationResult
-	(*ShellCommandError)(nil),                                  // 44: cognix.multi_agent.v1.ShellCommandError
-	(*UserQueryMode)(nil),                                      // 45: cognix.multi_agent.v1.UserQueryMode
-	(*StartAgent)(nil),                                         // 46: cognix.multi_agent.v1.StartAgent
-	(*StartAgentResult)(nil),                                   // 47: cognix.multi_agent.v1.StartAgentResult
-	(*StartAgentV2)(nil),                                       // 48: cognix.multi_agent.v1.StartAgentV2
-	(*StartAgentV2Result)(nil),                                 // 49: cognix.multi_agent.v1.StartAgentV2Result
-	(*SendMessageToAgent)(nil),                                 // 50: cognix.multi_agent.v1.SendMessageToAgent
-	(*SendMessageToAgentResult)(nil),                           // 51: cognix.multi_agent.v1.SendMessageToAgentResult
-	(*AskUserQuestion)(nil),                                    // 52: cognix.multi_agent.v1.AskUserQuestion
-	(*AskUserQuestionResult)(nil),                              // 53: cognix.multi_agent.v1.AskUserQuestionResult
-	(*UploadFileArtifact)(nil),                                 // 54: cognix.multi_agent.v1.UploadFileArtifact
-	(*UploadFileArtifactResult)(nil),                           // 55: cognix.multi_agent.v1.UploadFileArtifactResult
-	(*PassiveSuggestionResultType)(nil),                        // 56: cognix.multi_agent.v1.PassiveSuggestionResultType
-	(*RawImage)(nil),                                           // 57: cognix.multi_agent.v1.RawImage
-	(*Task_Dependencies)(nil),                                  // 58: cognix.multi_agent.v1.Task.Dependencies
-	(*AgentEvent_LifecycleEvent)(nil),                          // 59: cognix.multi_agent.v1.AgentEvent.LifecycleEvent
-	(*AgentEvent_LifecycleEvent_Errored)(nil),                  // 60: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Errored
-	(*AgentEvent_LifecycleEvent_Blocked)(nil),                  // 61: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Blocked
-	(*AgentEvent_LifecycleEvent_Failed)(nil),                   // 62: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Failed
-	(*ReviewComment_CommentedFile)(nil),                        // 63: cognix.multi_agent.v1.ReviewComment.CommentedFile
-	(*ReviewComment_CommentedDiffset)(nil),                     // 64: cognix.multi_agent.v1.ReviewComment.CommentedDiffset
-	(*Message_PassiveSuggestionResult)(nil),                    // 65: cognix.multi_agent.v1.Message.PassiveSuggestionResult
-	(*Message_MessagesReceivedFromAgents)(nil),                 // 66: cognix.multi_agent.v1.Message.MessagesReceivedFromAgents
-	(*Message_EventsFromAgents)(nil),                           // 67: cognix.multi_agent.v1.Message.EventsFromAgents
-	(*Message_UserQuery)(nil),                                  // 68: cognix.multi_agent.v1.Message.UserQuery
-	(*Message_SystemQuery)(nil),                                // 69: cognix.multi_agent.v1.Message.SystemQuery
-	(*Message_AutoCodeDiff)(nil),                               // 70: cognix.multi_agent.v1.Message.AutoCodeDiff
-	(*Message_ResumeConversation)(nil),                         // 71: cognix.multi_agent.v1.Message.ResumeConversation
-	(*Message_GeneratePassiveSuggestions)(nil),                 // 72: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions
-	(*Message_CreateNewProject)(nil),                           // 73: cognix.multi_agent.v1.Message.CreateNewProject
-	(*Message_CloneRepository)(nil),                            // 74: cognix.multi_agent.v1.Message.CloneRepository
-	(*Message_SummarizeConversation)(nil),                      // 75: cognix.multi_agent.v1.Message.SummarizeConversation
-	(*Message_AgentOutput)(nil),                                // 76: cognix.multi_agent.v1.Message.AgentOutput
-	(*Message_AgentReasoning)(nil),                             // 77: cognix.multi_agent.v1.Message.AgentReasoning
-	(*Message_Summarization)(nil),                              // 78: cognix.multi_agent.v1.Message.Summarization
-	(*Message_CodeReview)(nil),                                 // 79: cognix.multi_agent.v1.Message.CodeReview
-	(*Message_FetchReviewComments)(nil),                        // 80: cognix.multi_agent.v1.Message.FetchReviewComments
-	(*Message_ToolCall)(nil),                                   // 81: cognix.multi_agent.v1.Message.ToolCall
-	(*Message_ToolCallResult)(nil),                             // 82: cognix.multi_agent.v1.Message.ToolCallResult
-	(*Message_ServerEvent)(nil),                                // 83: cognix.multi_agent.v1.Message.ServerEvent
-	(*Message_UpdateTodos)(nil),                                // 84: cognix.multi_agent.v1.Message.UpdateTodos
-	(*Message_UpdateReviewComments)(nil),                       // 85: cognix.multi_agent.v1.Message.UpdateReviewComments
-	(*Message_WebSearch)(nil),                                  // 86: cognix.multi_agent.v1.Message.WebSearch
-	(*Message_WebFetch)(nil),                                   // 87: cognix.multi_agent.v1.Message.WebFetch
-	(*Message_DebugOutput)(nil),                                // 88: cognix.multi_agent.v1.Message.DebugOutput
-	(*Message_ArtifactEvent)(nil),                              // 89: cognix.multi_agent.v1.Message.ArtifactEvent
-	(*Message_InvokeSkill)(nil),                                // 90: cognix.multi_agent.v1.Message.InvokeSkill
-	(*Message_ModelUsed)(nil),                                  // 91: cognix.multi_agent.v1.Message.ModelUsed
-	(*Message_MessagesReceivedFromAgents_ReceivedMessage)(nil), // 92: cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.ReceivedMessage
-	nil, // 93: cognix.multi_agent.v1.Message.UserQuery.ReferencedAttachmentsEntry
-	(*Message_GeneratePassiveSuggestions_ShellCommandCompleted)(nil),  // 94: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted
-	(*Message_GeneratePassiveSuggestions_AgentResponseCompleted)(nil), // 95: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.AgentResponseCompleted
-	(*Message_Summarization_ConversationSummary)(nil),                 // 96: cognix.multi_agent.v1.Message.Summarization.ConversationSummary
-	(*Message_Summarization_ToolCallResultSummary)(nil),               // 97: cognix.multi_agent.v1.Message.Summarization.ToolCallResultSummary
-	(*Message_ToolCall_FetchConversation)(nil),                        // 98: cognix.multi_agent.v1.Message.ToolCall.FetchConversation
-	(*Message_ToolCall_Server)(nil),                                   // 99: cognix.multi_agent.v1.Message.ToolCall.Server
-	(*Message_ToolCall_RunShellCommand)(nil),                          // 100: cognix.multi_agent.v1.Message.ToolCall.RunShellCommand
-	(*Message_ToolCall_WriteToLongRunningShellCommand)(nil),           // 101: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand
-	(*Message_ToolCall_TransferShellCommandControlToUser)(nil),        // 102: cognix.multi_agent.v1.Message.ToolCall.TransferShellCommandControlToUser
-	(*Message_ToolCall_SuggestNewConversation)(nil),                   // 103: cognix.multi_agent.v1.Message.ToolCall.SuggestNewConversation
-	(*Message_ToolCall_ReadFiles)(nil),                                // 104: cognix.multi_agent.v1.Message.ToolCall.ReadFiles
-	(*Message_ToolCall_SearchCodebase)(nil),                           // 105: cognix.multi_agent.v1.Message.ToolCall.SearchCodebase
-	(*Message_ToolCall_ApplyFileDiffs)(nil),                           // 106: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs
-	(*Message_ToolCall_SuggestPlan)(nil),                              // 107: cognix.multi_agent.v1.Message.ToolCall.SuggestPlan
-	(*Message_ToolCall_SuggestCreatePlan)(nil),                        // 108: cognix.multi_agent.v1.Message.ToolCall.SuggestCreatePlan
-	(*Message_ToolCall_Grep)(nil),                                     // 109: cognix.multi_agent.v1.Message.ToolCall.Grep
-	(*Message_ToolCall_FileGlob)(nil),                                 // 110: cognix.multi_agent.v1.Message.ToolCall.FileGlob
-	(*Message_ToolCall_FileGlobV2)(nil),                               // 111: cognix.multi_agent.v1.Message.ToolCall.FileGlobV2
-	(*Message_ToolCall_ReadMCPResource)(nil),                          // 112: cognix.multi_agent.v1.Message.ToolCall.ReadMCPResource
-	(*Message_ToolCall_CallMCPTool)(nil),                              // 113: cognix.multi_agent.v1.Message.ToolCall.CallMCPTool
-	(*Message_ToolCall_SuggestPrompt)(nil),                            // 114: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt
-	(*Message_ToolCall_OpenCodeReview)(nil),                           // 115: cognix.multi_agent.v1.Message.ToolCall.OpenCodeReview
-	(*Message_ToolCall_InitProject)(nil),                              // 116: cognix.multi_agent.v1.Message.ToolCall.InitProject
-	(*Message_ToolCall_Subagent)(nil),                                 // 117: cognix.multi_agent.v1.Message.ToolCall.Subagent
-	(*Message_ToolCall_ReadDocuments)(nil),                            // 118: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments
-	(*Message_ToolCall_EditDocuments)(nil),                            // 119: cognix.multi_agent.v1.Message.ToolCall.EditDocuments
-	(*Message_ToolCall_CreateDocuments)(nil),                          // 120: cognix.multi_agent.v1.Message.ToolCall.CreateDocuments
-	(*Message_ToolCall_ReadShellCommandOutput)(nil),                   // 121: cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput
-	(*Message_ToolCall_InsertReviewComments)(nil),                     // 122: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments
-	(*Message_ToolCall_ReadSkill)(nil),                                // 123: cognix.multi_agent.v1.Message.ToolCall.ReadSkill
-	(*Message_ToolCall_UseComputer)(nil),                              // 124: cognix.multi_agent.v1.Message.ToolCall.UseComputer
-	(*Message_ToolCall_RequestComputerUse)(nil),                       // 125: cognix.multi_agent.v1.Message.ToolCall.RequestComputerUse
-	(*Message_ToolCall_ScreenshotParams)(nil),                         // 126: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams
-	(*Message_ToolCall_WriteToLongRunningShellCommand_Mode)(nil),      // 127: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode
-	(*Message_ToolCall_ReadFiles_File)(nil),                           // 128: cognix.multi_agent.v1.Message.ToolCall.ReadFiles.File
-	(*Message_ToolCall_ApplyFileDiffs_FileDiff)(nil),                  // 129: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.FileDiff
-	(*Message_ToolCall_ApplyFileDiffs_V4AFileUpdate)(nil),             // 130: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate
-	(*Message_ToolCall_ApplyFileDiffs_NewFile)(nil),                   // 131: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.NewFile
-	(*Message_ToolCall_ApplyFileDiffs_DeleteFile)(nil),                // 132: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.DeleteFile
-	(*Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk)(nil),        // 133: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk
-	(*Message_ToolCall_SuggestPrompt_InlineQueryBanner)(nil),          // 134: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.InlineQueryBanner
-	(*Message_ToolCall_SuggestPrompt_PromptChip)(nil),                 // 135: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.PromptChip
-	(*Message_ToolCall_Subagent_CLISubagent)(nil),                     // 136: cognix.multi_agent.v1.Message.ToolCall.Subagent.CLISubagent
-	(*Message_ToolCall_Subagent_ConversationSearchMetadata)(nil),      // 137: cognix.multi_agent.v1.Message.ToolCall.Subagent.ConversationSearchMetadata
-	(*Message_ToolCall_ReadDocuments_Document)(nil),                   // 138: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.Document
-	(*Message_ToolCall_EditDocuments_DocumentDiff)(nil),               // 139: cognix.multi_agent.v1.Message.ToolCall.EditDocuments.DocumentDiff
-	(*Message_ToolCall_CreateDocuments_NewDocument)(nil),              // 140: cognix.multi_agent.v1.Message.ToolCall.CreateDocuments.NewDocument
-	(*Message_ToolCall_InsertReviewComments_Comment)(nil),             // 141: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.Comment
-	(*Message_ToolCall_InsertReviewComments_CommentLocation)(nil),     // 142: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLocation
-	(*Message_ToolCall_InsertReviewComments_CommentLineRange)(nil),    // 143: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange
-	(*Message_ToolCall_UseComputer_Action)(nil),                       // 144: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action
-	(*Message_ToolCall_UseComputer_Action_MouseMove)(nil),             // 145: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseMove
-	(*Message_ToolCall_UseComputer_Action_MouseDown)(nil),             // 146: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown
-	(*Message_ToolCall_UseComputer_Action_MouseUp)(nil),               // 147: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseUp
-	(*Message_ToolCall_UseComputer_Action_MouseWheel)(nil),            // 148: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel
-	(*Message_ToolCall_UseComputer_Action_Wait)(nil),                  // 149: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Wait
-	(*Message_ToolCall_UseComputer_Action_TypeText)(nil),              // 150: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.TypeText
-	(*Message_ToolCall_UseComputer_Action_Key)(nil),                   // 151: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Key
-	(*Message_ToolCall_UseComputer_Action_KeyDown)(nil),               // 152: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyDown
-	(*Message_ToolCall_UseComputer_Action_KeyUp)(nil),                 // 153: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyUp
-	(*Message_ToolCall_ScreenshotParams_Region)(nil),                  // 154: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region
-	(*Message_ToolCallResult_ServerResult)(nil),                       // 155: cognix.multi_agent.v1.Message.ToolCallResult.ServerResult
-	(*Message_ToolCallResult_SubagentResult)(nil),                     // 156: cognix.multi_agent.v1.Message.ToolCallResult.SubagentResult
-	(*Message_UpdateReviewComments_AddressReviewComments)(nil),        // 157: cognix.multi_agent.v1.Message.UpdateReviewComments.AddressReviewComments
-	(*Message_WebSearch_Status)(nil),                                  // 158: cognix.multi_agent.v1.Message.WebSearch.Status
-	(*Message_WebSearch_Status_Searching)(nil),                        // 159: cognix.multi_agent.v1.Message.WebSearch.Status.Searching
-	(*Message_WebSearch_Status_Success)(nil),                          // 160: cognix.multi_agent.v1.Message.WebSearch.Status.Success
-	(*Message_WebSearch_Status_Success_SearchedPage)(nil),             // 161: cognix.multi_agent.v1.Message.WebSearch.Status.Success.SearchedPage
-	(*Message_WebFetch_Status)(nil),                                   // 162: cognix.multi_agent.v1.Message.WebFetch.Status
-	(*Message_WebFetch_Status_Fetching)(nil),                          // 163: cognix.multi_agent.v1.Message.WebFetch.Status.Fetching
-	(*Message_WebFetch_Status_Success)(nil),                           // 164: cognix.multi_agent.v1.Message.WebFetch.Status.Success
-	(*Message_WebFetch_Status_Success_FetchedPage)(nil),               // 165: cognix.multi_agent.v1.Message.WebFetch.Status.Success.FetchedPage
-	(*Message_ArtifactEvent_PullRequestArtifact)(nil),                 // 166: cognix.multi_agent.v1.Message.ArtifactEvent.PullRequestArtifact
-	(*Message_ArtifactEvent_ScreenshotArtifact)(nil),                  // 167: cognix.multi_agent.v1.Message.ArtifactEvent.ScreenshotArtifact
-	(*Message_ArtifactEvent_FileArtifact)(nil),                        // 168: cognix.multi_agent.v1.Message.ArtifactEvent.FileArtifact
-	(*Message_ArtifactEvent_PlanArtifact)(nil),                        // 169: cognix.multi_agent.v1.Message.ArtifactEvent.PlanArtifact
-	(*Message_ArtifactEvent_ConversationArtifact)(nil),                // 170: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact
-	(*Message_ArtifactEvent_ArtifactCreated)(nil),                     // 171: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated
-	(*Message_ArtifactEvent_ForkArtifacts)(nil),                       // 172: cognix.multi_agent.v1.Message.ArtifactEvent.ForkArtifacts
-	(*ReadFilesResult_TextFilesSuccess)(nil),                          // 173: cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccess
-	(*ReadFilesResult_AnyFilesSuccess)(nil),                           // 174: cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess
-	(*ReadFilesResult_Error)(nil),                                     // 175: cognix.multi_agent.v1.ReadFilesResult.Error
-	(*SearchCodebaseResult_Success)(nil),                              // 176: cognix.multi_agent.v1.SearchCodebaseResult.Success
-	(*SearchCodebaseResult_Error)(nil),                                // 177: cognix.multi_agent.v1.SearchCodebaseResult.Error
-	(*ApplyFileDiffsResult_Success)(nil),                              // 178: cognix.multi_agent.v1.ApplyFileDiffsResult.Success
-	(*ApplyFileDiffsResult_Error)(nil),                                // 179: cognix.multi_agent.v1.ApplyFileDiffsResult.Error
-	(*ApplyFileDiffsResult_Success_UpdatedFileContent)(nil),           // 180: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.UpdatedFileContent
-	(*ApplyFileDiffsResult_Success_DeletedFile)(nil),                  // 181: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.DeletedFile
-	(*SuggestPlanResult_UserEditedPlan)(nil),                          // 182: cognix.multi_agent.v1.SuggestPlanResult.UserEditedPlan
-	(*GrepResult_Success)(nil),                                        // 183: cognix.multi_agent.v1.GrepResult.Success
-	(*GrepResult_Error)(nil),                                          // 184: cognix.multi_agent.v1.GrepResult.Error
-	(*GrepResult_Success_GrepFileMatch)(nil),                          // 185: cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch
-	(*GrepResult_Success_GrepFileMatch_GrepLineMatch)(nil),            // 186: cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch.GrepLineMatch
-	(*FileGlobResult_Success)(nil),                                    // 187: cognix.multi_agent.v1.FileGlobResult.Success
-	(*FileGlobResult_Error)(nil),                                      // 188: cognix.multi_agent.v1.FileGlobResult.Error
-	(*FileGlobV2Result_Success)(nil),                                  // 189: cognix.multi_agent.v1.FileGlobV2Result.Success
-	(*FileGlobV2Result_Error)(nil),                                    // 190: cognix.multi_agent.v1.FileGlobV2Result.Error
-	(*FileGlobV2Result_Success_FileGlobMatch)(nil),                    // 191: cognix.multi_agent.v1.FileGlobV2Result.Success.FileGlobMatch
-	(*MCPResourceContent_Text)(nil),                                   // 192: cognix.multi_agent.v1.MCPResourceContent.Text
-	(*MCPResourceContent_Binary)(nil),                                 // 193: cognix.multi_agent.v1.MCPResourceContent.Binary
-	(*ReadMCPResourceResult_Success)(nil),                             // 194: cognix.multi_agent.v1.ReadMCPResourceResult.Success
-	(*ReadMCPResourceResult_Error)(nil),                               // 195: cognix.multi_agent.v1.ReadMCPResourceResult.Error
-	(*SuggestNewConversationResult_Accepted)(nil),                     // 196: cognix.multi_agent.v1.SuggestNewConversationResult.Accepted
-	(*SuggestNewConversationResult_Rejected)(nil),                     // 197: cognix.multi_agent.v1.SuggestNewConversationResult.Rejected
-	(*CallMCPToolResult_Success)(nil),                                 // 198: cognix.multi_agent.v1.CallMCPToolResult.Success
-	(*CallMCPToolResult_Error)(nil),                                   // 199: cognix.multi_agent.v1.CallMCPToolResult.Error
-	(*CallMCPToolResult_Success_Result)(nil),                          // 200: cognix.multi_agent.v1.CallMCPToolResult.Success.Result
-	(*CallMCPToolResult_Success_Result_Text)(nil),                     // 201: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Text
-	(*CallMCPToolResult_Success_Result_Image)(nil),                    // 202: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Image
-	(*ReadDocumentsResult_Success)(nil),                               // 203: cognix.multi_agent.v1.ReadDocumentsResult.Success
-	(*ReadDocumentsResult_Error)(nil),                                 // 204: cognix.multi_agent.v1.ReadDocumentsResult.Error
-	(*EditDocumentsResult_Success)(nil),                               // 205: cognix.multi_agent.v1.EditDocumentsResult.Success
-	(*EditDocumentsResult_Error)(nil),                                 // 206: cognix.multi_agent.v1.EditDocumentsResult.Error
-	(*CreateDocumentsResult_Success)(nil),                             // 207: cognix.multi_agent.v1.CreateDocumentsResult.Success
-	(*CreateDocumentsResult_Error)(nil),                               // 208: cognix.multi_agent.v1.CreateDocumentsResult.Error
-	(*InsertReviewCommentsResult_Success)(nil),                        // 209: cognix.multi_agent.v1.InsertReviewCommentsResult.Success
-	(*InsertReviewCommentsResult_Error)(nil),                          // 210: cognix.multi_agent.v1.InsertReviewCommentsResult.Error
-	(*UseComputerResult_Success)(nil),                                 // 211: cognix.multi_agent.v1.UseComputerResult.Success
-	(*UseComputerResult_Error)(nil),                                   // 212: cognix.multi_agent.v1.UseComputerResult.Error
-	(*ReadSkillResult_Success)(nil),                                   // 213: cognix.multi_agent.v1.ReadSkillResult.Success
-	(*ReadSkillResult_Error)(nil),                                     // 214: cognix.multi_agent.v1.ReadSkillResult.Error
-	(*RequestComputerUseResult_Approved)(nil),                         // 215: cognix.multi_agent.v1.RequestComputerUseResult.Approved
-	(*RequestComputerUseResult_Rejected)(nil),                         // 216: cognix.multi_agent.v1.RequestComputerUseResult.Rejected
-	(*RequestComputerUseResult_Error)(nil),                            // 217: cognix.multi_agent.v1.RequestComputerUseResult.Error
-	(*FetchConversationResult_Success)(nil),                           // 218: cognix.multi_agent.v1.FetchConversationResult.Success
-	(*FetchConversationResult_Error)(nil),                             // 219: cognix.multi_agent.v1.FetchConversationResult.Error
-	(*StartAgent_LifecycleSubscription)(nil),                          // 220: cognix.multi_agent.v1.StartAgent.LifecycleSubscription
-	(*StartAgent_ExecutionMode)(nil),                                  // 221: cognix.multi_agent.v1.StartAgent.ExecutionMode
-	(*StartAgent_ExecutionMode_Remote)(nil),                           // 222: cognix.multi_agent.v1.StartAgent.ExecutionMode.Remote
-	(*StartAgentResult_Success)(nil),                                  // 223: cognix.multi_agent.v1.StartAgentResult.Success
-	(*StartAgentResult_Error)(nil),                                    // 224: cognix.multi_agent.v1.StartAgentResult.Error
-	(*StartAgentV2_LifecycleSubscription)(nil),                        // 225: cognix.multi_agent.v1.StartAgentV2.LifecycleSubscription
-	(*StartAgentV2_ExecutionMode)(nil),                                // 226: cognix.multi_agent.v1.StartAgentV2.ExecutionMode
-	(*StartAgentV2_ExecutionMode_Harness)(nil),                        // 227: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Harness
-	(*StartAgentV2_ExecutionMode_Local)(nil),                          // 228: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Local
-	(*StartAgentV2_ExecutionMode_Remote)(nil),                         // 229: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote
-	(*StartAgentV2Result_Success)(nil),                                // 230: cognix.multi_agent.v1.StartAgentV2Result.Success
-	(*StartAgentV2Result_Error)(nil),                                  // 231: cognix.multi_agent.v1.StartAgentV2Result.Error
-	(*SendMessageToAgentResult_Success)(nil),                          // 232: cognix.multi_agent.v1.SendMessageToAgentResult.Success
-	(*SendMessageToAgentResult_Error)(nil),                            // 233: cognix.multi_agent.v1.SendMessageToAgentResult.Error
-	(*AskUserQuestion_Option)(nil),                                    // 234: cognix.multi_agent.v1.AskUserQuestion.Option
-	(*AskUserQuestion_MultipleChoice)(nil),                            // 235: cognix.multi_agent.v1.AskUserQuestion.MultipleChoice
-	(*AskUserQuestion_Question)(nil),                                  // 236: cognix.multi_agent.v1.AskUserQuestion.Question
-	(*AskUserQuestionResult_Success)(nil),                             // 237: cognix.multi_agent.v1.AskUserQuestionResult.Success
-	(*AskUserQuestionResult_Error)(nil),                               // 238: cognix.multi_agent.v1.AskUserQuestionResult.Error
-	(*AskUserQuestionResult_AnswerItem)(nil),                          // 239: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem
-	(*AskUserQuestionResult_AnswerItem_MultipleChoiceAnswer)(nil),     // 240: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.MultipleChoiceAnswer
-	(*UploadFileArtifactResult_Success)(nil),                          // 241: cognix.multi_agent.v1.UploadFileArtifactResult.Success
-	(*UploadFileArtifactResult_Error)(nil),                            // 242: cognix.multi_agent.v1.UploadFileArtifactResult.Error
-	(*PassiveSuggestionResultType_AgentResponseCompleted)(nil),        // 243: cognix.multi_agent.v1.PassiveSuggestionResultType.AgentResponseCompleted
-	(*PassiveSuggestionResultType_Prompt)(nil),                        // 244: cognix.multi_agent.v1.PassiveSuggestionResultType.Prompt
-	(*PassiveSuggestionResultType_CodeDiff)(nil),                      // 245: cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff
-	(*PassiveSuggestionResultType_CodeDiff_Diff)(nil),                 // 246: cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff.Diff
-	(*timestamppb.Timestamp)(nil),                                     // 247: google.protobuf.Timestamp
-	(*DiffSet)(nil),                                                   // 248: cognix.multi_agent.v1.DiffSet
-	(*DiffHunk)(nil),                                                  // 249: cognix.multi_agent.v1.DiffHunk
-	(*Citation)(nil),                                                  // 250: cognix.multi_agent.v1.Citation
-	(*LongRunningShellCommandSnapshot)(nil),                           // 251: cognix.multi_agent.v1.LongRunningShellCommandSnapshot
-	(*emptypb.Empty)(nil),                                             // 252: google.protobuf.Empty
-	(*FilePathReference)(nil),                                         // 253: cognix.multi_agent.v1.FilePathReference
-	(*ExecutedShellCommand)(nil),                                      // 254: cognix.multi_agent.v1.ExecutedShellCommand
-	(*CurrentRef)(nil),                                                // 255: cognix.multi_agent.v1.CurrentRef
-	(*BaseRef)(nil),                                                   // 256: cognix.multi_agent.v1.BaseRef
-	(*InputContext)(nil),                                              // 257: cognix.multi_agent.v1.InputContext
-	(*Attachment)(nil),                                                // 258: cognix.multi_agent.v1.Attachment
-	(*durationpb.Duration)(nil),                                       // 259: google.protobuf.Duration
-	(*CreateTodoList)(nil),                                            // 260: cognix.multi_agent.v1.CreateTodoList
-	(*UpdatePendingTodos)(nil),                                        // 261: cognix.multi_agent.v1.UpdatePendingTodos
-	(*MarkTodosCompleted)(nil),                                        // 262: cognix.multi_agent.v1.MarkTodosCompleted
-	(*Skill)(nil),                                                     // 263: cognix.multi_agent.v1.Skill
-	(*AnyFileContent)(nil),                                            // 264: cognix.multi_agent.v1.AnyFileContent
-	(*structpb.Struct)(nil),                                           // 265: google.protobuf.Struct
-	(*FileContentLineRange)(nil),                                      // 266: cognix.multi_agent.v1.FileContentLineRange
-	(*FileContent)(nil),                                               // 267: cognix.multi_agent.v1.FileContent
-	(*DocumentContent)(nil),                                           // 268: cognix.multi_agent.v1.DocumentContent
-	(*SkillRef)(nil),                                                  // 269: cognix.multi_agent.v1.SkillRef
+	(LifecycleEventType)(0),              // 0: cognix.multi_agent.v1.LifecycleEventType
+	(ToolType)(0),                        // 1: cognix.multi_agent.v1.ToolType
+	(AgentType)(0),                       // 2: cognix.multi_agent.v1.AgentType
+	(RiskCategory)(0),                    // 3: cognix.multi_agent.v1.RiskCategory
+	(Message_RequestMetadata_Outcome)(0), // 4: cognix.multi_agent.v1.Message.RequestMetadata.Outcome
+	(Message_ToolCall_InsertReviewComments_CommentSide)(0),        // 5: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentSide
+	(Message_ToolCall_UseComputer_Action_MouseButton)(0),          // 6: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseButton
+	(Message_ToolCall_UseComputer_Action_MouseWheel_Direction)(0), // 7: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.Direction
+	(RequestComputerUseResult_Approved_Platform)(0),               // 8: cognix.multi_agent.v1.RequestComputerUseResult.Approved.Platform
+	(StopRecordingResult_CompletionStatus)(0),                     // 9: cognix.multi_agent.v1.StopRecordingResult.CompletionStatus
+	(*Task)(nil),                                               // 10: cognix.multi_agent.v1.Task
+	(*AgentEvent)(nil),                                         // 11: cognix.multi_agent.v1.AgentEvent
+	(*ReviewComments)(nil),                                     // 12: cognix.multi_agent.v1.ReviewComments
+	(*ReviewComment)(nil),                                      // 13: cognix.multi_agent.v1.ReviewComment
+	(*Message)(nil),                                            // 14: cognix.multi_agent.v1.Message
+	(*RunShellCommandResult)(nil),                              // 15: cognix.multi_agent.v1.RunShellCommandResult
+	(*ReadFilesResult)(nil),                                    // 16: cognix.multi_agent.v1.ReadFilesResult
+	(*SearchCodebaseResult)(nil),                               // 17: cognix.multi_agent.v1.SearchCodebaseResult
+	(*ApplyFileDiffsResult)(nil),                               // 18: cognix.multi_agent.v1.ApplyFileDiffsResult
+	(*SuggestCreatePlanResult)(nil),                            // 19: cognix.multi_agent.v1.SuggestCreatePlanResult
+	(*SuggestPlanResult)(nil),                                  // 20: cognix.multi_agent.v1.SuggestPlanResult
+	(*GrepResult)(nil),                                         // 21: cognix.multi_agent.v1.GrepResult
+	(*FileGlobResult)(nil),                                     // 22: cognix.multi_agent.v1.FileGlobResult
+	(*FileGlobV2Result)(nil),                                   // 23: cognix.multi_agent.v1.FileGlobV2Result
+	(*MCPResourceContent)(nil),                                 // 24: cognix.multi_agent.v1.MCPResourceContent
+	(*ReadMCPResourceResult)(nil),                              // 25: cognix.multi_agent.v1.ReadMCPResourceResult
+	(*WriteToLongRunningShellCommandResult)(nil),               // 26: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult
+	(*TransferShellCommandControlToUserResult)(nil),            // 27: cognix.multi_agent.v1.TransferShellCommandControlToUserResult
+	(*SuggestNewConversationResult)(nil),                       // 28: cognix.multi_agent.v1.SuggestNewConversationResult
+	(*ShellCommandFinished)(nil),                               // 29: cognix.multi_agent.v1.ShellCommandFinished
+	(*PermissionDenied)(nil),                                   // 30: cognix.multi_agent.v1.PermissionDenied
+	(*CallMCPToolResult)(nil),                                  // 31: cognix.multi_agent.v1.CallMCPToolResult
+	(*SuggestPromptResult)(nil),                                // 32: cognix.multi_agent.v1.SuggestPromptResult
+	(*OpenCodeReviewResult)(nil),                               // 33: cognix.multi_agent.v1.OpenCodeReviewResult
+	(*InitProjectResult)(nil),                                  // 34: cognix.multi_agent.v1.InitProjectResult
+	(*ReadDocumentsResult)(nil),                                // 35: cognix.multi_agent.v1.ReadDocumentsResult
+	(*EditDocumentsResult)(nil),                                // 36: cognix.multi_agent.v1.EditDocumentsResult
+	(*CreateDocumentsResult)(nil),                              // 37: cognix.multi_agent.v1.CreateDocumentsResult
+	(*ReadShellCommandOutputResult)(nil),                       // 38: cognix.multi_agent.v1.ReadShellCommandOutputResult
+	(*InsertReviewCommentsResult)(nil),                         // 39: cognix.multi_agent.v1.InsertReviewCommentsResult
+	(*Coordinates)(nil),                                        // 40: cognix.multi_agent.v1.Coordinates
+	(*UseComputerResult)(nil),                                  // 41: cognix.multi_agent.v1.UseComputerResult
+	(*ReadSkillResult)(nil),                                    // 42: cognix.multi_agent.v1.ReadSkillResult
+	(*ScreenDimensions)(nil),                                   // 43: cognix.multi_agent.v1.ScreenDimensions
+	(*RequestComputerUseResult)(nil),                           // 44: cognix.multi_agent.v1.RequestComputerUseResult
+	(*FetchConversationResult)(nil),                            // 45: cognix.multi_agent.v1.FetchConversationResult
+	(*ShellCommandError)(nil),                                  // 46: cognix.multi_agent.v1.ShellCommandError
+	(*UserQueryMode)(nil),                                      // 47: cognix.multi_agent.v1.UserQueryMode
+	(*StartAgent)(nil),                                         // 48: cognix.multi_agent.v1.StartAgent
+	(*StartAgentResult)(nil),                                   // 49: cognix.multi_agent.v1.StartAgentResult
+	(*StartAgentV2)(nil),                                       // 50: cognix.multi_agent.v1.StartAgentV2
+	(*StartAgentV2Result)(nil),                                 // 51: cognix.multi_agent.v1.StartAgentV2Result
+	(*SendMessageToAgent)(nil),                                 // 52: cognix.multi_agent.v1.SendMessageToAgent
+	(*SendMessageToAgentResult)(nil),                           // 53: cognix.multi_agent.v1.SendMessageToAgentResult
+	(*AskUserQuestion)(nil),                                    // 54: cognix.multi_agent.v1.AskUserQuestion
+	(*AskUserQuestionResult)(nil),                              // 55: cognix.multi_agent.v1.AskUserQuestionResult
+	(*UploadFileArtifact)(nil),                                 // 56: cognix.multi_agent.v1.UploadFileArtifact
+	(*UploadFileArtifactResult)(nil),                           // 57: cognix.multi_agent.v1.UploadFileArtifactResult
+	(*RunAgents)(nil),                                          // 58: cognix.multi_agent.v1.RunAgents
+	(*WaitForEventsResult)(nil),                                // 59: cognix.multi_agent.v1.WaitForEventsResult
+	(*PassiveSuggestionResultType)(nil),                        // 60: cognix.multi_agent.v1.PassiveSuggestionResultType
+	(*RawImage)(nil),                                           // 61: cognix.multi_agent.v1.RawImage
+	(*StoredScreenshotRef)(nil),                                // 62: cognix.multi_agent.v1.StoredScreenshotRef
+	(*WindowInfo)(nil),                                         // 63: cognix.multi_agent.v1.WindowInfo
+	(*StartRecordingResult)(nil),                               // 64: cognix.multi_agent.v1.StartRecordingResult
+	(*NarrateResult)(nil),                                      // 65: cognix.multi_agent.v1.NarrateResult
+	(*StopRecordingResult)(nil),                                // 66: cognix.multi_agent.v1.StopRecordingResult
+	(*RunAgentsResult)(nil),                                    // 67: cognix.multi_agent.v1.RunAgentsResult
+	(*OrchestrationConfig)(nil),                                // 68: cognix.multi_agent.v1.OrchestrationConfig
+	(*OrchestrationStatus)(nil),                                // 69: cognix.multi_agent.v1.OrchestrationStatus
+	(*Harness)(nil),                                            // 70: cognix.multi_agent.v1.Harness
+	(*Task_Dependencies)(nil),                                  // 71: cognix.multi_agent.v1.Task.Dependencies
+	(*AgentEvent_LifecycleEvent)(nil),                          // 72: cognix.multi_agent.v1.AgentEvent.LifecycleEvent
+	(*AgentEvent_LifecycleEvent_Errored)(nil),                  // 73: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Errored
+	(*AgentEvent_LifecycleEvent_Blocked)(nil),                  // 74: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Blocked
+	(*AgentEvent_LifecycleEvent_Failed)(nil),                   // 75: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Failed
+	(*ReviewComment_CommentedFile)(nil),                        // 76: cognix.multi_agent.v1.ReviewComment.CommentedFile
+	(*ReviewComment_CommentedDiffset)(nil),                     // 77: cognix.multi_agent.v1.ReviewComment.CommentedDiffset
+	(*Message_RequestMetadata)(nil),                            // 78: cognix.multi_agent.v1.Message.RequestMetadata
+	(*Message_OrchestrationConfigSnapshot)(nil),                // 79: cognix.multi_agent.v1.Message.OrchestrationConfigSnapshot
+	(*Message_PassiveSuggestionResult)(nil),                    // 80: cognix.multi_agent.v1.Message.PassiveSuggestionResult
+	(*Message_MessagesReceivedFromAgents)(nil),                 // 81: cognix.multi_agent.v1.Message.MessagesReceivedFromAgents
+	(*Message_EventsFromAgents)(nil),                           // 82: cognix.multi_agent.v1.Message.EventsFromAgents
+	(*Message_UserQuery)(nil),                                  // 83: cognix.multi_agent.v1.Message.UserQuery
+	(*Message_SystemQuery)(nil),                                // 84: cognix.multi_agent.v1.Message.SystemQuery
+	(*Message_AutoCodeDiff)(nil),                               // 85: cognix.multi_agent.v1.Message.AutoCodeDiff
+	(*Message_ResumeConversation)(nil),                         // 86: cognix.multi_agent.v1.Message.ResumeConversation
+	(*Message_GeneratePassiveSuggestions)(nil),                 // 87: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions
+	(*Message_CreateNewProject)(nil),                           // 88: cognix.multi_agent.v1.Message.CreateNewProject
+	(*Message_CloneRepository)(nil),                            // 89: cognix.multi_agent.v1.Message.CloneRepository
+	(*Message_SummarizeConversation)(nil),                      // 90: cognix.multi_agent.v1.Message.SummarizeConversation
+	(*Message_AgentOutput)(nil),                                // 91: cognix.multi_agent.v1.Message.AgentOutput
+	(*Message_AgentReasoning)(nil),                             // 92: cognix.multi_agent.v1.Message.AgentReasoning
+	(*Message_Summarization)(nil),                              // 93: cognix.multi_agent.v1.Message.Summarization
+	(*Message_CodeReview)(nil),                                 // 94: cognix.multi_agent.v1.Message.CodeReview
+	(*Message_FetchReviewComments)(nil),                        // 95: cognix.multi_agent.v1.Message.FetchReviewComments
+	(*Message_ToolCall)(nil),                                   // 96: cognix.multi_agent.v1.Message.ToolCall
+	(*Message_ToolCallResult)(nil),                             // 97: cognix.multi_agent.v1.Message.ToolCallResult
+	(*Message_ServerEvent)(nil),                                // 98: cognix.multi_agent.v1.Message.ServerEvent
+	(*Message_UpdateTodos)(nil),                                // 99: cognix.multi_agent.v1.Message.UpdateTodos
+	(*Message_UpdateReviewComments)(nil),                       // 100: cognix.multi_agent.v1.Message.UpdateReviewComments
+	(*Message_WebSearch)(nil),                                  // 101: cognix.multi_agent.v1.Message.WebSearch
+	(*Message_WebFetch)(nil),                                   // 102: cognix.multi_agent.v1.Message.WebFetch
+	(*Message_DebugOutput)(nil),                                // 103: cognix.multi_agent.v1.Message.DebugOutput
+	(*Message_ArtifactEvent)(nil),                              // 104: cognix.multi_agent.v1.Message.ArtifactEvent
+	(*Message_InvokeSkill)(nil),                                // 105: cognix.multi_agent.v1.Message.InvokeSkill
+	(*Message_ModelUsed)(nil),                                  // 106: cognix.multi_agent.v1.Message.ModelUsed
+	(*Message_RequestMetadata_ToolCallSummary)(nil),            // 107: cognix.multi_agent.v1.Message.RequestMetadata.ToolCallSummary
+	(*Message_RequestMetadata_ContextWindow)(nil),              // 108: cognix.multi_agent.v1.Message.RequestMetadata.ContextWindow
+	(*Message_MessagesReceivedFromAgents_ReceivedMessage)(nil), // 109: cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.ReceivedMessage
+	nil, // 110: cognix.multi_agent.v1.Message.UserQuery.ReferencedAttachmentsEntry
+	(*Message_GeneratePassiveSuggestions_ShellCommandCompleted)(nil),    // 111: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted
+	(*Message_GeneratePassiveSuggestions_AgentResponseCompleted)(nil),   // 112: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.AgentResponseCompleted
+	(*Message_Summarization_ConversationSummary)(nil),                   // 113: cognix.multi_agent.v1.Message.Summarization.ConversationSummary
+	(*Message_Summarization_ToolCallResultSummary)(nil),                 // 114: cognix.multi_agent.v1.Message.Summarization.ToolCallResultSummary
+	(*Message_ToolCall_ComputerUseTarget)(nil),                          // 115: cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget
+	(*Message_ToolCall_StartRecording)(nil),                             // 116: cognix.multi_agent.v1.Message.ToolCall.StartRecording
+	(*Message_ToolCall_StopRecording)(nil),                              // 117: cognix.multi_agent.v1.Message.ToolCall.StopRecording
+	(*Message_ToolCall_Narrate)(nil),                                    // 118: cognix.multi_agent.v1.Message.ToolCall.Narrate
+	(*Message_ToolCall_WaitForEvents)(nil),                              // 119: cognix.multi_agent.v1.Message.ToolCall.WaitForEvents
+	(*Message_ToolCall_FetchConversation)(nil),                          // 120: cognix.multi_agent.v1.Message.ToolCall.FetchConversation
+	(*Message_ToolCall_Server)(nil),                                     // 121: cognix.multi_agent.v1.Message.ToolCall.Server
+	(*Message_ToolCall_RunShellCommand)(nil),                            // 122: cognix.multi_agent.v1.Message.ToolCall.RunShellCommand
+	(*Message_ToolCall_WriteToLongRunningShellCommand)(nil),             // 123: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand
+	(*Message_ToolCall_TransferShellCommandControlToUser)(nil),          // 124: cognix.multi_agent.v1.Message.ToolCall.TransferShellCommandControlToUser
+	(*Message_ToolCall_SuggestNewConversation)(nil),                     // 125: cognix.multi_agent.v1.Message.ToolCall.SuggestNewConversation
+	(*Message_ToolCall_ReadFiles)(nil),                                  // 126: cognix.multi_agent.v1.Message.ToolCall.ReadFiles
+	(*Message_ToolCall_SearchCodebase)(nil),                             // 127: cognix.multi_agent.v1.Message.ToolCall.SearchCodebase
+	(*Message_ToolCall_ApplyFileDiffs)(nil),                             // 128: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs
+	(*Message_ToolCall_SuggestPlan)(nil),                                // 129: cognix.multi_agent.v1.Message.ToolCall.SuggestPlan
+	(*Message_ToolCall_SuggestCreatePlan)(nil),                          // 130: cognix.multi_agent.v1.Message.ToolCall.SuggestCreatePlan
+	(*Message_ToolCall_Grep)(nil),                                       // 131: cognix.multi_agent.v1.Message.ToolCall.Grep
+	(*Message_ToolCall_FileGlob)(nil),                                   // 132: cognix.multi_agent.v1.Message.ToolCall.FileGlob
+	(*Message_ToolCall_FileGlobV2)(nil),                                 // 133: cognix.multi_agent.v1.Message.ToolCall.FileGlobV2
+	(*Message_ToolCall_ReadMCPResource)(nil),                            // 134: cognix.multi_agent.v1.Message.ToolCall.ReadMCPResource
+	(*Message_ToolCall_CallMCPTool)(nil),                                // 135: cognix.multi_agent.v1.Message.ToolCall.CallMCPTool
+	(*Message_ToolCall_SuggestPrompt)(nil),                              // 136: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt
+	(*Message_ToolCall_OpenCodeReview)(nil),                             // 137: cognix.multi_agent.v1.Message.ToolCall.OpenCodeReview
+	(*Message_ToolCall_InitProject)(nil),                                // 138: cognix.multi_agent.v1.Message.ToolCall.InitProject
+	(*Message_ToolCall_Subagent)(nil),                                   // 139: cognix.multi_agent.v1.Message.ToolCall.Subagent
+	(*Message_ToolCall_ReadDocuments)(nil),                              // 140: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments
+	(*Message_ToolCall_EditDocuments)(nil),                              // 141: cognix.multi_agent.v1.Message.ToolCall.EditDocuments
+	(*Message_ToolCall_CreateDocuments)(nil),                            // 142: cognix.multi_agent.v1.Message.ToolCall.CreateDocuments
+	(*Message_ToolCall_ReadShellCommandOutput)(nil),                     // 143: cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput
+	(*Message_ToolCall_InsertReviewComments)(nil),                       // 144: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments
+	(*Message_ToolCall_ReadSkill)(nil),                                  // 145: cognix.multi_agent.v1.Message.ToolCall.ReadSkill
+	(*Message_ToolCall_UseComputer)(nil),                                // 146: cognix.multi_agent.v1.Message.ToolCall.UseComputer
+	(*Message_ToolCall_RequestComputerUse)(nil),                         // 147: cognix.multi_agent.v1.Message.ToolCall.RequestComputerUse
+	(*Message_ToolCall_ScreenshotParams)(nil),                           // 148: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams
+	(*Message_ToolCall_ComputerUseTarget_Window)(nil),                   // 149: cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.Window
+	(*Message_ToolCall_StartRecording_Limits)(nil),                      // 150: cognix.multi_agent.v1.Message.ToolCall.StartRecording.Limits
+	(*Message_ToolCall_WriteToLongRunningShellCommand_Mode)(nil),        // 151: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode
+	(*Message_ToolCall_ReadFiles_File)(nil),                             // 152: cognix.multi_agent.v1.Message.ToolCall.ReadFiles.File
+	(*Message_ToolCall_ApplyFileDiffs_FileDiff)(nil),                    // 153: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.FileDiff
+	(*Message_ToolCall_ApplyFileDiffs_V4AFileUpdate)(nil),               // 154: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate
+	(*Message_ToolCall_ApplyFileDiffs_NewFile)(nil),                     // 155: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.NewFile
+	(*Message_ToolCall_ApplyFileDiffs_DeleteFile)(nil),                  // 156: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.DeleteFile
+	(*Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk)(nil),          // 157: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk
+	(*Message_ToolCall_ApplyFileDiffs_V4AFileUpdate_Hunk_LineData)(nil), // 158: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk.LineData
+	(*Message_ToolCall_SuggestPrompt_InlineQueryBanner)(nil),            // 159: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.InlineQueryBanner
+	(*Message_ToolCall_SuggestPrompt_PromptChip)(nil),                   // 160: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.PromptChip
+	(*Message_ToolCall_Subagent_CLISubagent)(nil),                       // 161: cognix.multi_agent.v1.Message.ToolCall.Subagent.CLISubagent
+	(*Message_ToolCall_Subagent_ConversationSearchMetadata)(nil),        // 162: cognix.multi_agent.v1.Message.ToolCall.Subagent.ConversationSearchMetadata
+	(*Message_ToolCall_ReadDocuments_Document)(nil),                     // 163: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.Document
+	(*Message_ToolCall_EditDocuments_DocumentDiff)(nil),                 // 164: cognix.multi_agent.v1.Message.ToolCall.EditDocuments.DocumentDiff
+	(*Message_ToolCall_CreateDocuments_NewDocument)(nil),                // 165: cognix.multi_agent.v1.Message.ToolCall.CreateDocuments.NewDocument
+	(*Message_ToolCall_InsertReviewComments_Comment)(nil),               // 166: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.Comment
+	(*Message_ToolCall_InsertReviewComments_CommentLocation)(nil),       // 167: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLocation
+	(*Message_ToolCall_InsertReviewComments_CommentLineRange)(nil),      // 168: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange
+	(*Message_ToolCall_UseComputer_Action)(nil),                         // 169: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action
+	(*Message_ToolCall_UseComputer_Action_MouseMove)(nil),               // 170: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseMove
+	(*Message_ToolCall_UseComputer_Action_MouseDown)(nil),               // 171: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown
+	(*Message_ToolCall_UseComputer_Action_MouseUp)(nil),                 // 172: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseUp
+	(*Message_ToolCall_UseComputer_Action_MouseWheel)(nil),              // 173: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel
+	(*Message_ToolCall_UseComputer_Action_Wait)(nil),                    // 174: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Wait
+	(*Message_ToolCall_UseComputer_Action_TypeText)(nil),                // 175: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.TypeText
+	(*Message_ToolCall_UseComputer_Action_Key)(nil),                     // 176: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Key
+	(*Message_ToolCall_UseComputer_Action_KeyDown)(nil),                 // 177: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyDown
+	(*Message_ToolCall_UseComputer_Action_KeyUp)(nil),                   // 178: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyUp
+	(*Message_ToolCall_ScreenshotParams_Region)(nil),                    // 179: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region
+	(*Message_ToolCallResult_ServerResult)(nil),                         // 180: cognix.multi_agent.v1.Message.ToolCallResult.ServerResult
+	(*Message_ToolCallResult_SubagentResult)(nil),                       // 181: cognix.multi_agent.v1.Message.ToolCallResult.SubagentResult
+	(*Message_UpdateReviewComments_AddressReviewComments)(nil),          // 182: cognix.multi_agent.v1.Message.UpdateReviewComments.AddressReviewComments
+	(*Message_WebSearch_Status)(nil),                                    // 183: cognix.multi_agent.v1.Message.WebSearch.Status
+	(*Message_WebSearch_Status_Searching)(nil),                          // 184: cognix.multi_agent.v1.Message.WebSearch.Status.Searching
+	(*Message_WebSearch_Status_Success)(nil),                            // 185: cognix.multi_agent.v1.Message.WebSearch.Status.Success
+	(*Message_WebSearch_Status_Success_SearchedPage)(nil),               // 186: cognix.multi_agent.v1.Message.WebSearch.Status.Success.SearchedPage
+	(*Message_WebFetch_Status)(nil),                                     // 187: cognix.multi_agent.v1.Message.WebFetch.Status
+	(*Message_WebFetch_Status_Fetching)(nil),                            // 188: cognix.multi_agent.v1.Message.WebFetch.Status.Fetching
+	(*Message_WebFetch_Status_Success)(nil),                             // 189: cognix.multi_agent.v1.Message.WebFetch.Status.Success
+	(*Message_WebFetch_Status_Success_FetchedPage)(nil),                 // 190: cognix.multi_agent.v1.Message.WebFetch.Status.Success.FetchedPage
+	(*Message_ArtifactEvent_PullRequestArtifact)(nil),                   // 191: cognix.multi_agent.v1.Message.ArtifactEvent.PullRequestArtifact
+	(*Message_ArtifactEvent_ScreenshotArtifact)(nil),                    // 192: cognix.multi_agent.v1.Message.ArtifactEvent.ScreenshotArtifact
+	(*Message_ArtifactEvent_FileArtifact)(nil),                          // 193: cognix.multi_agent.v1.Message.ArtifactEvent.FileArtifact
+	(*Message_ArtifactEvent_PlanArtifact)(nil),                          // 194: cognix.multi_agent.v1.Message.ArtifactEvent.PlanArtifact
+	(*Message_ArtifactEvent_ConversationArtifact)(nil),                  // 195: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact
+	(*Message_ArtifactEvent_ArtifactCreated)(nil),                       // 196: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated
+	(*Message_ArtifactEvent_ForkArtifacts)(nil),                         // 197: cognix.multi_agent.v1.Message.ArtifactEvent.ForkArtifacts
+	(*RunShellCommandResult_TerminalBusy)(nil),                          // 198: cognix.multi_agent.v1.RunShellCommandResult.TerminalBusy
+	(*ReadFilesResult_TextFilesSuccess)(nil),                            // 199: cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccess
+	(*ReadFilesResult_AnyFilesSuccess)(nil),                             // 200: cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess
+	(*ReadFilesResult_FailedRead)(nil),                                  // 201: cognix.multi_agent.v1.ReadFilesResult.FailedRead
+	(*ReadFilesResult_Error)(nil),                                       // 202: cognix.multi_agent.v1.ReadFilesResult.Error
+	(*SearchCodebaseResult_Success)(nil),                                // 203: cognix.multi_agent.v1.SearchCodebaseResult.Success
+	(*SearchCodebaseResult_Error)(nil),                                  // 204: cognix.multi_agent.v1.SearchCodebaseResult.Error
+	(*ApplyFileDiffsResult_Success)(nil),                                // 205: cognix.multi_agent.v1.ApplyFileDiffsResult.Success
+	(*ApplyFileDiffsResult_Error)(nil),                                  // 206: cognix.multi_agent.v1.ApplyFileDiffsResult.Error
+	(*ApplyFileDiffsResult_Success_UpdatedFileContent)(nil),             // 207: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.UpdatedFileContent
+	(*ApplyFileDiffsResult_Success_DeletedFile)(nil),                    // 208: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.DeletedFile
+	(*SuggestPlanResult_UserEditedPlan)(nil),                            // 209: cognix.multi_agent.v1.SuggestPlanResult.UserEditedPlan
+	(*GrepResult_Success)(nil),                                          // 210: cognix.multi_agent.v1.GrepResult.Success
+	(*GrepResult_Error)(nil),                                            // 211: cognix.multi_agent.v1.GrepResult.Error
+	(*GrepResult_Success_GrepFileMatch)(nil),                            // 212: cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch
+	(*GrepResult_Success_GrepFileMatch_GrepLineMatch)(nil),              // 213: cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch.GrepLineMatch
+	(*FileGlobResult_Success)(nil),                                      // 214: cognix.multi_agent.v1.FileGlobResult.Success
+	(*FileGlobResult_Error)(nil),                                        // 215: cognix.multi_agent.v1.FileGlobResult.Error
+	(*FileGlobV2Result_Success)(nil),                                    // 216: cognix.multi_agent.v1.FileGlobV2Result.Success
+	(*FileGlobV2Result_Error)(nil),                                      // 217: cognix.multi_agent.v1.FileGlobV2Result.Error
+	(*FileGlobV2Result_Success_FileGlobMatch)(nil),                      // 218: cognix.multi_agent.v1.FileGlobV2Result.Success.FileGlobMatch
+	(*MCPResourceContent_Text)(nil),                                     // 219: cognix.multi_agent.v1.MCPResourceContent.Text
+	(*MCPResourceContent_Binary)(nil),                                   // 220: cognix.multi_agent.v1.MCPResourceContent.Binary
+	(*ReadMCPResourceResult_Success)(nil),                               // 221: cognix.multi_agent.v1.ReadMCPResourceResult.Success
+	(*ReadMCPResourceResult_Error)(nil),                                 // 222: cognix.multi_agent.v1.ReadMCPResourceResult.Error
+	(*SuggestNewConversationResult_Accepted)(nil),                       // 223: cognix.multi_agent.v1.SuggestNewConversationResult.Accepted
+	(*SuggestNewConversationResult_Rejected)(nil),                       // 224: cognix.multi_agent.v1.SuggestNewConversationResult.Rejected
+	(*CallMCPToolResult_Success)(nil),                                   // 225: cognix.multi_agent.v1.CallMCPToolResult.Success
+	(*CallMCPToolResult_Error)(nil),                                     // 226: cognix.multi_agent.v1.CallMCPToolResult.Error
+	(*CallMCPToolResult_Success_Result)(nil),                            // 227: cognix.multi_agent.v1.CallMCPToolResult.Success.Result
+	(*CallMCPToolResult_Success_Result_Text)(nil),                       // 228: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Text
+	(*CallMCPToolResult_Success_Result_Image)(nil),                      // 229: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Image
+	(*ReadDocumentsResult_Success)(nil),                                 // 230: cognix.multi_agent.v1.ReadDocumentsResult.Success
+	(*ReadDocumentsResult_Error)(nil),                                   // 231: cognix.multi_agent.v1.ReadDocumentsResult.Error
+	(*EditDocumentsResult_Success)(nil),                                 // 232: cognix.multi_agent.v1.EditDocumentsResult.Success
+	(*EditDocumentsResult_Error)(nil),                                   // 233: cognix.multi_agent.v1.EditDocumentsResult.Error
+	(*CreateDocumentsResult_Success)(nil),                               // 234: cognix.multi_agent.v1.CreateDocumentsResult.Success
+	(*CreateDocumentsResult_Error)(nil),                                 // 235: cognix.multi_agent.v1.CreateDocumentsResult.Error
+	(*InsertReviewCommentsResult_Success)(nil),                          // 236: cognix.multi_agent.v1.InsertReviewCommentsResult.Success
+	(*InsertReviewCommentsResult_Error)(nil),                            // 237: cognix.multi_agent.v1.InsertReviewCommentsResult.Error
+	(*UseComputerResult_Success)(nil),                                   // 238: cognix.multi_agent.v1.UseComputerResult.Success
+	(*UseComputerResult_Error)(nil),                                     // 239: cognix.multi_agent.v1.UseComputerResult.Error
+	(*UseComputerResult_Success_CapturedWindow)(nil),                    // 240: cognix.multi_agent.v1.UseComputerResult.Success.CapturedWindow
+	(*ReadSkillResult_Success)(nil),                                     // 241: cognix.multi_agent.v1.ReadSkillResult.Success
+	(*ReadSkillResult_Error)(nil),                                       // 242: cognix.multi_agent.v1.ReadSkillResult.Error
+	(*RequestComputerUseResult_Approved)(nil),                           // 243: cognix.multi_agent.v1.RequestComputerUseResult.Approved
+	(*RequestComputerUseResult_Rejected)(nil),                           // 244: cognix.multi_agent.v1.RequestComputerUseResult.Rejected
+	(*RequestComputerUseResult_Error)(nil),                              // 245: cognix.multi_agent.v1.RequestComputerUseResult.Error
+	(*FetchConversationResult_Success)(nil),                             // 246: cognix.multi_agent.v1.FetchConversationResult.Success
+	(*FetchConversationResult_Error)(nil),                               // 247: cognix.multi_agent.v1.FetchConversationResult.Error
+	(*StartAgent_LifecycleSubscription)(nil),                            // 248: cognix.multi_agent.v1.StartAgent.LifecycleSubscription
+	(*StartAgent_ExecutionMode)(nil),                                    // 249: cognix.multi_agent.v1.StartAgent.ExecutionMode
+	(*StartAgent_ExecutionMode_Remote)(nil),                             // 250: cognix.multi_agent.v1.StartAgent.ExecutionMode.Remote
+	(*StartAgentResult_Success)(nil),                                    // 251: cognix.multi_agent.v1.StartAgentResult.Success
+	(*StartAgentResult_Error)(nil),                                      // 252: cognix.multi_agent.v1.StartAgentResult.Error
+	(*StartAgentV2_LifecycleSubscription)(nil),                          // 253: cognix.multi_agent.v1.StartAgentV2.LifecycleSubscription
+	(*StartAgentV2_ExecutionMode)(nil),                                  // 254: cognix.multi_agent.v1.StartAgentV2.ExecutionMode
+	(*StartAgentV2_ExecutionMode_Harness)(nil),                          // 255: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Harness
+	(*StartAgentV2_ExecutionMode_Local)(nil),                            // 256: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Local
+	(*StartAgentV2_ExecutionMode_Remote)(nil),                           // 257: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote
+	(*StartAgentV2Result_Success)(nil),                                  // 258: cognix.multi_agent.v1.StartAgentV2Result.Success
+	(*StartAgentV2Result_Error)(nil),                                    // 259: cognix.multi_agent.v1.StartAgentV2Result.Error
+	(*SendMessageToAgentResult_Success)(nil),                            // 260: cognix.multi_agent.v1.SendMessageToAgentResult.Success
+	(*SendMessageToAgentResult_Error)(nil),                              // 261: cognix.multi_agent.v1.SendMessageToAgentResult.Error
+	(*AskUserQuestion_Option)(nil),                                      // 262: cognix.multi_agent.v1.AskUserQuestion.Option
+	(*AskUserQuestion_MultipleChoice)(nil),                              // 263: cognix.multi_agent.v1.AskUserQuestion.MultipleChoice
+	(*AskUserQuestion_Question)(nil),                                    // 264: cognix.multi_agent.v1.AskUserQuestion.Question
+	(*AskUserQuestionResult_Success)(nil),                               // 265: cognix.multi_agent.v1.AskUserQuestionResult.Success
+	(*AskUserQuestionResult_Error)(nil),                                 // 266: cognix.multi_agent.v1.AskUserQuestionResult.Error
+	(*AskUserQuestionResult_AnswerItem)(nil),                            // 267: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem
+	(*AskUserQuestionResult_AnswerItem_MultipleChoiceAnswer)(nil),       // 268: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.MultipleChoiceAnswer
+	(*UploadFileArtifactResult_Success)(nil),                            // 269: cognix.multi_agent.v1.UploadFileArtifactResult.Success
+	(*UploadFileArtifactResult_Error)(nil),                              // 270: cognix.multi_agent.v1.UploadFileArtifactResult.Error
+	nil,                                                                 // 271: cognix.multi_agent.v1.RunAgents.MetadataEntry
+	(*RunAgents_GitHubCommitAttribution)(nil),                           // 272: cognix.multi_agent.v1.RunAgents.GitHubCommitAttribution
+	(*RunAgents_AgentRunConfig)(nil),                                    // 273: cognix.multi_agent.v1.RunAgents.AgentRunConfig
+	(*RunAgents_Remote)(nil),                                            // 274: cognix.multi_agent.v1.RunAgents.Remote
+	nil,                                                                 // 275: cognix.multi_agent.v1.RunAgents.AgentRunConfig.MetadataEntry
+	(*PassiveSuggestionResultType_AgentResponseCompleted)(nil),          // 276: cognix.multi_agent.v1.PassiveSuggestionResultType.AgentResponseCompleted
+	(*PassiveSuggestionResultType_Prompt)(nil),                          // 277: cognix.multi_agent.v1.PassiveSuggestionResultType.Prompt
+	(*PassiveSuggestionResultType_CodeDiff)(nil),                        // 278: cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff
+	(*PassiveSuggestionResultType_CodeDiff_Diff)(nil),                   // 279: cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff.Diff
+	(*StartRecordingResult_Success)(nil),                                // 280: cognix.multi_agent.v1.StartRecordingResult.Success
+	(*StartRecordingResult_CaptureSettings)(nil),                        // 281: cognix.multi_agent.v1.StartRecordingResult.CaptureSettings
+	(*StartRecordingResult_Error)(nil),                                  // 282: cognix.multi_agent.v1.StartRecordingResult.Error
+	(*NarrateResult_Success)(nil),                                       // 283: cognix.multi_agent.v1.NarrateResult.Success
+	(*NarrateResult_Error)(nil),                                         // 284: cognix.multi_agent.v1.NarrateResult.Error
+	(*StopRecordingResult_Success)(nil),                                 // 285: cognix.multi_agent.v1.StopRecordingResult.Success
+	(*StopRecordingResult_Error)(nil),                                   // 286: cognix.multi_agent.v1.StopRecordingResult.Error
+	(*StopRecordingResult_Discarded)(nil),                               // 287: cognix.multi_agent.v1.StopRecordingResult.Discarded
+	(*RunAgentsResult_Launched)(nil),                                    // 288: cognix.multi_agent.v1.RunAgentsResult.Launched
+	(*RunAgentsResult_Denied)(nil),                                      // 289: cognix.multi_agent.v1.RunAgentsResult.Denied
+	(*RunAgentsResult_Failure)(nil),                                     // 290: cognix.multi_agent.v1.RunAgentsResult.Failure
+	(*RunAgentsResult_AgentOutcome)(nil),                                // 291: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome
+	(*RunAgentsResult_LaunchedAgent)(nil),                               // 292: cognix.multi_agent.v1.RunAgentsResult.LaunchedAgent
+	(*RunAgentsResult_FailedAgent)(nil),                                 // 293: cognix.multi_agent.v1.RunAgentsResult.FailedAgent
+	(*RunAgentsResult_Launched_Remote)(nil),                             // 294: cognix.multi_agent.v1.RunAgentsResult.Launched.Remote
+	(*RunAgentsResult_AgentOutcome_ExecutionMode)(nil),                  // 295: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode
+	(*RunAgentsResult_AgentOutcome_ExecutionMode_Remote)(nil),           // 296: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.Remote
+	(*OrchestrationConfig_Local)(nil),                                   // 297: cognix.multi_agent.v1.OrchestrationConfig.Local
+	(*OrchestrationConfig_Remote)(nil),                                  // 298: cognix.multi_agent.v1.OrchestrationConfig.Remote
+	(*OrchestrationStatus_Approved)(nil),                                // 299: cognix.multi_agent.v1.OrchestrationStatus.Approved
+	(*OrchestrationStatus_Disapproved)(nil),                             // 300: cognix.multi_agent.v1.OrchestrationStatus.Disapproved
+	(*timestamppb.Timestamp)(nil),                                       // 301: google.protobuf.Timestamp
+	(*DiffSet)(nil),                                                     // 302: cognix.multi_agent.v1.DiffSet
+	(*DiffHunk)(nil),                                                    // 303: cognix.multi_agent.v1.DiffHunk
+	(*Citation)(nil),                                                    // 304: cognix.multi_agent.v1.Citation
+	(*LongRunningShellCommandSnapshot)(nil),                             // 305: cognix.multi_agent.v1.LongRunningShellCommandSnapshot
+	(*emptypb.Empty)(nil),                                               // 306: google.protobuf.Empty
+	(*FilePathReference)(nil),                                           // 307: cognix.multi_agent.v1.FilePathReference
+	(*SkillRef)(nil),                                                    // 308: cognix.multi_agent.v1.SkillRef
+	(*ExecutedShellCommand)(nil),                                        // 309: cognix.multi_agent.v1.ExecutedShellCommand
+	(*CurrentRef)(nil),                                                  // 310: cognix.multi_agent.v1.CurrentRef
+	(*BaseRef)(nil),                                                     // 311: cognix.multi_agent.v1.BaseRef
+	(*RequestTiming)(nil),                                               // 312: cognix.multi_agent.v1.RequestTiming
+	(*RequestCharges)(nil),                                              // 313: cognix.multi_agent.v1.RequestCharges
+	(*InputContext)(nil),                                                // 314: cognix.multi_agent.v1.InputContext
+	(*Attachment)(nil),                                                  // 315: cognix.multi_agent.v1.Attachment
+	(*durationpb.Duration)(nil),                                         // 316: google.protobuf.Duration
+	(*CreateTodoList)(nil),                                              // 317: cognix.multi_agent.v1.CreateTodoList
+	(*UpdatePendingTodos)(nil),                                          // 318: cognix.multi_agent.v1.UpdatePendingTodos
+	(*MarkTodosCompleted)(nil),                                          // 319: cognix.multi_agent.v1.MarkTodosCompleted
+	(*Skill)(nil),                                                       // 320: cognix.multi_agent.v1.Skill
+	(*AnyFileContent)(nil),                                              // 321: cognix.multi_agent.v1.AnyFileContent
+	(*structpb.Struct)(nil),                                             // 322: google.protobuf.Struct
+	(*FileContentLineRange)(nil),                                        // 323: cognix.multi_agent.v1.FileContentLineRange
+	(*FileContent)(nil),                                                 // 324: cognix.multi_agent.v1.FileContent
+	(*DocumentContent)(nil),                                             // 325: cognix.multi_agent.v1.DocumentContent
 }
 var file_task_proto_depIdxs = []int32{
-	58,  // 0: cognix.multi_agent.v1.Task.dependencies:type_name -> cognix.multi_agent.v1.Task.Dependencies
-	12,  // 1: cognix.multi_agent.v1.Task.messages:type_name -> cognix.multi_agent.v1.Message
-	247, // 2: cognix.multi_agent.v1.AgentEvent.occurred_at:type_name -> google.protobuf.Timestamp
-	59,  // 3: cognix.multi_agent.v1.AgentEvent.lifecycle_event:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent
-	11,  // 4: cognix.multi_agent.v1.ReviewComments.pending_comments:type_name -> cognix.multi_agent.v1.ReviewComment
-	11,  // 5: cognix.multi_agent.v1.ReviewComments.completed_comments:type_name -> cognix.multi_agent.v1.ReviewComment
-	248, // 6: cognix.multi_agent.v1.ReviewComments.diff_set:type_name -> cognix.multi_agent.v1.DiffSet
-	249, // 7: cognix.multi_agent.v1.ReviewComment.commented_line:type_name -> cognix.multi_agent.v1.DiffHunk
-	63,  // 8: cognix.multi_agent.v1.ReviewComment.commented_file:type_name -> cognix.multi_agent.v1.ReviewComment.CommentedFile
-	64,  // 9: cognix.multi_agent.v1.ReviewComment.commented_diffset:type_name -> cognix.multi_agent.v1.ReviewComment.CommentedDiffset
-	247, // 10: cognix.multi_agent.v1.Message.timestamp:type_name -> google.protobuf.Timestamp
-	250, // 11: cognix.multi_agent.v1.Message.citations:type_name -> cognix.multi_agent.v1.Citation
-	68,  // 12: cognix.multi_agent.v1.Message.user_query:type_name -> cognix.multi_agent.v1.Message.UserQuery
-	76,  // 13: cognix.multi_agent.v1.Message.agent_output:type_name -> cognix.multi_agent.v1.Message.AgentOutput
-	81,  // 14: cognix.multi_agent.v1.Message.tool_call:type_name -> cognix.multi_agent.v1.Message.ToolCall
-	82,  // 15: cognix.multi_agent.v1.Message.tool_call_result:type_name -> cognix.multi_agent.v1.Message.ToolCallResult
-	83,  // 16: cognix.multi_agent.v1.Message.server_event:type_name -> cognix.multi_agent.v1.Message.ServerEvent
-	69,  // 17: cognix.multi_agent.v1.Message.system_query:type_name -> cognix.multi_agent.v1.Message.SystemQuery
-	84,  // 18: cognix.multi_agent.v1.Message.update_todos:type_name -> cognix.multi_agent.v1.Message.UpdateTodos
-	77,  // 19: cognix.multi_agent.v1.Message.agent_reasoning:type_name -> cognix.multi_agent.v1.Message.AgentReasoning
-	78,  // 20: cognix.multi_agent.v1.Message.summarization:type_name -> cognix.multi_agent.v1.Message.Summarization
-	79,  // 21: cognix.multi_agent.v1.Message.code_review:type_name -> cognix.multi_agent.v1.Message.CodeReview
-	85,  // 22: cognix.multi_agent.v1.Message.update_review_comments:type_name -> cognix.multi_agent.v1.Message.UpdateReviewComments
-	86,  // 23: cognix.multi_agent.v1.Message.web_search:type_name -> cognix.multi_agent.v1.Message.WebSearch
-	87,  // 24: cognix.multi_agent.v1.Message.web_fetch:type_name -> cognix.multi_agent.v1.Message.WebFetch
-	88,  // 25: cognix.multi_agent.v1.Message.debug_output:type_name -> cognix.multi_agent.v1.Message.DebugOutput
-	89,  // 26: cognix.multi_agent.v1.Message.artifact_event:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent
-	90,  // 27: cognix.multi_agent.v1.Message.invoke_skill:type_name -> cognix.multi_agent.v1.Message.InvokeSkill
-	66,  // 28: cognix.multi_agent.v1.Message.messages_received_from_agents:type_name -> cognix.multi_agent.v1.Message.MessagesReceivedFromAgents
-	91,  // 29: cognix.multi_agent.v1.Message.model_used:type_name -> cognix.multi_agent.v1.Message.ModelUsed
-	67,  // 30: cognix.multi_agent.v1.Message.events_from_agents:type_name -> cognix.multi_agent.v1.Message.EventsFromAgents
-	65,  // 31: cognix.multi_agent.v1.Message.passive_suggestion_result:type_name -> cognix.multi_agent.v1.Message.PassiveSuggestionResult
-	251, // 32: cognix.multi_agent.v1.RunShellCommandResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
-	27,  // 33: cognix.multi_agent.v1.RunShellCommandResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
-	28,  // 34: cognix.multi_agent.v1.RunShellCommandResult.permission_denied:type_name -> cognix.multi_agent.v1.PermissionDenied
-	173, // 35: cognix.multi_agent.v1.ReadFilesResult.text_files_success:type_name -> cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccess
-	174, // 36: cognix.multi_agent.v1.ReadFilesResult.any_files_success:type_name -> cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess
-	175, // 37: cognix.multi_agent.v1.ReadFilesResult.error:type_name -> cognix.multi_agent.v1.ReadFilesResult.Error
-	176, // 38: cognix.multi_agent.v1.SearchCodebaseResult.success:type_name -> cognix.multi_agent.v1.SearchCodebaseResult.Success
-	177, // 39: cognix.multi_agent.v1.SearchCodebaseResult.error:type_name -> cognix.multi_agent.v1.SearchCodebaseResult.Error
-	178, // 40: cognix.multi_agent.v1.ApplyFileDiffsResult.success:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success
-	179, // 41: cognix.multi_agent.v1.ApplyFileDiffsResult.error:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Error
-	252, // 42: cognix.multi_agent.v1.SuggestPlanResult.accepted:type_name -> google.protobuf.Empty
-	182, // 43: cognix.multi_agent.v1.SuggestPlanResult.user_edited_plan:type_name -> cognix.multi_agent.v1.SuggestPlanResult.UserEditedPlan
-	183, // 44: cognix.multi_agent.v1.GrepResult.success:type_name -> cognix.multi_agent.v1.GrepResult.Success
-	184, // 45: cognix.multi_agent.v1.GrepResult.error:type_name -> cognix.multi_agent.v1.GrepResult.Error
-	187, // 46: cognix.multi_agent.v1.FileGlobResult.success:type_name -> cognix.multi_agent.v1.FileGlobResult.Success
-	188, // 47: cognix.multi_agent.v1.FileGlobResult.error:type_name -> cognix.multi_agent.v1.FileGlobResult.Error
-	189, // 48: cognix.multi_agent.v1.FileGlobV2Result.success:type_name -> cognix.multi_agent.v1.FileGlobV2Result.Success
-	190, // 49: cognix.multi_agent.v1.FileGlobV2Result.error:type_name -> cognix.multi_agent.v1.FileGlobV2Result.Error
-	192, // 50: cognix.multi_agent.v1.MCPResourceContent.text:type_name -> cognix.multi_agent.v1.MCPResourceContent.Text
-	193, // 51: cognix.multi_agent.v1.MCPResourceContent.binary:type_name -> cognix.multi_agent.v1.MCPResourceContent.Binary
-	194, // 52: cognix.multi_agent.v1.ReadMCPResourceResult.success:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult.Success
-	195, // 53: cognix.multi_agent.v1.ReadMCPResourceResult.error:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult.Error
-	251, // 54: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
-	27,  // 55: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
-	44,  // 56: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult.error:type_name -> cognix.multi_agent.v1.ShellCommandError
-	251, // 57: cognix.multi_agent.v1.TransferShellCommandControlToUserResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
-	27,  // 58: cognix.multi_agent.v1.TransferShellCommandControlToUserResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
-	44,  // 59: cognix.multi_agent.v1.TransferShellCommandControlToUserResult.error:type_name -> cognix.multi_agent.v1.ShellCommandError
-	196, // 60: cognix.multi_agent.v1.SuggestNewConversationResult.accepted:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult.Accepted
-	197, // 61: cognix.multi_agent.v1.SuggestNewConversationResult.rejected:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult.Rejected
-	252, // 62: cognix.multi_agent.v1.PermissionDenied.denylisted_command:type_name -> google.protobuf.Empty
-	198, // 63: cognix.multi_agent.v1.CallMCPToolResult.success:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success
-	199, // 64: cognix.multi_agent.v1.CallMCPToolResult.error:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Error
-	252, // 65: cognix.multi_agent.v1.SuggestPromptResult.accepted:type_name -> google.protobuf.Empty
-	252, // 66: cognix.multi_agent.v1.SuggestPromptResult.rejected:type_name -> google.protobuf.Empty
-	203, // 67: cognix.multi_agent.v1.ReadDocumentsResult.success:type_name -> cognix.multi_agent.v1.ReadDocumentsResult.Success
-	204, // 68: cognix.multi_agent.v1.ReadDocumentsResult.error:type_name -> cognix.multi_agent.v1.ReadDocumentsResult.Error
-	205, // 69: cognix.multi_agent.v1.EditDocumentsResult.success:type_name -> cognix.multi_agent.v1.EditDocumentsResult.Success
-	206, // 70: cognix.multi_agent.v1.EditDocumentsResult.error:type_name -> cognix.multi_agent.v1.EditDocumentsResult.Error
-	207, // 71: cognix.multi_agent.v1.CreateDocumentsResult.success:type_name -> cognix.multi_agent.v1.CreateDocumentsResult.Success
-	208, // 72: cognix.multi_agent.v1.CreateDocumentsResult.error:type_name -> cognix.multi_agent.v1.CreateDocumentsResult.Error
-	251, // 73: cognix.multi_agent.v1.ReadShellCommandOutputResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
-	27,  // 74: cognix.multi_agent.v1.ReadShellCommandOutputResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
-	44,  // 75: cognix.multi_agent.v1.ReadShellCommandOutputResult.error:type_name -> cognix.multi_agent.v1.ShellCommandError
-	209, // 76: cognix.multi_agent.v1.InsertReviewCommentsResult.success:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult.Success
-	210, // 77: cognix.multi_agent.v1.InsertReviewCommentsResult.error:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult.Error
-	211, // 78: cognix.multi_agent.v1.UseComputerResult.success:type_name -> cognix.multi_agent.v1.UseComputerResult.Success
-	212, // 79: cognix.multi_agent.v1.UseComputerResult.error:type_name -> cognix.multi_agent.v1.UseComputerResult.Error
-	213, // 80: cognix.multi_agent.v1.ReadSkillResult.success:type_name -> cognix.multi_agent.v1.ReadSkillResult.Success
-	214, // 81: cognix.multi_agent.v1.ReadSkillResult.error:type_name -> cognix.multi_agent.v1.ReadSkillResult.Error
-	215, // 82: cognix.multi_agent.v1.RequestComputerUseResult.approved:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Approved
-	216, // 83: cognix.multi_agent.v1.RequestComputerUseResult.rejected:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Rejected
-	217, // 84: cognix.multi_agent.v1.RequestComputerUseResult.error:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Error
-	218, // 85: cognix.multi_agent.v1.FetchConversationResult.success:type_name -> cognix.multi_agent.v1.FetchConversationResult.Success
-	219, // 86: cognix.multi_agent.v1.FetchConversationResult.error:type_name -> cognix.multi_agent.v1.FetchConversationResult.Error
-	252, // 87: cognix.multi_agent.v1.ShellCommandError.command_not_found:type_name -> google.protobuf.Empty
-	252, // 88: cognix.multi_agent.v1.UserQueryMode.plan:type_name -> google.protobuf.Empty
-	252, // 89: cognix.multi_agent.v1.UserQueryMode.orchestrate:type_name -> google.protobuf.Empty
-	220, // 90: cognix.multi_agent.v1.StartAgent.lifecycle_subscription:type_name -> cognix.multi_agent.v1.StartAgent.LifecycleSubscription
-	221, // 91: cognix.multi_agent.v1.StartAgent.execution_mode:type_name -> cognix.multi_agent.v1.StartAgent.ExecutionMode
-	223, // 92: cognix.multi_agent.v1.StartAgentResult.success:type_name -> cognix.multi_agent.v1.StartAgentResult.Success
-	224, // 93: cognix.multi_agent.v1.StartAgentResult.error:type_name -> cognix.multi_agent.v1.StartAgentResult.Error
-	225, // 94: cognix.multi_agent.v1.StartAgentV2.lifecycle_subscription:type_name -> cognix.multi_agent.v1.StartAgentV2.LifecycleSubscription
-	226, // 95: cognix.multi_agent.v1.StartAgentV2.execution_mode:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode
-	230, // 96: cognix.multi_agent.v1.StartAgentV2Result.success:type_name -> cognix.multi_agent.v1.StartAgentV2Result.Success
-	231, // 97: cognix.multi_agent.v1.StartAgentV2Result.error:type_name -> cognix.multi_agent.v1.StartAgentV2Result.Error
-	232, // 98: cognix.multi_agent.v1.SendMessageToAgentResult.success:type_name -> cognix.multi_agent.v1.SendMessageToAgentResult.Success
-	233, // 99: cognix.multi_agent.v1.SendMessageToAgentResult.error:type_name -> cognix.multi_agent.v1.SendMessageToAgentResult.Error
-	236, // 100: cognix.multi_agent.v1.AskUserQuestion.questions:type_name -> cognix.multi_agent.v1.AskUserQuestion.Question
-	237, // 101: cognix.multi_agent.v1.AskUserQuestionResult.success:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.Success
-	238, // 102: cognix.multi_agent.v1.AskUserQuestionResult.error:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.Error
-	253, // 103: cognix.multi_agent.v1.UploadFileArtifact.file:type_name -> cognix.multi_agent.v1.FilePathReference
-	241, // 104: cognix.multi_agent.v1.UploadFileArtifactResult.success:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult.Success
-	242, // 105: cognix.multi_agent.v1.UploadFileArtifactResult.error:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult.Error
-	254, // 106: cognix.multi_agent.v1.PassiveSuggestionResultType.executed_shell_command:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
-	243, // 107: cognix.multi_agent.v1.PassiveSuggestionResultType.agent_response_completed:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.AgentResponseCompleted
-	244, // 108: cognix.multi_agent.v1.PassiveSuggestionResultType.prompt:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.Prompt
-	245, // 109: cognix.multi_agent.v1.PassiveSuggestionResultType.code_diff:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff
-	60,  // 110: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.errored:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Errored
-	252, // 111: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.started:type_name -> google.protobuf.Empty
-	252, // 112: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.idle:type_name -> google.protobuf.Empty
-	252, // 113: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.restarted:type_name -> google.protobuf.Empty
-	252, // 114: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.cancelled:type_name -> google.protobuf.Empty
-	61,  // 115: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.blocked:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Blocked
-	252, // 116: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.in_progress:type_name -> google.protobuf.Empty
-	252, // 117: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.succeeded:type_name -> google.protobuf.Empty
-	62,  // 118: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.failed:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Failed
-	255, // 119: cognix.multi_agent.v1.ReviewComment.CommentedFile.current:type_name -> cognix.multi_agent.v1.CurrentRef
-	256, // 120: cognix.multi_agent.v1.ReviewComment.CommentedFile.base:type_name -> cognix.multi_agent.v1.BaseRef
-	255, // 121: cognix.multi_agent.v1.ReviewComment.CommentedDiffset.current:type_name -> cognix.multi_agent.v1.CurrentRef
-	256, // 122: cognix.multi_agent.v1.ReviewComment.CommentedDiffset.base:type_name -> cognix.multi_agent.v1.BaseRef
-	56,  // 123: cognix.multi_agent.v1.Message.PassiveSuggestionResult.result:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType
-	257, // 124: cognix.multi_agent.v1.Message.PassiveSuggestionResult.context:type_name -> cognix.multi_agent.v1.InputContext
-	92,  // 125: cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.messages:type_name -> cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.ReceivedMessage
-	9,   // 126: cognix.multi_agent.v1.Message.EventsFromAgents.agent_events:type_name -> cognix.multi_agent.v1.AgentEvent
-	257, // 127: cognix.multi_agent.v1.Message.UserQuery.context:type_name -> cognix.multi_agent.v1.InputContext
-	93,  // 128: cognix.multi_agent.v1.Message.UserQuery.referenced_attachments:type_name -> cognix.multi_agent.v1.Message.UserQuery.ReferencedAttachmentsEntry
-	45,  // 129: cognix.multi_agent.v1.Message.UserQuery.mode:type_name -> cognix.multi_agent.v1.UserQueryMode
-	2,   // 130: cognix.multi_agent.v1.Message.UserQuery.intended_agent:type_name -> cognix.multi_agent.v1.AgentType
-	70,  // 131: cognix.multi_agent.v1.Message.SystemQuery.auto_code_diff:type_name -> cognix.multi_agent.v1.Message.AutoCodeDiff
-	71,  // 132: cognix.multi_agent.v1.Message.SystemQuery.resume_conversation:type_name -> cognix.multi_agent.v1.Message.ResumeConversation
-	72,  // 133: cognix.multi_agent.v1.Message.SystemQuery.generate_passive_suggestions:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions
-	73,  // 134: cognix.multi_agent.v1.Message.SystemQuery.create_new_project:type_name -> cognix.multi_agent.v1.Message.CreateNewProject
-	74,  // 135: cognix.multi_agent.v1.Message.SystemQuery.clone_repository:type_name -> cognix.multi_agent.v1.Message.CloneRepository
-	75,  // 136: cognix.multi_agent.v1.Message.SystemQuery.summarize_conversation:type_name -> cognix.multi_agent.v1.Message.SummarizeConversation
-	80,  // 137: cognix.multi_agent.v1.Message.SystemQuery.fetch_review_comments:type_name -> cognix.multi_agent.v1.Message.FetchReviewComments
-	257, // 138: cognix.multi_agent.v1.Message.SystemQuery.context:type_name -> cognix.multi_agent.v1.InputContext
-	258, // 139: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.attachments:type_name -> cognix.multi_agent.v1.Attachment
-	252, // 140: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.files_changed:type_name -> google.protobuf.Empty
-	252, // 141: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.command_run:type_name -> google.protobuf.Empty
-	94,  // 142: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.shell_command_completed:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted
-	95,  // 143: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.agent_response_completed:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.AgentResponseCompleted
-	259, // 144: cognix.multi_agent.v1.Message.AgentReasoning.finished_duration:type_name -> google.protobuf.Duration
-	259, // 145: cognix.multi_agent.v1.Message.Summarization.finished_duration:type_name -> google.protobuf.Duration
-	96,  // 146: cognix.multi_agent.v1.Message.Summarization.conversation_summary:type_name -> cognix.multi_agent.v1.Message.Summarization.ConversationSummary
-	97,  // 147: cognix.multi_agent.v1.Message.Summarization.tool_call_result_summary:type_name -> cognix.multi_agent.v1.Message.Summarization.ToolCallResultSummary
-	10,  // 148: cognix.multi_agent.v1.Message.CodeReview.comments:type_name -> cognix.multi_agent.v1.ReviewComments
-	100, // 149: cognix.multi_agent.v1.Message.ToolCall.run_shell_command:type_name -> cognix.multi_agent.v1.Message.ToolCall.RunShellCommand
-	105, // 150: cognix.multi_agent.v1.Message.ToolCall.search_codebase:type_name -> cognix.multi_agent.v1.Message.ToolCall.SearchCodebase
-	99,  // 151: cognix.multi_agent.v1.Message.ToolCall.server:type_name -> cognix.multi_agent.v1.Message.ToolCall.Server
-	104, // 152: cognix.multi_agent.v1.Message.ToolCall.read_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadFiles
-	106, // 153: cognix.multi_agent.v1.Message.ToolCall.apply_file_diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs
-	107, // 154: cognix.multi_agent.v1.Message.ToolCall.suggest_plan:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPlan
-	108, // 155: cognix.multi_agent.v1.Message.ToolCall.suggest_create_plan:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestCreatePlan
-	109, // 156: cognix.multi_agent.v1.Message.ToolCall.grep:type_name -> cognix.multi_agent.v1.Message.ToolCall.Grep
-	110, // 157: cognix.multi_agent.v1.Message.ToolCall.file_glob:type_name -> cognix.multi_agent.v1.Message.ToolCall.FileGlob
-	112, // 158: cognix.multi_agent.v1.Message.ToolCall.read_mcp_resource:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadMCPResource
-	113, // 159: cognix.multi_agent.v1.Message.ToolCall.call_mcp_tool:type_name -> cognix.multi_agent.v1.Message.ToolCall.CallMCPTool
-	101, // 160: cognix.multi_agent.v1.Message.ToolCall.write_to_long_running_shell_command:type_name -> cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand
-	103, // 161: cognix.multi_agent.v1.Message.ToolCall.suggest_new_conversation:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestNewConversation
-	111, // 162: cognix.multi_agent.v1.Message.ToolCall.file_glob_v2:type_name -> cognix.multi_agent.v1.Message.ToolCall.FileGlobV2
-	114, // 163: cognix.multi_agent.v1.Message.ToolCall.suggest_prompt:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt
-	115, // 164: cognix.multi_agent.v1.Message.ToolCall.open_code_review:type_name -> cognix.multi_agent.v1.Message.ToolCall.OpenCodeReview
-	116, // 165: cognix.multi_agent.v1.Message.ToolCall.init_project:type_name -> cognix.multi_agent.v1.Message.ToolCall.InitProject
-	117, // 166: cognix.multi_agent.v1.Message.ToolCall.subagent:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent
-	118, // 167: cognix.multi_agent.v1.Message.ToolCall.read_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadDocuments
-	119, // 168: cognix.multi_agent.v1.Message.ToolCall.edit_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.EditDocuments
-	120, // 169: cognix.multi_agent.v1.Message.ToolCall.create_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.CreateDocuments
-	121, // 170: cognix.multi_agent.v1.Message.ToolCall.read_shell_command_output:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput
-	124, // 171: cognix.multi_agent.v1.Message.ToolCall.use_computer:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer
-	122, // 172: cognix.multi_agent.v1.Message.ToolCall.insert_review_comments:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments
-	123, // 173: cognix.multi_agent.v1.Message.ToolCall.read_skill:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadSkill
-	125, // 174: cognix.multi_agent.v1.Message.ToolCall.request_computer_use:type_name -> cognix.multi_agent.v1.Message.ToolCall.RequestComputerUse
-	98,  // 175: cognix.multi_agent.v1.Message.ToolCall.fetch_conversation:type_name -> cognix.multi_agent.v1.Message.ToolCall.FetchConversation
-	46,  // 176: cognix.multi_agent.v1.Message.ToolCall.start_agent:type_name -> cognix.multi_agent.v1.StartAgent
-	50,  // 177: cognix.multi_agent.v1.Message.ToolCall.send_message_to_agent:type_name -> cognix.multi_agent.v1.SendMessageToAgent
-	102, // 178: cognix.multi_agent.v1.Message.ToolCall.transfer_shell_command_control_to_user:type_name -> cognix.multi_agent.v1.Message.ToolCall.TransferShellCommandControlToUser
-	52,  // 179: cognix.multi_agent.v1.Message.ToolCall.ask_user_question:type_name -> cognix.multi_agent.v1.AskUserQuestion
-	48,  // 180: cognix.multi_agent.v1.Message.ToolCall.start_agent_v2:type_name -> cognix.multi_agent.v1.StartAgentV2
-	54,  // 181: cognix.multi_agent.v1.Message.ToolCall.upload_file_artifact:type_name -> cognix.multi_agent.v1.UploadFileArtifact
-	257, // 182: cognix.multi_agent.v1.Message.ToolCallResult.context:type_name -> cognix.multi_agent.v1.InputContext
-	13,  // 183: cognix.multi_agent.v1.Message.ToolCallResult.run_shell_command:type_name -> cognix.multi_agent.v1.RunShellCommandResult
-	15,  // 184: cognix.multi_agent.v1.Message.ToolCallResult.search_codebase:type_name -> cognix.multi_agent.v1.SearchCodebaseResult
-	155, // 185: cognix.multi_agent.v1.Message.ToolCallResult.server:type_name -> cognix.multi_agent.v1.Message.ToolCallResult.ServerResult
-	14,  // 186: cognix.multi_agent.v1.Message.ToolCallResult.read_files:type_name -> cognix.multi_agent.v1.ReadFilesResult
-	16,  // 187: cognix.multi_agent.v1.Message.ToolCallResult.apply_file_diffs:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult
-	18,  // 188: cognix.multi_agent.v1.Message.ToolCallResult.suggest_plan:type_name -> cognix.multi_agent.v1.SuggestPlanResult
-	17,  // 189: cognix.multi_agent.v1.Message.ToolCallResult.suggest_create_plan:type_name -> cognix.multi_agent.v1.SuggestCreatePlanResult
-	19,  // 190: cognix.multi_agent.v1.Message.ToolCallResult.grep:type_name -> cognix.multi_agent.v1.GrepResult
-	20,  // 191: cognix.multi_agent.v1.Message.ToolCallResult.file_glob:type_name -> cognix.multi_agent.v1.FileGlobResult
-	252, // 192: cognix.multi_agent.v1.Message.ToolCallResult.cancel:type_name -> google.protobuf.Empty
-	23,  // 193: cognix.multi_agent.v1.Message.ToolCallResult.read_mcp_resource:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult
-	29,  // 194: cognix.multi_agent.v1.Message.ToolCallResult.call_mcp_tool:type_name -> cognix.multi_agent.v1.CallMCPToolResult
-	24,  // 195: cognix.multi_agent.v1.Message.ToolCallResult.write_to_long_running_shell_command:type_name -> cognix.multi_agent.v1.WriteToLongRunningShellCommandResult
-	26,  // 196: cognix.multi_agent.v1.Message.ToolCallResult.suggest_new_conversation:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult
-	21,  // 197: cognix.multi_agent.v1.Message.ToolCallResult.file_glob_v2:type_name -> cognix.multi_agent.v1.FileGlobV2Result
-	30,  // 198: cognix.multi_agent.v1.Message.ToolCallResult.suggest_prompt:type_name -> cognix.multi_agent.v1.SuggestPromptResult
-	31,  // 199: cognix.multi_agent.v1.Message.ToolCallResult.open_code_review:type_name -> cognix.multi_agent.v1.OpenCodeReviewResult
-	32,  // 200: cognix.multi_agent.v1.Message.ToolCallResult.init_project:type_name -> cognix.multi_agent.v1.InitProjectResult
-	156, // 201: cognix.multi_agent.v1.Message.ToolCallResult.subagent:type_name -> cognix.multi_agent.v1.Message.ToolCallResult.SubagentResult
-	33,  // 202: cognix.multi_agent.v1.Message.ToolCallResult.read_documents:type_name -> cognix.multi_agent.v1.ReadDocumentsResult
-	34,  // 203: cognix.multi_agent.v1.Message.ToolCallResult.edit_documents:type_name -> cognix.multi_agent.v1.EditDocumentsResult
-	35,  // 204: cognix.multi_agent.v1.Message.ToolCallResult.create_documents:type_name -> cognix.multi_agent.v1.CreateDocumentsResult
-	36,  // 205: cognix.multi_agent.v1.Message.ToolCallResult.read_shell_command_output:type_name -> cognix.multi_agent.v1.ReadShellCommandOutputResult
-	39,  // 206: cognix.multi_agent.v1.Message.ToolCallResult.use_computer:type_name -> cognix.multi_agent.v1.UseComputerResult
-	37,  // 207: cognix.multi_agent.v1.Message.ToolCallResult.insert_review_comments:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult
-	40,  // 208: cognix.multi_agent.v1.Message.ToolCallResult.read_skill:type_name -> cognix.multi_agent.v1.ReadSkillResult
-	42,  // 209: cognix.multi_agent.v1.Message.ToolCallResult.request_computer_use_result:type_name -> cognix.multi_agent.v1.RequestComputerUseResult
-	43,  // 210: cognix.multi_agent.v1.Message.ToolCallResult.fetch_conversation:type_name -> cognix.multi_agent.v1.FetchConversationResult
-	47,  // 211: cognix.multi_agent.v1.Message.ToolCallResult.start_agent:type_name -> cognix.multi_agent.v1.StartAgentResult
-	51,  // 212: cognix.multi_agent.v1.Message.ToolCallResult.send_message_to_agent:type_name -> cognix.multi_agent.v1.SendMessageToAgentResult
-	25,  // 213: cognix.multi_agent.v1.Message.ToolCallResult.transfer_shell_command_control_to_user:type_name -> cognix.multi_agent.v1.TransferShellCommandControlToUserResult
-	53,  // 214: cognix.multi_agent.v1.Message.ToolCallResult.ask_user_question:type_name -> cognix.multi_agent.v1.AskUserQuestionResult
-	49,  // 215: cognix.multi_agent.v1.Message.ToolCallResult.start_agent_v2:type_name -> cognix.multi_agent.v1.StartAgentV2Result
-	55,  // 216: cognix.multi_agent.v1.Message.ToolCallResult.upload_file_artifact:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult
-	260, // 217: cognix.multi_agent.v1.Message.UpdateTodos.create_todo_list:type_name -> cognix.multi_agent.v1.CreateTodoList
-	261, // 218: cognix.multi_agent.v1.Message.UpdateTodos.update_pending_todos:type_name -> cognix.multi_agent.v1.UpdatePendingTodos
-	262, // 219: cognix.multi_agent.v1.Message.UpdateTodos.mark_todos_completed:type_name -> cognix.multi_agent.v1.MarkTodosCompleted
-	157, // 220: cognix.multi_agent.v1.Message.UpdateReviewComments.address_review_comments:type_name -> cognix.multi_agent.v1.Message.UpdateReviewComments.AddressReviewComments
-	158, // 221: cognix.multi_agent.v1.Message.WebSearch.status:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status
-	162, // 222: cognix.multi_agent.v1.Message.WebFetch.status:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status
-	171, // 223: cognix.multi_agent.v1.Message.ArtifactEvent.created:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated
-	172, // 224: cognix.multi_agent.v1.Message.ArtifactEvent.fork_artifacts:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ForkArtifacts
-	263, // 225: cognix.multi_agent.v1.Message.InvokeSkill.skill:type_name -> cognix.multi_agent.v1.Skill
-	68,  // 226: cognix.multi_agent.v1.Message.InvokeSkill.user_query:type_name -> cognix.multi_agent.v1.Message.UserQuery
-	258, // 227: cognix.multi_agent.v1.Message.UserQuery.ReferencedAttachmentsEntry.value:type_name -> cognix.multi_agent.v1.Attachment
-	254, // 228: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted.executed_shell_command:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
-	264, // 229: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted.relevant_files:type_name -> cognix.multi_agent.v1.AnyFileContent
-	250, // 230: cognix.multi_agent.v1.Message.ToolCall.RunShellCommand.citations:type_name -> cognix.multi_agent.v1.Citation
-	3,   // 231: cognix.multi_agent.v1.Message.ToolCall.RunShellCommand.risk_category:type_name -> cognix.multi_agent.v1.RiskCategory
-	127, // 232: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.mode:type_name -> cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode
-	128, // 233: cognix.multi_agent.v1.Message.ToolCall.ReadFiles.files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadFiles.File
-	129, // 234: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.FileDiff
-	131, // 235: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.new_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.NewFile
-	132, // 236: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.deleted_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.DeleteFile
-	130, // 237: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.v4a_updates:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate
-	8,   // 238: cognix.multi_agent.v1.Message.ToolCall.SuggestPlan.proposed_tasks:type_name -> cognix.multi_agent.v1.Task
-	265, // 239: cognix.multi_agent.v1.Message.ToolCall.CallMCPTool.args:type_name -> google.protobuf.Struct
-	134, // 240: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.inline_query_banner:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.InlineQueryBanner
-	135, // 241: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.prompt_chip:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.PromptChip
-	136, // 242: cognix.multi_agent.v1.Message.ToolCall.Subagent.cli:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent.CLISubagent
-	252, // 243: cognix.multi_agent.v1.Message.ToolCall.Subagent.research:type_name -> google.protobuf.Empty
-	252, // 244: cognix.multi_agent.v1.Message.ToolCall.Subagent.advice:type_name -> google.protobuf.Empty
-	252, // 245: cognix.multi_agent.v1.Message.ToolCall.Subagent.computer_use:type_name -> google.protobuf.Empty
-	252, // 246: cognix.multi_agent.v1.Message.ToolCall.Subagent.summarization:type_name -> google.protobuf.Empty
-	137, // 247: cognix.multi_agent.v1.Message.ToolCall.Subagent.conversation_search:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent.ConversationSearchMetadata
-	252, // 248: cognix.multi_agent.v1.Message.ToolCall.Subagent.cognix_documentation_search:type_name -> google.protobuf.Empty
-	138, // 249: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.Document
-	139, // 250: cognix.multi_agent.v1.Message.ToolCall.EditDocuments.diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.EditDocuments.DocumentDiff
-	140, // 251: cognix.multi_agent.v1.Message.ToolCall.CreateDocuments.new_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.CreateDocuments.NewDocument
-	259, // 252: cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput.duration:type_name -> google.protobuf.Duration
-	252, // 253: cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput.on_completion:type_name -> google.protobuf.Empty
-	141, // 254: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.comments:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.Comment
-	144, // 255: cognix.multi_agent.v1.Message.ToolCall.UseComputer.actions:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action
-	126, // 256: cognix.multi_agent.v1.Message.ToolCall.UseComputer.post_actions_screenshot_params:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams
-	126, // 257: cognix.multi_agent.v1.Message.ToolCall.RequestComputerUse.screenshot_params:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams
-	154, // 258: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.region:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region
-	252, // 259: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.raw:type_name -> google.protobuf.Empty
-	252, // 260: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.line:type_name -> google.protobuf.Empty
-	252, // 261: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.block:type_name -> google.protobuf.Empty
-	266, // 262: cognix.multi_agent.v1.Message.ToolCall.ReadFiles.File.line_ranges:type_name -> cognix.multi_agent.v1.FileContentLineRange
-	133, // 263: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.hunks:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk
-	266, // 264: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.Document.line_ranges:type_name -> cognix.multi_agent.v1.FileContentLineRange
-	142, // 265: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.Comment.location:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLocation
-	143, // 266: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLocation.line:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange
-	266, // 267: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange.range:type_name -> cognix.multi_agent.v1.FileContentLineRange
-	4,   // 268: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange.side:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentSide
-	145, // 269: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_move:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseMove
-	146, // 270: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_down:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown
-	147, // 271: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_up:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseUp
-	148, // 272: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_wheel:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel
-	149, // 273: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.wait:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Wait
-	150, // 274: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.type_text:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.TypeText
-	152, // 275: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.key_down:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyDown
-	153, // 276: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.key_up:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyUp
-	38,  // 277: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseMove.to:type_name -> cognix.multi_agent.v1.Coordinates
-	5,   // 278: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown.button:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseButton
-	38,  // 279: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown.at:type_name -> cognix.multi_agent.v1.Coordinates
-	5,   // 280: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseUp.button:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseButton
-	38,  // 281: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.at:type_name -> cognix.multi_agent.v1.Coordinates
-	6,   // 282: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.direction:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.Direction
-	259, // 283: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Wait.duration:type_name -> google.protobuf.Duration
-	151, // 284: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyDown.key:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Key
-	151, // 285: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyUp.key:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Key
-	38,  // 286: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region.top_left:type_name -> cognix.multi_agent.v1.Coordinates
-	38,  // 287: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region.bottom_right:type_name -> cognix.multi_agent.v1.Coordinates
-	159, // 288: cognix.multi_agent.v1.Message.WebSearch.Status.searching:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Searching
-	160, // 289: cognix.multi_agent.v1.Message.WebSearch.Status.success:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Success
-	252, // 290: cognix.multi_agent.v1.Message.WebSearch.Status.error:type_name -> google.protobuf.Empty
-	161, // 291: cognix.multi_agent.v1.Message.WebSearch.Status.Success.pages:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Success.SearchedPage
-	163, // 292: cognix.multi_agent.v1.Message.WebFetch.Status.fetching:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Fetching
-	164, // 293: cognix.multi_agent.v1.Message.WebFetch.Status.success:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Success
-	252, // 294: cognix.multi_agent.v1.Message.WebFetch.Status.error:type_name -> google.protobuf.Empty
-	165, // 295: cognix.multi_agent.v1.Message.WebFetch.Status.Success.pages:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Success.FetchedPage
-	166, // 296: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.pull_request:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PullRequestArtifact
-	167, // 297: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.screenshot:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ScreenshotArtifact
-	169, // 298: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.plan:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PlanArtifact
-	168, // 299: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.file:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.FileArtifact
-	166, // 300: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.pull_request:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PullRequestArtifact
-	167, // 301: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.screenshot:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ScreenshotArtifact
-	168, // 302: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.file:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.FileArtifact
-	170, // 303: cognix.multi_agent.v1.Message.ArtifactEvent.ForkArtifacts.artifacts:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact
-	267, // 304: cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccess.files:type_name -> cognix.multi_agent.v1.FileContent
-	264, // 305: cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess.files:type_name -> cognix.multi_agent.v1.AnyFileContent
-	267, // 306: cognix.multi_agent.v1.SearchCodebaseResult.Success.files:type_name -> cognix.multi_agent.v1.FileContent
-	267, // 307: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.updated_files:type_name -> cognix.multi_agent.v1.FileContent
-	180, // 308: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.updated_files_v2:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success.UpdatedFileContent
-	181, // 309: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.deleted_files:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success.DeletedFile
-	267, // 310: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.UpdatedFileContent.file:type_name -> cognix.multi_agent.v1.FileContent
-	185, // 311: cognix.multi_agent.v1.GrepResult.Success.matched_files:type_name -> cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch
-	186, // 312: cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch.matched_lines:type_name -> cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch.GrepLineMatch
-	191, // 313: cognix.multi_agent.v1.FileGlobV2Result.Success.matched_files:type_name -> cognix.multi_agent.v1.FileGlobV2Result.Success.FileGlobMatch
-	22,  // 314: cognix.multi_agent.v1.ReadMCPResourceResult.Success.contents:type_name -> cognix.multi_agent.v1.MCPResourceContent
-	200, // 315: cognix.multi_agent.v1.CallMCPToolResult.Success.results:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result
-	201, // 316: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.text:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Text
-	202, // 317: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.image:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Image
-	22,  // 318: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.resource:type_name -> cognix.multi_agent.v1.MCPResourceContent
-	268, // 319: cognix.multi_agent.v1.ReadDocumentsResult.Success.documents:type_name -> cognix.multi_agent.v1.DocumentContent
-	268, // 320: cognix.multi_agent.v1.EditDocumentsResult.Success.updated_documents:type_name -> cognix.multi_agent.v1.DocumentContent
-	268, // 321: cognix.multi_agent.v1.CreateDocumentsResult.Success.created_documents:type_name -> cognix.multi_agent.v1.DocumentContent
-	57,  // 322: cognix.multi_agent.v1.UseComputerResult.Success.screenshot:type_name -> cognix.multi_agent.v1.RawImage
-	38,  // 323: cognix.multi_agent.v1.UseComputerResult.Success.cursor_position:type_name -> cognix.multi_agent.v1.Coordinates
-	267, // 324: cognix.multi_agent.v1.ReadSkillResult.Success.content:type_name -> cognix.multi_agent.v1.FileContent
-	41,  // 325: cognix.multi_agent.v1.RequestComputerUseResult.Approved.screen_dimensions:type_name -> cognix.multi_agent.v1.ScreenDimensions
-	57,  // 326: cognix.multi_agent.v1.RequestComputerUseResult.Approved.initial_screenshot:type_name -> cognix.multi_agent.v1.RawImage
-	7,   // 327: cognix.multi_agent.v1.RequestComputerUseResult.Approved.platform:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Approved.Platform
-	0,   // 328: cognix.multi_agent.v1.StartAgent.LifecycleSubscription.event_types:type_name -> cognix.multi_agent.v1.LifecycleEventType
-	252, // 329: cognix.multi_agent.v1.StartAgent.ExecutionMode.local:type_name -> google.protobuf.Empty
-	222, // 330: cognix.multi_agent.v1.StartAgent.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.StartAgent.ExecutionMode.Remote
-	0,   // 331: cognix.multi_agent.v1.StartAgentV2.LifecycleSubscription.event_types:type_name -> cognix.multi_agent.v1.LifecycleEventType
-	228, // 332: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.local:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Local
-	229, // 333: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote
-	227, // 334: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Local.harness:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Harness
-	269, // 335: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote.skills:type_name -> cognix.multi_agent.v1.SkillRef
-	227, // 336: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote.harness:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Harness
-	234, // 337: cognix.multi_agent.v1.AskUserQuestion.MultipleChoice.options:type_name -> cognix.multi_agent.v1.AskUserQuestion.Option
-	235, // 338: cognix.multi_agent.v1.AskUserQuestion.Question.multiple_choice:type_name -> cognix.multi_agent.v1.AskUserQuestion.MultipleChoice
-	239, // 339: cognix.multi_agent.v1.AskUserQuestionResult.Success.answers:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem
-	240, // 340: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.multiple_choice:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.MultipleChoiceAnswer
-	252, // 341: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.skipped:type_name -> google.protobuf.Empty
-	246, // 342: cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff.diffs:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff.Diff
-	343, // [343:343] is the sub-list for method output_type
-	343, // [343:343] is the sub-list for method input_type
-	343, // [343:343] is the sub-list for extension type_name
-	343, // [343:343] is the sub-list for extension extendee
-	0,   // [0:343] is the sub-list for field type_name
+	71,  // 0: cognix.multi_agent.v1.Task.dependencies:type_name -> cognix.multi_agent.v1.Task.Dependencies
+	14,  // 1: cognix.multi_agent.v1.Task.messages:type_name -> cognix.multi_agent.v1.Message
+	301, // 2: cognix.multi_agent.v1.AgentEvent.occurred_at:type_name -> google.protobuf.Timestamp
+	72,  // 3: cognix.multi_agent.v1.AgentEvent.lifecycle_event:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent
+	13,  // 4: cognix.multi_agent.v1.ReviewComments.pending_comments:type_name -> cognix.multi_agent.v1.ReviewComment
+	13,  // 5: cognix.multi_agent.v1.ReviewComments.completed_comments:type_name -> cognix.multi_agent.v1.ReviewComment
+	302, // 6: cognix.multi_agent.v1.ReviewComments.diff_set:type_name -> cognix.multi_agent.v1.DiffSet
+	303, // 7: cognix.multi_agent.v1.ReviewComment.commented_line:type_name -> cognix.multi_agent.v1.DiffHunk
+	76,  // 8: cognix.multi_agent.v1.ReviewComment.commented_file:type_name -> cognix.multi_agent.v1.ReviewComment.CommentedFile
+	77,  // 9: cognix.multi_agent.v1.ReviewComment.commented_diffset:type_name -> cognix.multi_agent.v1.ReviewComment.CommentedDiffset
+	301, // 10: cognix.multi_agent.v1.Message.timestamp:type_name -> google.protobuf.Timestamp
+	304, // 11: cognix.multi_agent.v1.Message.citations:type_name -> cognix.multi_agent.v1.Citation
+	83,  // 12: cognix.multi_agent.v1.Message.user_query:type_name -> cognix.multi_agent.v1.Message.UserQuery
+	91,  // 13: cognix.multi_agent.v1.Message.agent_output:type_name -> cognix.multi_agent.v1.Message.AgentOutput
+	96,  // 14: cognix.multi_agent.v1.Message.tool_call:type_name -> cognix.multi_agent.v1.Message.ToolCall
+	97,  // 15: cognix.multi_agent.v1.Message.tool_call_result:type_name -> cognix.multi_agent.v1.Message.ToolCallResult
+	98,  // 16: cognix.multi_agent.v1.Message.server_event:type_name -> cognix.multi_agent.v1.Message.ServerEvent
+	84,  // 17: cognix.multi_agent.v1.Message.system_query:type_name -> cognix.multi_agent.v1.Message.SystemQuery
+	99,  // 18: cognix.multi_agent.v1.Message.update_todos:type_name -> cognix.multi_agent.v1.Message.UpdateTodos
+	92,  // 19: cognix.multi_agent.v1.Message.agent_reasoning:type_name -> cognix.multi_agent.v1.Message.AgentReasoning
+	93,  // 20: cognix.multi_agent.v1.Message.summarization:type_name -> cognix.multi_agent.v1.Message.Summarization
+	94,  // 21: cognix.multi_agent.v1.Message.code_review:type_name -> cognix.multi_agent.v1.Message.CodeReview
+	100, // 22: cognix.multi_agent.v1.Message.update_review_comments:type_name -> cognix.multi_agent.v1.Message.UpdateReviewComments
+	101, // 23: cognix.multi_agent.v1.Message.web_search:type_name -> cognix.multi_agent.v1.Message.WebSearch
+	102, // 24: cognix.multi_agent.v1.Message.web_fetch:type_name -> cognix.multi_agent.v1.Message.WebFetch
+	103, // 25: cognix.multi_agent.v1.Message.debug_output:type_name -> cognix.multi_agent.v1.Message.DebugOutput
+	104, // 26: cognix.multi_agent.v1.Message.artifact_event:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent
+	105, // 27: cognix.multi_agent.v1.Message.invoke_skill:type_name -> cognix.multi_agent.v1.Message.InvokeSkill
+	81,  // 28: cognix.multi_agent.v1.Message.messages_received_from_agents:type_name -> cognix.multi_agent.v1.Message.MessagesReceivedFromAgents
+	106, // 29: cognix.multi_agent.v1.Message.model_used:type_name -> cognix.multi_agent.v1.Message.ModelUsed
+	82,  // 30: cognix.multi_agent.v1.Message.events_from_agents:type_name -> cognix.multi_agent.v1.Message.EventsFromAgents
+	80,  // 31: cognix.multi_agent.v1.Message.passive_suggestion_result:type_name -> cognix.multi_agent.v1.Message.PassiveSuggestionResult
+	78,  // 32: cognix.multi_agent.v1.Message.request_metadata:type_name -> cognix.multi_agent.v1.Message.RequestMetadata
+	79,  // 33: cognix.multi_agent.v1.Message.orchestration_config_snapshot:type_name -> cognix.multi_agent.v1.Message.OrchestrationConfigSnapshot
+	305, // 34: cognix.multi_agent.v1.RunShellCommandResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
+	29,  // 35: cognix.multi_agent.v1.RunShellCommandResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
+	30,  // 36: cognix.multi_agent.v1.RunShellCommandResult.permission_denied:type_name -> cognix.multi_agent.v1.PermissionDenied
+	198, // 37: cognix.multi_agent.v1.RunShellCommandResult.terminal_busy:type_name -> cognix.multi_agent.v1.RunShellCommandResult.TerminalBusy
+	199, // 38: cognix.multi_agent.v1.ReadFilesResult.text_files_success:type_name -> cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccess
+	200, // 39: cognix.multi_agent.v1.ReadFilesResult.any_files_success:type_name -> cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess
+	202, // 40: cognix.multi_agent.v1.ReadFilesResult.error:type_name -> cognix.multi_agent.v1.ReadFilesResult.Error
+	203, // 41: cognix.multi_agent.v1.SearchCodebaseResult.success:type_name -> cognix.multi_agent.v1.SearchCodebaseResult.Success
+	204, // 42: cognix.multi_agent.v1.SearchCodebaseResult.error:type_name -> cognix.multi_agent.v1.SearchCodebaseResult.Error
+	205, // 43: cognix.multi_agent.v1.ApplyFileDiffsResult.success:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success
+	206, // 44: cognix.multi_agent.v1.ApplyFileDiffsResult.error:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Error
+	306, // 45: cognix.multi_agent.v1.SuggestPlanResult.accepted:type_name -> google.protobuf.Empty
+	209, // 46: cognix.multi_agent.v1.SuggestPlanResult.user_edited_plan:type_name -> cognix.multi_agent.v1.SuggestPlanResult.UserEditedPlan
+	210, // 47: cognix.multi_agent.v1.GrepResult.success:type_name -> cognix.multi_agent.v1.GrepResult.Success
+	211, // 48: cognix.multi_agent.v1.GrepResult.error:type_name -> cognix.multi_agent.v1.GrepResult.Error
+	214, // 49: cognix.multi_agent.v1.FileGlobResult.success:type_name -> cognix.multi_agent.v1.FileGlobResult.Success
+	215, // 50: cognix.multi_agent.v1.FileGlobResult.error:type_name -> cognix.multi_agent.v1.FileGlobResult.Error
+	216, // 51: cognix.multi_agent.v1.FileGlobV2Result.success:type_name -> cognix.multi_agent.v1.FileGlobV2Result.Success
+	217, // 52: cognix.multi_agent.v1.FileGlobV2Result.error:type_name -> cognix.multi_agent.v1.FileGlobV2Result.Error
+	219, // 53: cognix.multi_agent.v1.MCPResourceContent.text:type_name -> cognix.multi_agent.v1.MCPResourceContent.Text
+	220, // 54: cognix.multi_agent.v1.MCPResourceContent.binary:type_name -> cognix.multi_agent.v1.MCPResourceContent.Binary
+	221, // 55: cognix.multi_agent.v1.ReadMCPResourceResult.success:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult.Success
+	222, // 56: cognix.multi_agent.v1.ReadMCPResourceResult.error:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult.Error
+	305, // 57: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
+	29,  // 58: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
+	46,  // 59: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult.error:type_name -> cognix.multi_agent.v1.ShellCommandError
+	305, // 60: cognix.multi_agent.v1.TransferShellCommandControlToUserResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
+	29,  // 61: cognix.multi_agent.v1.TransferShellCommandControlToUserResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
+	46,  // 62: cognix.multi_agent.v1.TransferShellCommandControlToUserResult.error:type_name -> cognix.multi_agent.v1.ShellCommandError
+	223, // 63: cognix.multi_agent.v1.SuggestNewConversationResult.accepted:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult.Accepted
+	224, // 64: cognix.multi_agent.v1.SuggestNewConversationResult.rejected:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult.Rejected
+	301, // 65: cognix.multi_agent.v1.ShellCommandFinished.start_ts:type_name -> google.protobuf.Timestamp
+	301, // 66: cognix.multi_agent.v1.ShellCommandFinished.finish_ts:type_name -> google.protobuf.Timestamp
+	306, // 67: cognix.multi_agent.v1.PermissionDenied.denylisted_command:type_name -> google.protobuf.Empty
+	225, // 68: cognix.multi_agent.v1.CallMCPToolResult.success:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success
+	226, // 69: cognix.multi_agent.v1.CallMCPToolResult.error:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Error
+	306, // 70: cognix.multi_agent.v1.SuggestPromptResult.accepted:type_name -> google.protobuf.Empty
+	306, // 71: cognix.multi_agent.v1.SuggestPromptResult.rejected:type_name -> google.protobuf.Empty
+	230, // 72: cognix.multi_agent.v1.ReadDocumentsResult.success:type_name -> cognix.multi_agent.v1.ReadDocumentsResult.Success
+	231, // 73: cognix.multi_agent.v1.ReadDocumentsResult.error:type_name -> cognix.multi_agent.v1.ReadDocumentsResult.Error
+	232, // 74: cognix.multi_agent.v1.EditDocumentsResult.success:type_name -> cognix.multi_agent.v1.EditDocumentsResult.Success
+	233, // 75: cognix.multi_agent.v1.EditDocumentsResult.error:type_name -> cognix.multi_agent.v1.EditDocumentsResult.Error
+	234, // 76: cognix.multi_agent.v1.CreateDocumentsResult.success:type_name -> cognix.multi_agent.v1.CreateDocumentsResult.Success
+	235, // 77: cognix.multi_agent.v1.CreateDocumentsResult.error:type_name -> cognix.multi_agent.v1.CreateDocumentsResult.Error
+	305, // 78: cognix.multi_agent.v1.ReadShellCommandOutputResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
+	29,  // 79: cognix.multi_agent.v1.ReadShellCommandOutputResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
+	46,  // 80: cognix.multi_agent.v1.ReadShellCommandOutputResult.error:type_name -> cognix.multi_agent.v1.ShellCommandError
+	236, // 81: cognix.multi_agent.v1.InsertReviewCommentsResult.success:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult.Success
+	237, // 82: cognix.multi_agent.v1.InsertReviewCommentsResult.error:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult.Error
+	238, // 83: cognix.multi_agent.v1.UseComputerResult.success:type_name -> cognix.multi_agent.v1.UseComputerResult.Success
+	239, // 84: cognix.multi_agent.v1.UseComputerResult.error:type_name -> cognix.multi_agent.v1.UseComputerResult.Error
+	241, // 85: cognix.multi_agent.v1.ReadSkillResult.success:type_name -> cognix.multi_agent.v1.ReadSkillResult.Success
+	242, // 86: cognix.multi_agent.v1.ReadSkillResult.error:type_name -> cognix.multi_agent.v1.ReadSkillResult.Error
+	243, // 87: cognix.multi_agent.v1.RequestComputerUseResult.approved:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Approved
+	244, // 88: cognix.multi_agent.v1.RequestComputerUseResult.rejected:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Rejected
+	245, // 89: cognix.multi_agent.v1.RequestComputerUseResult.error:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Error
+	246, // 90: cognix.multi_agent.v1.FetchConversationResult.success:type_name -> cognix.multi_agent.v1.FetchConversationResult.Success
+	247, // 91: cognix.multi_agent.v1.FetchConversationResult.error:type_name -> cognix.multi_agent.v1.FetchConversationResult.Error
+	306, // 92: cognix.multi_agent.v1.ShellCommandError.command_not_found:type_name -> google.protobuf.Empty
+	306, // 93: cognix.multi_agent.v1.UserQueryMode.plan:type_name -> google.protobuf.Empty
+	306, // 94: cognix.multi_agent.v1.UserQueryMode.orchestrate:type_name -> google.protobuf.Empty
+	248, // 95: cognix.multi_agent.v1.StartAgent.lifecycle_subscription:type_name -> cognix.multi_agent.v1.StartAgent.LifecycleSubscription
+	249, // 96: cognix.multi_agent.v1.StartAgent.execution_mode:type_name -> cognix.multi_agent.v1.StartAgent.ExecutionMode
+	251, // 97: cognix.multi_agent.v1.StartAgentResult.success:type_name -> cognix.multi_agent.v1.StartAgentResult.Success
+	252, // 98: cognix.multi_agent.v1.StartAgentResult.error:type_name -> cognix.multi_agent.v1.StartAgentResult.Error
+	253, // 99: cognix.multi_agent.v1.StartAgentV2.lifecycle_subscription:type_name -> cognix.multi_agent.v1.StartAgentV2.LifecycleSubscription
+	254, // 100: cognix.multi_agent.v1.StartAgentV2.execution_mode:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode
+	258, // 101: cognix.multi_agent.v1.StartAgentV2Result.success:type_name -> cognix.multi_agent.v1.StartAgentV2Result.Success
+	259, // 102: cognix.multi_agent.v1.StartAgentV2Result.error:type_name -> cognix.multi_agent.v1.StartAgentV2Result.Error
+	272, // 103: cognix.multi_agent.v1.SendMessageToAgent.github_commit_attribution:type_name -> cognix.multi_agent.v1.RunAgents.GitHubCommitAttribution
+	260, // 104: cognix.multi_agent.v1.SendMessageToAgentResult.success:type_name -> cognix.multi_agent.v1.SendMessageToAgentResult.Success
+	261, // 105: cognix.multi_agent.v1.SendMessageToAgentResult.error:type_name -> cognix.multi_agent.v1.SendMessageToAgentResult.Error
+	264, // 106: cognix.multi_agent.v1.AskUserQuestion.questions:type_name -> cognix.multi_agent.v1.AskUserQuestion.Question
+	265, // 107: cognix.multi_agent.v1.AskUserQuestionResult.success:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.Success
+	266, // 108: cognix.multi_agent.v1.AskUserQuestionResult.error:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.Error
+	307, // 109: cognix.multi_agent.v1.UploadFileArtifact.file:type_name -> cognix.multi_agent.v1.FilePathReference
+	269, // 110: cognix.multi_agent.v1.UploadFileArtifactResult.success:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult.Success
+	270, // 111: cognix.multi_agent.v1.UploadFileArtifactResult.error:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult.Error
+	272, // 112: cognix.multi_agent.v1.RunAgents.github_commit_attribution:type_name -> cognix.multi_agent.v1.RunAgents.GitHubCommitAttribution
+	271, // 113: cognix.multi_agent.v1.RunAgents.metadata:type_name -> cognix.multi_agent.v1.RunAgents.MetadataEntry
+	308, // 114: cognix.multi_agent.v1.RunAgents.skills:type_name -> cognix.multi_agent.v1.SkillRef
+	70,  // 115: cognix.multi_agent.v1.RunAgents.harness:type_name -> cognix.multi_agent.v1.Harness
+	273, // 116: cognix.multi_agent.v1.RunAgents.agent_run_configs:type_name -> cognix.multi_agent.v1.RunAgents.AgentRunConfig
+	306, // 117: cognix.multi_agent.v1.RunAgents.local:type_name -> google.protobuf.Empty
+	274, // 118: cognix.multi_agent.v1.RunAgents.remote:type_name -> cognix.multi_agent.v1.RunAgents.Remote
+	309, // 119: cognix.multi_agent.v1.PassiveSuggestionResultType.executed_shell_command:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
+	276, // 120: cognix.multi_agent.v1.PassiveSuggestionResultType.agent_response_completed:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.AgentResponseCompleted
+	277, // 121: cognix.multi_agent.v1.PassiveSuggestionResultType.prompt:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.Prompt
+	278, // 122: cognix.multi_agent.v1.PassiveSuggestionResultType.code_diff:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff
+	62,  // 123: cognix.multi_agent.v1.RawImage.stored_ref:type_name -> cognix.multi_agent.v1.StoredScreenshotRef
+	280, // 124: cognix.multi_agent.v1.StartRecordingResult.success:type_name -> cognix.multi_agent.v1.StartRecordingResult.Success
+	282, // 125: cognix.multi_agent.v1.StartRecordingResult.error:type_name -> cognix.multi_agent.v1.StartRecordingResult.Error
+	283, // 126: cognix.multi_agent.v1.NarrateResult.success:type_name -> cognix.multi_agent.v1.NarrateResult.Success
+	284, // 127: cognix.multi_agent.v1.NarrateResult.error:type_name -> cognix.multi_agent.v1.NarrateResult.Error
+	285, // 128: cognix.multi_agent.v1.StopRecordingResult.success:type_name -> cognix.multi_agent.v1.StopRecordingResult.Success
+	286, // 129: cognix.multi_agent.v1.StopRecordingResult.error:type_name -> cognix.multi_agent.v1.StopRecordingResult.Error
+	287, // 130: cognix.multi_agent.v1.StopRecordingResult.discarded:type_name -> cognix.multi_agent.v1.StopRecordingResult.Discarded
+	288, // 131: cognix.multi_agent.v1.RunAgentsResult.launched:type_name -> cognix.multi_agent.v1.RunAgentsResult.Launched
+	289, // 132: cognix.multi_agent.v1.RunAgentsResult.denied:type_name -> cognix.multi_agent.v1.RunAgentsResult.Denied
+	290, // 133: cognix.multi_agent.v1.RunAgentsResult.failure:type_name -> cognix.multi_agent.v1.RunAgentsResult.Failure
+	70,  // 134: cognix.multi_agent.v1.OrchestrationConfig.harness:type_name -> cognix.multi_agent.v1.Harness
+	297, // 135: cognix.multi_agent.v1.OrchestrationConfig.local:type_name -> cognix.multi_agent.v1.OrchestrationConfig.Local
+	298, // 136: cognix.multi_agent.v1.OrchestrationConfig.remote:type_name -> cognix.multi_agent.v1.OrchestrationConfig.Remote
+	299, // 137: cognix.multi_agent.v1.OrchestrationStatus.approved:type_name -> cognix.multi_agent.v1.OrchestrationStatus.Approved
+	300, // 138: cognix.multi_agent.v1.OrchestrationStatus.disapproved:type_name -> cognix.multi_agent.v1.OrchestrationStatus.Disapproved
+	306, // 139: cognix.multi_agent.v1.Harness.cognix:type_name -> google.protobuf.Empty
+	306, // 140: cognix.multi_agent.v1.Harness.claude_code:type_name -> google.protobuf.Empty
+	306, // 141: cognix.multi_agent.v1.Harness.open_code:type_name -> google.protobuf.Empty
+	306, // 142: cognix.multi_agent.v1.Harness.gemini:type_name -> google.protobuf.Empty
+	306, // 143: cognix.multi_agent.v1.Harness.codex:type_name -> google.protobuf.Empty
+	306, // 144: cognix.multi_agent.v1.Harness.pi:type_name -> google.protobuf.Empty
+	73,  // 145: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.errored:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Errored
+	306, // 146: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.started:type_name -> google.protobuf.Empty
+	306, // 147: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.idle:type_name -> google.protobuf.Empty
+	306, // 148: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.restarted:type_name -> google.protobuf.Empty
+	306, // 149: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.cancelled:type_name -> google.protobuf.Empty
+	74,  // 150: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.blocked:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Blocked
+	306, // 151: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.in_progress:type_name -> google.protobuf.Empty
+	306, // 152: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.succeeded:type_name -> google.protobuf.Empty
+	75,  // 153: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.failed:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Failed
+	310, // 154: cognix.multi_agent.v1.ReviewComment.CommentedFile.current:type_name -> cognix.multi_agent.v1.CurrentRef
+	311, // 155: cognix.multi_agent.v1.ReviewComment.CommentedFile.base:type_name -> cognix.multi_agent.v1.BaseRef
+	310, // 156: cognix.multi_agent.v1.ReviewComment.CommentedDiffset.current:type_name -> cognix.multi_agent.v1.CurrentRef
+	311, // 157: cognix.multi_agent.v1.ReviewComment.CommentedDiffset.base:type_name -> cognix.multi_agent.v1.BaseRef
+	312, // 158: cognix.multi_agent.v1.Message.RequestMetadata.timing:type_name -> cognix.multi_agent.v1.RequestTiming
+	313, // 159: cognix.multi_agent.v1.Message.RequestMetadata.charges:type_name -> cognix.multi_agent.v1.RequestCharges
+	4,   // 160: cognix.multi_agent.v1.Message.RequestMetadata.outcome:type_name -> cognix.multi_agent.v1.Message.RequestMetadata.Outcome
+	107, // 161: cognix.multi_agent.v1.Message.RequestMetadata.tool_call_summary:type_name -> cognix.multi_agent.v1.Message.RequestMetadata.ToolCallSummary
+	108, // 162: cognix.multi_agent.v1.Message.RequestMetadata.context_window:type_name -> cognix.multi_agent.v1.Message.RequestMetadata.ContextWindow
+	68,  // 163: cognix.multi_agent.v1.Message.OrchestrationConfigSnapshot.config:type_name -> cognix.multi_agent.v1.OrchestrationConfig
+	69,  // 164: cognix.multi_agent.v1.Message.OrchestrationConfigSnapshot.status:type_name -> cognix.multi_agent.v1.OrchestrationStatus
+	60,  // 165: cognix.multi_agent.v1.Message.PassiveSuggestionResult.result:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType
+	314, // 166: cognix.multi_agent.v1.Message.PassiveSuggestionResult.context:type_name -> cognix.multi_agent.v1.InputContext
+	109, // 167: cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.messages:type_name -> cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.ReceivedMessage
+	11,  // 168: cognix.multi_agent.v1.Message.EventsFromAgents.agent_events:type_name -> cognix.multi_agent.v1.AgentEvent
+	314, // 169: cognix.multi_agent.v1.Message.UserQuery.context:type_name -> cognix.multi_agent.v1.InputContext
+	110, // 170: cognix.multi_agent.v1.Message.UserQuery.referenced_attachments:type_name -> cognix.multi_agent.v1.Message.UserQuery.ReferencedAttachmentsEntry
+	47,  // 171: cognix.multi_agent.v1.Message.UserQuery.mode:type_name -> cognix.multi_agent.v1.UserQueryMode
+	2,   // 172: cognix.multi_agent.v1.Message.UserQuery.intended_agent:type_name -> cognix.multi_agent.v1.AgentType
+	85,  // 173: cognix.multi_agent.v1.Message.SystemQuery.auto_code_diff:type_name -> cognix.multi_agent.v1.Message.AutoCodeDiff
+	86,  // 174: cognix.multi_agent.v1.Message.SystemQuery.resume_conversation:type_name -> cognix.multi_agent.v1.Message.ResumeConversation
+	87,  // 175: cognix.multi_agent.v1.Message.SystemQuery.generate_passive_suggestions:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions
+	88,  // 176: cognix.multi_agent.v1.Message.SystemQuery.create_new_project:type_name -> cognix.multi_agent.v1.Message.CreateNewProject
+	89,  // 177: cognix.multi_agent.v1.Message.SystemQuery.clone_repository:type_name -> cognix.multi_agent.v1.Message.CloneRepository
+	90,  // 178: cognix.multi_agent.v1.Message.SystemQuery.summarize_conversation:type_name -> cognix.multi_agent.v1.Message.SummarizeConversation
+	95,  // 179: cognix.multi_agent.v1.Message.SystemQuery.fetch_review_comments:type_name -> cognix.multi_agent.v1.Message.FetchReviewComments
+	314, // 180: cognix.multi_agent.v1.Message.SystemQuery.context:type_name -> cognix.multi_agent.v1.InputContext
+	315, // 181: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.attachments:type_name -> cognix.multi_agent.v1.Attachment
+	306, // 182: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.files_changed:type_name -> google.protobuf.Empty
+	306, // 183: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.command_run:type_name -> google.protobuf.Empty
+	111, // 184: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.shell_command_completed:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted
+	112, // 185: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.agent_response_completed:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.AgentResponseCompleted
+	316, // 186: cognix.multi_agent.v1.Message.AgentReasoning.finished_duration:type_name -> google.protobuf.Duration
+	316, // 187: cognix.multi_agent.v1.Message.Summarization.finished_duration:type_name -> google.protobuf.Duration
+	113, // 188: cognix.multi_agent.v1.Message.Summarization.conversation_summary:type_name -> cognix.multi_agent.v1.Message.Summarization.ConversationSummary
+	114, // 189: cognix.multi_agent.v1.Message.Summarization.tool_call_result_summary:type_name -> cognix.multi_agent.v1.Message.Summarization.ToolCallResultSummary
+	12,  // 190: cognix.multi_agent.v1.Message.CodeReview.comments:type_name -> cognix.multi_agent.v1.ReviewComments
+	122, // 191: cognix.multi_agent.v1.Message.ToolCall.run_shell_command:type_name -> cognix.multi_agent.v1.Message.ToolCall.RunShellCommand
+	127, // 192: cognix.multi_agent.v1.Message.ToolCall.search_codebase:type_name -> cognix.multi_agent.v1.Message.ToolCall.SearchCodebase
+	121, // 193: cognix.multi_agent.v1.Message.ToolCall.server:type_name -> cognix.multi_agent.v1.Message.ToolCall.Server
+	126, // 194: cognix.multi_agent.v1.Message.ToolCall.read_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadFiles
+	128, // 195: cognix.multi_agent.v1.Message.ToolCall.apply_file_diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs
+	129, // 196: cognix.multi_agent.v1.Message.ToolCall.suggest_plan:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPlan
+	130, // 197: cognix.multi_agent.v1.Message.ToolCall.suggest_create_plan:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestCreatePlan
+	131, // 198: cognix.multi_agent.v1.Message.ToolCall.grep:type_name -> cognix.multi_agent.v1.Message.ToolCall.Grep
+	132, // 199: cognix.multi_agent.v1.Message.ToolCall.file_glob:type_name -> cognix.multi_agent.v1.Message.ToolCall.FileGlob
+	134, // 200: cognix.multi_agent.v1.Message.ToolCall.read_mcp_resource:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadMCPResource
+	135, // 201: cognix.multi_agent.v1.Message.ToolCall.call_mcp_tool:type_name -> cognix.multi_agent.v1.Message.ToolCall.CallMCPTool
+	123, // 202: cognix.multi_agent.v1.Message.ToolCall.write_to_long_running_shell_command:type_name -> cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand
+	125, // 203: cognix.multi_agent.v1.Message.ToolCall.suggest_new_conversation:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestNewConversation
+	133, // 204: cognix.multi_agent.v1.Message.ToolCall.file_glob_v2:type_name -> cognix.multi_agent.v1.Message.ToolCall.FileGlobV2
+	136, // 205: cognix.multi_agent.v1.Message.ToolCall.suggest_prompt:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt
+	137, // 206: cognix.multi_agent.v1.Message.ToolCall.open_code_review:type_name -> cognix.multi_agent.v1.Message.ToolCall.OpenCodeReview
+	138, // 207: cognix.multi_agent.v1.Message.ToolCall.init_project:type_name -> cognix.multi_agent.v1.Message.ToolCall.InitProject
+	139, // 208: cognix.multi_agent.v1.Message.ToolCall.subagent:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent
+	140, // 209: cognix.multi_agent.v1.Message.ToolCall.read_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadDocuments
+	141, // 210: cognix.multi_agent.v1.Message.ToolCall.edit_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.EditDocuments
+	142, // 211: cognix.multi_agent.v1.Message.ToolCall.create_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.CreateDocuments
+	143, // 212: cognix.multi_agent.v1.Message.ToolCall.read_shell_command_output:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput
+	146, // 213: cognix.multi_agent.v1.Message.ToolCall.use_computer:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer
+	144, // 214: cognix.multi_agent.v1.Message.ToolCall.insert_review_comments:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments
+	145, // 215: cognix.multi_agent.v1.Message.ToolCall.read_skill:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadSkill
+	147, // 216: cognix.multi_agent.v1.Message.ToolCall.request_computer_use:type_name -> cognix.multi_agent.v1.Message.ToolCall.RequestComputerUse
+	120, // 217: cognix.multi_agent.v1.Message.ToolCall.fetch_conversation:type_name -> cognix.multi_agent.v1.Message.ToolCall.FetchConversation
+	48,  // 218: cognix.multi_agent.v1.Message.ToolCall.start_agent:type_name -> cognix.multi_agent.v1.StartAgent
+	52,  // 219: cognix.multi_agent.v1.Message.ToolCall.send_message_to_agent:type_name -> cognix.multi_agent.v1.SendMessageToAgent
+	124, // 220: cognix.multi_agent.v1.Message.ToolCall.transfer_shell_command_control_to_user:type_name -> cognix.multi_agent.v1.Message.ToolCall.TransferShellCommandControlToUser
+	54,  // 221: cognix.multi_agent.v1.Message.ToolCall.ask_user_question:type_name -> cognix.multi_agent.v1.AskUserQuestion
+	50,  // 222: cognix.multi_agent.v1.Message.ToolCall.start_agent_v2:type_name -> cognix.multi_agent.v1.StartAgentV2
+	56,  // 223: cognix.multi_agent.v1.Message.ToolCall.upload_file_artifact:type_name -> cognix.multi_agent.v1.UploadFileArtifact
+	58,  // 224: cognix.multi_agent.v1.Message.ToolCall.run_agents:type_name -> cognix.multi_agent.v1.RunAgents
+	116, // 225: cognix.multi_agent.v1.Message.ToolCall.start_recording:type_name -> cognix.multi_agent.v1.Message.ToolCall.StartRecording
+	117, // 226: cognix.multi_agent.v1.Message.ToolCall.stop_recording:type_name -> cognix.multi_agent.v1.Message.ToolCall.StopRecording
+	118, // 227: cognix.multi_agent.v1.Message.ToolCall.narrate:type_name -> cognix.multi_agent.v1.Message.ToolCall.Narrate
+	119, // 228: cognix.multi_agent.v1.Message.ToolCall.wait_for_events:type_name -> cognix.multi_agent.v1.Message.ToolCall.WaitForEvents
+	314, // 229: cognix.multi_agent.v1.Message.ToolCallResult.context:type_name -> cognix.multi_agent.v1.InputContext
+	15,  // 230: cognix.multi_agent.v1.Message.ToolCallResult.run_shell_command:type_name -> cognix.multi_agent.v1.RunShellCommandResult
+	17,  // 231: cognix.multi_agent.v1.Message.ToolCallResult.search_codebase:type_name -> cognix.multi_agent.v1.SearchCodebaseResult
+	180, // 232: cognix.multi_agent.v1.Message.ToolCallResult.server:type_name -> cognix.multi_agent.v1.Message.ToolCallResult.ServerResult
+	16,  // 233: cognix.multi_agent.v1.Message.ToolCallResult.read_files:type_name -> cognix.multi_agent.v1.ReadFilesResult
+	18,  // 234: cognix.multi_agent.v1.Message.ToolCallResult.apply_file_diffs:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult
+	20,  // 235: cognix.multi_agent.v1.Message.ToolCallResult.suggest_plan:type_name -> cognix.multi_agent.v1.SuggestPlanResult
+	19,  // 236: cognix.multi_agent.v1.Message.ToolCallResult.suggest_create_plan:type_name -> cognix.multi_agent.v1.SuggestCreatePlanResult
+	21,  // 237: cognix.multi_agent.v1.Message.ToolCallResult.grep:type_name -> cognix.multi_agent.v1.GrepResult
+	22,  // 238: cognix.multi_agent.v1.Message.ToolCallResult.file_glob:type_name -> cognix.multi_agent.v1.FileGlobResult
+	306, // 239: cognix.multi_agent.v1.Message.ToolCallResult.cancel:type_name -> google.protobuf.Empty
+	25,  // 240: cognix.multi_agent.v1.Message.ToolCallResult.read_mcp_resource:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult
+	31,  // 241: cognix.multi_agent.v1.Message.ToolCallResult.call_mcp_tool:type_name -> cognix.multi_agent.v1.CallMCPToolResult
+	26,  // 242: cognix.multi_agent.v1.Message.ToolCallResult.write_to_long_running_shell_command:type_name -> cognix.multi_agent.v1.WriteToLongRunningShellCommandResult
+	28,  // 243: cognix.multi_agent.v1.Message.ToolCallResult.suggest_new_conversation:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult
+	23,  // 244: cognix.multi_agent.v1.Message.ToolCallResult.file_glob_v2:type_name -> cognix.multi_agent.v1.FileGlobV2Result
+	32,  // 245: cognix.multi_agent.v1.Message.ToolCallResult.suggest_prompt:type_name -> cognix.multi_agent.v1.SuggestPromptResult
+	33,  // 246: cognix.multi_agent.v1.Message.ToolCallResult.open_code_review:type_name -> cognix.multi_agent.v1.OpenCodeReviewResult
+	34,  // 247: cognix.multi_agent.v1.Message.ToolCallResult.init_project:type_name -> cognix.multi_agent.v1.InitProjectResult
+	181, // 248: cognix.multi_agent.v1.Message.ToolCallResult.subagent:type_name -> cognix.multi_agent.v1.Message.ToolCallResult.SubagentResult
+	35,  // 249: cognix.multi_agent.v1.Message.ToolCallResult.read_documents:type_name -> cognix.multi_agent.v1.ReadDocumentsResult
+	36,  // 250: cognix.multi_agent.v1.Message.ToolCallResult.edit_documents:type_name -> cognix.multi_agent.v1.EditDocumentsResult
+	37,  // 251: cognix.multi_agent.v1.Message.ToolCallResult.create_documents:type_name -> cognix.multi_agent.v1.CreateDocumentsResult
+	38,  // 252: cognix.multi_agent.v1.Message.ToolCallResult.read_shell_command_output:type_name -> cognix.multi_agent.v1.ReadShellCommandOutputResult
+	41,  // 253: cognix.multi_agent.v1.Message.ToolCallResult.use_computer:type_name -> cognix.multi_agent.v1.UseComputerResult
+	39,  // 254: cognix.multi_agent.v1.Message.ToolCallResult.insert_review_comments:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult
+	42,  // 255: cognix.multi_agent.v1.Message.ToolCallResult.read_skill:type_name -> cognix.multi_agent.v1.ReadSkillResult
+	44,  // 256: cognix.multi_agent.v1.Message.ToolCallResult.request_computer_use_result:type_name -> cognix.multi_agent.v1.RequestComputerUseResult
+	45,  // 257: cognix.multi_agent.v1.Message.ToolCallResult.fetch_conversation:type_name -> cognix.multi_agent.v1.FetchConversationResult
+	49,  // 258: cognix.multi_agent.v1.Message.ToolCallResult.start_agent:type_name -> cognix.multi_agent.v1.StartAgentResult
+	53,  // 259: cognix.multi_agent.v1.Message.ToolCallResult.send_message_to_agent:type_name -> cognix.multi_agent.v1.SendMessageToAgentResult
+	27,  // 260: cognix.multi_agent.v1.Message.ToolCallResult.transfer_shell_command_control_to_user:type_name -> cognix.multi_agent.v1.TransferShellCommandControlToUserResult
+	55,  // 261: cognix.multi_agent.v1.Message.ToolCallResult.ask_user_question:type_name -> cognix.multi_agent.v1.AskUserQuestionResult
+	51,  // 262: cognix.multi_agent.v1.Message.ToolCallResult.start_agent_v2:type_name -> cognix.multi_agent.v1.StartAgentV2Result
+	57,  // 263: cognix.multi_agent.v1.Message.ToolCallResult.upload_file_artifact:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult
+	67,  // 264: cognix.multi_agent.v1.Message.ToolCallResult.run_agents_result:type_name -> cognix.multi_agent.v1.RunAgentsResult
+	64,  // 265: cognix.multi_agent.v1.Message.ToolCallResult.start_recording:type_name -> cognix.multi_agent.v1.StartRecordingResult
+	66,  // 266: cognix.multi_agent.v1.Message.ToolCallResult.stop_recording:type_name -> cognix.multi_agent.v1.StopRecordingResult
+	65,  // 267: cognix.multi_agent.v1.Message.ToolCallResult.narrate:type_name -> cognix.multi_agent.v1.NarrateResult
+	59,  // 268: cognix.multi_agent.v1.Message.ToolCallResult.wait_for_events:type_name -> cognix.multi_agent.v1.WaitForEventsResult
+	317, // 269: cognix.multi_agent.v1.Message.UpdateTodos.create_todo_list:type_name -> cognix.multi_agent.v1.CreateTodoList
+	318, // 270: cognix.multi_agent.v1.Message.UpdateTodos.update_pending_todos:type_name -> cognix.multi_agent.v1.UpdatePendingTodos
+	319, // 271: cognix.multi_agent.v1.Message.UpdateTodos.mark_todos_completed:type_name -> cognix.multi_agent.v1.MarkTodosCompleted
+	182, // 272: cognix.multi_agent.v1.Message.UpdateReviewComments.address_review_comments:type_name -> cognix.multi_agent.v1.Message.UpdateReviewComments.AddressReviewComments
+	183, // 273: cognix.multi_agent.v1.Message.WebSearch.status:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status
+	187, // 274: cognix.multi_agent.v1.Message.WebFetch.status:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status
+	196, // 275: cognix.multi_agent.v1.Message.ArtifactEvent.created:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated
+	197, // 276: cognix.multi_agent.v1.Message.ArtifactEvent.fork_artifacts:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ForkArtifacts
+	320, // 277: cognix.multi_agent.v1.Message.InvokeSkill.skill:type_name -> cognix.multi_agent.v1.Skill
+	83,  // 278: cognix.multi_agent.v1.Message.InvokeSkill.user_query:type_name -> cognix.multi_agent.v1.Message.UserQuery
+	315, // 279: cognix.multi_agent.v1.Message.UserQuery.ReferencedAttachmentsEntry.value:type_name -> cognix.multi_agent.v1.Attachment
+	309, // 280: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted.executed_shell_command:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
+	321, // 281: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted.relevant_files:type_name -> cognix.multi_agent.v1.AnyFileContent
+	149, // 282: cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.window:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.Window
+	306, // 283: cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.screen:type_name -> google.protobuf.Empty
+	115, // 284: cognix.multi_agent.v1.Message.ToolCall.StartRecording.target:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget
+	150, // 285: cognix.multi_agent.v1.Message.ToolCall.StartRecording.limits:type_name -> cognix.multi_agent.v1.Message.ToolCall.StartRecording.Limits
+	304, // 286: cognix.multi_agent.v1.Message.ToolCall.RunShellCommand.citations:type_name -> cognix.multi_agent.v1.Citation
+	3,   // 287: cognix.multi_agent.v1.Message.ToolCall.RunShellCommand.risk_category:type_name -> cognix.multi_agent.v1.RiskCategory
+	151, // 288: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.mode:type_name -> cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode
+	152, // 289: cognix.multi_agent.v1.Message.ToolCall.ReadFiles.files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadFiles.File
+	153, // 290: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.FileDiff
+	155, // 291: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.new_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.NewFile
+	156, // 292: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.deleted_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.DeleteFile
+	154, // 293: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.v4a_updates:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate
+	10,  // 294: cognix.multi_agent.v1.Message.ToolCall.SuggestPlan.proposed_tasks:type_name -> cognix.multi_agent.v1.Task
+	322, // 295: cognix.multi_agent.v1.Message.ToolCall.CallMCPTool.args:type_name -> google.protobuf.Struct
+	159, // 296: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.inline_query_banner:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.InlineQueryBanner
+	160, // 297: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.prompt_chip:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.PromptChip
+	161, // 298: cognix.multi_agent.v1.Message.ToolCall.Subagent.cli:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent.CLISubagent
+	306, // 299: cognix.multi_agent.v1.Message.ToolCall.Subagent.research:type_name -> google.protobuf.Empty
+	306, // 300: cognix.multi_agent.v1.Message.ToolCall.Subagent.advice:type_name -> google.protobuf.Empty
+	306, // 301: cognix.multi_agent.v1.Message.ToolCall.Subagent.computer_use:type_name -> google.protobuf.Empty
+	306, // 302: cognix.multi_agent.v1.Message.ToolCall.Subagent.summarization:type_name -> google.protobuf.Empty
+	162, // 303: cognix.multi_agent.v1.Message.ToolCall.Subagent.conversation_search:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent.ConversationSearchMetadata
+	306, // 304: cognix.multi_agent.v1.Message.ToolCall.Subagent.cognix_documentation_search:type_name -> google.protobuf.Empty
+	163, // 305: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.Document
+	164, // 306: cognix.multi_agent.v1.Message.ToolCall.EditDocuments.diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.EditDocuments.DocumentDiff
+	165, // 307: cognix.multi_agent.v1.Message.ToolCall.CreateDocuments.new_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.CreateDocuments.NewDocument
+	316, // 308: cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput.duration:type_name -> google.protobuf.Duration
+	306, // 309: cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput.on_completion:type_name -> google.protobuf.Empty
+	166, // 310: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.comments:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.Comment
+	169, // 311: cognix.multi_agent.v1.Message.ToolCall.UseComputer.actions:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action
+	148, // 312: cognix.multi_agent.v1.Message.ToolCall.UseComputer.post_actions_screenshot_params:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams
+	148, // 313: cognix.multi_agent.v1.Message.ToolCall.RequestComputerUse.screenshot_params:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams
+	179, // 314: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.region:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region
+	115, // 315: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.target:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget
+	316, // 316: cognix.multi_agent.v1.Message.ToolCall.StartRecording.Limits.max_duration:type_name -> google.protobuf.Duration
+	306, // 317: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.raw:type_name -> google.protobuf.Empty
+	306, // 318: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.line:type_name -> google.protobuf.Empty
+	306, // 319: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.block:type_name -> google.protobuf.Empty
+	323, // 320: cognix.multi_agent.v1.Message.ToolCall.ReadFiles.File.line_ranges:type_name -> cognix.multi_agent.v1.FileContentLineRange
+	157, // 321: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.hunks:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk
+	158, // 322: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk.line_data:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk.LineData
+	323, // 323: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.Document.line_ranges:type_name -> cognix.multi_agent.v1.FileContentLineRange
+	167, // 324: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.Comment.location:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLocation
+	168, // 325: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLocation.line:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange
+	323, // 326: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange.range:type_name -> cognix.multi_agent.v1.FileContentLineRange
+	5,   // 327: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange.side:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentSide
+	170, // 328: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_move:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseMove
+	171, // 329: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_down:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown
+	172, // 330: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_up:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseUp
+	173, // 331: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_wheel:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel
+	174, // 332: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.wait:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Wait
+	175, // 333: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.type_text:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.TypeText
+	177, // 334: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.key_down:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyDown
+	178, // 335: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.key_up:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyUp
+	40,  // 336: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseMove.to:type_name -> cognix.multi_agent.v1.Coordinates
+	6,   // 337: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown.button:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseButton
+	40,  // 338: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown.at:type_name -> cognix.multi_agent.v1.Coordinates
+	6,   // 339: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseUp.button:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseButton
+	40,  // 340: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.at:type_name -> cognix.multi_agent.v1.Coordinates
+	7,   // 341: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.direction:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.Direction
+	316, // 342: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Wait.duration:type_name -> google.protobuf.Duration
+	176, // 343: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyDown.key:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Key
+	176, // 344: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyUp.key:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Key
+	40,  // 345: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region.top_left:type_name -> cognix.multi_agent.v1.Coordinates
+	40,  // 346: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region.bottom_right:type_name -> cognix.multi_agent.v1.Coordinates
+	184, // 347: cognix.multi_agent.v1.Message.WebSearch.Status.searching:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Searching
+	185, // 348: cognix.multi_agent.v1.Message.WebSearch.Status.success:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Success
+	306, // 349: cognix.multi_agent.v1.Message.WebSearch.Status.error:type_name -> google.protobuf.Empty
+	186, // 350: cognix.multi_agent.v1.Message.WebSearch.Status.Success.pages:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Success.SearchedPage
+	188, // 351: cognix.multi_agent.v1.Message.WebFetch.Status.fetching:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Fetching
+	189, // 352: cognix.multi_agent.v1.Message.WebFetch.Status.success:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Success
+	306, // 353: cognix.multi_agent.v1.Message.WebFetch.Status.error:type_name -> google.protobuf.Empty
+	190, // 354: cognix.multi_agent.v1.Message.WebFetch.Status.Success.pages:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Success.FetchedPage
+	191, // 355: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.pull_request:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PullRequestArtifact
+	192, // 356: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.screenshot:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ScreenshotArtifact
+	194, // 357: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.plan:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PlanArtifact
+	193, // 358: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.file:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.FileArtifact
+	191, // 359: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.pull_request:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PullRequestArtifact
+	192, // 360: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.screenshot:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ScreenshotArtifact
+	193, // 361: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.file:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.FileArtifact
+	195, // 362: cognix.multi_agent.v1.Message.ArtifactEvent.ForkArtifacts.artifacts:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact
+	324, // 363: cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccess.files:type_name -> cognix.multi_agent.v1.FileContent
+	321, // 364: cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess.files:type_name -> cognix.multi_agent.v1.AnyFileContent
+	201, // 365: cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess.failed_reads:type_name -> cognix.multi_agent.v1.ReadFilesResult.FailedRead
+	324, // 366: cognix.multi_agent.v1.SearchCodebaseResult.Success.files:type_name -> cognix.multi_agent.v1.FileContent
+	324, // 367: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.updated_files:type_name -> cognix.multi_agent.v1.FileContent
+	207, // 368: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.updated_files_v2:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success.UpdatedFileContent
+	208, // 369: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.deleted_files:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success.DeletedFile
+	324, // 370: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.UpdatedFileContent.file:type_name -> cognix.multi_agent.v1.FileContent
+	212, // 371: cognix.multi_agent.v1.GrepResult.Success.matched_files:type_name -> cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch
+	213, // 372: cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch.matched_lines:type_name -> cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch.GrepLineMatch
+	218, // 373: cognix.multi_agent.v1.FileGlobV2Result.Success.matched_files:type_name -> cognix.multi_agent.v1.FileGlobV2Result.Success.FileGlobMatch
+	24,  // 374: cognix.multi_agent.v1.ReadMCPResourceResult.Success.contents:type_name -> cognix.multi_agent.v1.MCPResourceContent
+	227, // 375: cognix.multi_agent.v1.CallMCPToolResult.Success.results:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result
+	228, // 376: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.text:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Text
+	229, // 377: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.image:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Image
+	24,  // 378: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.resource:type_name -> cognix.multi_agent.v1.MCPResourceContent
+	325, // 379: cognix.multi_agent.v1.ReadDocumentsResult.Success.documents:type_name -> cognix.multi_agent.v1.DocumentContent
+	325, // 380: cognix.multi_agent.v1.EditDocumentsResult.Success.updated_documents:type_name -> cognix.multi_agent.v1.DocumentContent
+	325, // 381: cognix.multi_agent.v1.CreateDocumentsResult.Success.created_documents:type_name -> cognix.multi_agent.v1.DocumentContent
+	61,  // 382: cognix.multi_agent.v1.UseComputerResult.Success.screenshot:type_name -> cognix.multi_agent.v1.RawImage
+	40,  // 383: cognix.multi_agent.v1.UseComputerResult.Success.cursor_position:type_name -> cognix.multi_agent.v1.Coordinates
+	63,  // 384: cognix.multi_agent.v1.UseComputerResult.Success.windows:type_name -> cognix.multi_agent.v1.WindowInfo
+	240, // 385: cognix.multi_agent.v1.UseComputerResult.Success.captured_window:type_name -> cognix.multi_agent.v1.UseComputerResult.Success.CapturedWindow
+	324, // 386: cognix.multi_agent.v1.ReadSkillResult.Success.content:type_name -> cognix.multi_agent.v1.FileContent
+	43,  // 387: cognix.multi_agent.v1.RequestComputerUseResult.Approved.screen_dimensions:type_name -> cognix.multi_agent.v1.ScreenDimensions
+	61,  // 388: cognix.multi_agent.v1.RequestComputerUseResult.Approved.initial_screenshot:type_name -> cognix.multi_agent.v1.RawImage
+	8,   // 389: cognix.multi_agent.v1.RequestComputerUseResult.Approved.platform:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Approved.Platform
+	63,  // 390: cognix.multi_agent.v1.RequestComputerUseResult.Approved.windows:type_name -> cognix.multi_agent.v1.WindowInfo
+	0,   // 391: cognix.multi_agent.v1.StartAgent.LifecycleSubscription.event_types:type_name -> cognix.multi_agent.v1.LifecycleEventType
+	306, // 392: cognix.multi_agent.v1.StartAgent.ExecutionMode.local:type_name -> google.protobuf.Empty
+	250, // 393: cognix.multi_agent.v1.StartAgent.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.StartAgent.ExecutionMode.Remote
+	0,   // 394: cognix.multi_agent.v1.StartAgentV2.LifecycleSubscription.event_types:type_name -> cognix.multi_agent.v1.LifecycleEventType
+	256, // 395: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.local:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Local
+	257, // 396: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote
+	255, // 397: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Local.harness:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Harness
+	308, // 398: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote.skills:type_name -> cognix.multi_agent.v1.SkillRef
+	255, // 399: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote.harness:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Harness
+	262, // 400: cognix.multi_agent.v1.AskUserQuestion.MultipleChoice.options:type_name -> cognix.multi_agent.v1.AskUserQuestion.Option
+	263, // 401: cognix.multi_agent.v1.AskUserQuestion.Question.multiple_choice:type_name -> cognix.multi_agent.v1.AskUserQuestion.MultipleChoice
+	267, // 402: cognix.multi_agent.v1.AskUserQuestionResult.Success.answers:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem
+	268, // 403: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.multiple_choice:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.MultipleChoiceAnswer
+	306, // 404: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.skipped:type_name -> google.protobuf.Empty
+	275, // 405: cognix.multi_agent.v1.RunAgents.AgentRunConfig.metadata:type_name -> cognix.multi_agent.v1.RunAgents.AgentRunConfig.MetadataEntry
+	279, // 406: cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff.diffs:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff.Diff
+	301, // 407: cognix.multi_agent.v1.StartRecordingResult.Success.started_at:type_name -> google.protobuf.Timestamp
+	281, // 408: cognix.multi_agent.v1.StartRecordingResult.Success.settings:type_name -> cognix.multi_agent.v1.StartRecordingResult.CaptureSettings
+	316, // 409: cognix.multi_agent.v1.StopRecordingResult.Success.duration:type_name -> google.protobuf.Duration
+	9,   // 410: cognix.multi_agent.v1.StopRecordingResult.Success.completion_status:type_name -> cognix.multi_agent.v1.StopRecordingResult.CompletionStatus
+	291, // 411: cognix.multi_agent.v1.RunAgentsResult.Launched.agents:type_name -> cognix.multi_agent.v1.RunAgentsResult.AgentOutcome
+	70,  // 412: cognix.multi_agent.v1.RunAgentsResult.Launched.resolved_harness:type_name -> cognix.multi_agent.v1.Harness
+	306, // 413: cognix.multi_agent.v1.RunAgentsResult.Launched.local:type_name -> google.protobuf.Empty
+	294, // 414: cognix.multi_agent.v1.RunAgentsResult.Launched.remote:type_name -> cognix.multi_agent.v1.RunAgentsResult.Launched.Remote
+	292, // 415: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.launched:type_name -> cognix.multi_agent.v1.RunAgentsResult.LaunchedAgent
+	293, // 416: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.failed:type_name -> cognix.multi_agent.v1.RunAgentsResult.FailedAgent
+	70,  // 417: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.harness:type_name -> cognix.multi_agent.v1.Harness
+	295, // 418: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.execution_mode:type_name -> cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode
+	306, // 419: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.local:type_name -> google.protobuf.Empty
+	296, // 420: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.Remote
+	421, // [421:421] is the sub-list for method output_type
+	421, // [421:421] is the sub-list for method input_type
+	421, // [421:421] is the sub-list for extension type_name
+	421, // [421:421] is the sub-list for extension extendee
+	0,   // [0:421] is the sub-list for field type_name
 }
 
 func init() { file_task_proto_init() }
@@ -36188,6 +44755,7 @@ func file_task_proto_init() {
 	file_options_proto_init()
 	file_todo_proto_init()
 	file_skill_proto_init()
+	file_usage_proto_init()
 	file_task_proto_msgTypes[1].OneofWrappers = []any{
 		(*agentEvent_LifecycleEvent_)(nil),
 	}
@@ -36217,11 +44785,14 @@ func file_task_proto_init() {
 		(*message_ModelUsed_)(nil),
 		(*message_EventsFromAgents_)(nil),
 		(*message_PassiveSuggestionResult_)(nil),
+		(*message_RequestMetadata_)(nil),
+		(*message_OrchestrationConfigSnapshot_)(nil),
 	}
 	file_task_proto_msgTypes[5].OneofWrappers = []any{
 		(*runShellCommandResult_LongRunningCommandSnapshot)(nil),
 		(*runShellCommandResult_CommandFinished)(nil),
 		(*runShellCommandResult_PermissionDenied)(nil),
+		(*runShellCommandResult_TerminalBusy_)(nil),
 	}
 	file_task_proto_msgTypes[6].OneofWrappers = []any{
 		(*readFilesResult_TextFilesSuccess_)(nil),
@@ -36351,12 +44922,54 @@ func file_task_proto_init() {
 		(*uploadFileArtifactResult_Error_)(nil),
 	}
 	file_task_proto_msgTypes[48].OneofWrappers = []any{
+		(*runAgents_Local)(nil),
+		(*runAgents_Remote_)(nil),
+	}
+	file_task_proto_msgTypes[50].OneofWrappers = []any{
 		(*passiveSuggestionResultType_ExecutedShellCommand)(nil),
 		(*passiveSuggestionResultType_AgentResponseCompleted_)(nil),
 		(*passiveSuggestionResultType_Prompt_)(nil),
 		(*passiveSuggestionResultType_CodeDiff_)(nil),
 	}
 	file_task_proto_msgTypes[51].OneofWrappers = []any{
+		(*rawImage_Data)(nil),
+		(*rawImage_StoredRef)(nil),
+	}
+	file_task_proto_msgTypes[54].OneofWrappers = []any{
+		(*startRecordingResult_Success_)(nil),
+		(*startRecordingResult_Error_)(nil),
+	}
+	file_task_proto_msgTypes[55].OneofWrappers = []any{
+		(*narrateResult_Success_)(nil),
+		(*narrateResult_Error_)(nil),
+	}
+	file_task_proto_msgTypes[56].OneofWrappers = []any{
+		(*stopRecordingResult_Success_)(nil),
+		(*stopRecordingResult_Error_)(nil),
+		(*stopRecordingResult_Discarded_)(nil),
+	}
+	file_task_proto_msgTypes[57].OneofWrappers = []any{
+		(*runAgentsResult_Launched_)(nil),
+		(*runAgentsResult_Denied_)(nil),
+		(*runAgentsResult_Failure_)(nil),
+	}
+	file_task_proto_msgTypes[58].OneofWrappers = []any{
+		(*orchestrationConfig_Local_)(nil),
+		(*orchestrationConfig_Remote_)(nil),
+	}
+	file_task_proto_msgTypes[59].OneofWrappers = []any{
+		(*orchestrationStatus_Approved_)(nil),
+		(*orchestrationStatus_Disapproved_)(nil),
+	}
+	file_task_proto_msgTypes[60].OneofWrappers = []any{
+		(*harness_Cognix)(nil),
+		(*harness_ClaudeCode)(nil),
+		(*harness_OpenCode)(nil),
+		(*harness_Gemini)(nil),
+		(*harness_Codex)(nil),
+		(*harness_Pi)(nil),
+	}
+	file_task_proto_msgTypes[62].OneofWrappers = []any{
 		(*agentEvent_LifecycleEvent_Errored_)(nil),
 		(*agentEvent_LifecycleEvent_Started)(nil),
 		(*agentEvent_LifecycleEvent_Idle)(nil),
@@ -36367,7 +44980,7 @@ func file_task_proto_init() {
 		(*agentEvent_LifecycleEvent_Succeeded)(nil),
 		(*agentEvent_LifecycleEvent_Failed_)(nil),
 	}
-	file_task_proto_msgTypes[61].OneofWrappers = []any{
+	file_task_proto_msgTypes[74].OneofWrappers = []any{
 		(*message_SystemQuery_AutoCodeDiff)(nil),
 		(*message_SystemQuery_ResumeConversation)(nil),
 		(*message_SystemQuery_GeneratePassiveSuggestions)(nil),
@@ -36376,17 +44989,17 @@ func file_task_proto_init() {
 		(*message_SystemQuery_SummarizeConversation)(nil),
 		(*message_SystemQuery_FetchReviewComments)(nil),
 	}
-	file_task_proto_msgTypes[64].OneofWrappers = []any{
+	file_task_proto_msgTypes[77].OneofWrappers = []any{
 		(*message_GeneratePassiveSuggestions_FilesChanged)(nil),
 		(*message_GeneratePassiveSuggestions_CommandRun)(nil),
 		(*message_GeneratePassiveSuggestions_ShellCommandCompleted_)(nil),
 		(*message_GeneratePassiveSuggestions_AgentResponseCompleted_)(nil),
 	}
-	file_task_proto_msgTypes[70].OneofWrappers = []any{
+	file_task_proto_msgTypes[83].OneofWrappers = []any{
 		(*message_Summarization_ConversationSummary_)(nil),
 		(*message_Summarization_ToolCallResultSummary_)(nil),
 	}
-	file_task_proto_msgTypes[73].OneofWrappers = []any{
+	file_task_proto_msgTypes[86].OneofWrappers = []any{
 		(*message_ToolCall_RunShellCommand_)(nil),
 		(*message_ToolCall_SearchCodebase_)(nil),
 		(*message_ToolCall_Server_)(nil),
@@ -36420,8 +45033,13 @@ func file_task_proto_init() {
 		(*message_ToolCall_AskUserQuestion)(nil),
 		(*message_ToolCall_StartAgentV2)(nil),
 		(*message_ToolCall_UploadFileArtifact)(nil),
+		(*message_ToolCall_RunAgents)(nil),
+		(*message_ToolCall_StartRecording_)(nil),
+		(*message_ToolCall_StopRecording_)(nil),
+		(*message_ToolCall_Narrate_)(nil),
+		(*message_ToolCall_WaitForEvents_)(nil),
 	}
-	file_task_proto_msgTypes[74].OneofWrappers = []any{
+	file_task_proto_msgTypes[87].OneofWrappers = []any{
 		(*message_ToolCallResult_RunShellCommand)(nil),
 		(*message_ToolCallResult_SearchCodebase)(nil),
 		(*message_ToolCallResult_Server)(nil),
@@ -36456,27 +45074,36 @@ func file_task_proto_init() {
 		(*message_ToolCallResult_AskUserQuestion)(nil),
 		(*message_ToolCallResult_StartAgentV2)(nil),
 		(*message_ToolCallResult_UploadFileArtifact)(nil),
+		(*message_ToolCallResult_RunAgentsResult)(nil),
+		(*message_ToolCallResult_StartRecording)(nil),
+		(*message_ToolCallResult_StopRecording)(nil),
+		(*message_ToolCallResult_Narrate)(nil),
+		(*message_ToolCallResult_WaitForEvents)(nil),
 	}
-	file_task_proto_msgTypes[76].OneofWrappers = []any{
+	file_task_proto_msgTypes[89].OneofWrappers = []any{
 		(*message_UpdateTodos_CreateTodoList)(nil),
 		(*message_UpdateTodos_UpdatePendingTodos)(nil),
 		(*message_UpdateTodos_MarkTodosCompleted)(nil),
 	}
-	file_task_proto_msgTypes[77].OneofWrappers = []any{
+	file_task_proto_msgTypes[90].OneofWrappers = []any{
 		(*message_UpdateReviewComments_AddressReviewComments_)(nil),
 	}
-	file_task_proto_msgTypes[81].OneofWrappers = []any{
+	file_task_proto_msgTypes[94].OneofWrappers = []any{
 		(*message_ArtifactEvent_Created)(nil),
 		(*message_ArtifactEvent_ForkArtifacts_)(nil),
 	}
-	file_task_proto_msgTypes[92].OneofWrappers = []any{
+	file_task_proto_msgTypes[105].OneofWrappers = []any{
+		(*message_ToolCall_ComputerUseTarget_Window_)(nil),
+		(*message_ToolCall_ComputerUseTarget_Screen)(nil),
+	}
+	file_task_proto_msgTypes[112].OneofWrappers = []any{
 		(*message_ToolCall_RunShellCommand_WaitUntilComplete)(nil),
 	}
-	file_task_proto_msgTypes[106].OneofWrappers = []any{
+	file_task_proto_msgTypes[126].OneofWrappers = []any{
 		(*message_ToolCall_SuggestPrompt_InlineQueryBanner_)(nil),
 		(*message_ToolCall_SuggestPrompt_PromptChip_)(nil),
 	}
-	file_task_proto_msgTypes[109].OneofWrappers = []any{
+	file_task_proto_msgTypes[129].OneofWrappers = []any{
 		(*message_ToolCall_Subagent_Cli)(nil),
 		(*message_ToolCall_Subagent_Research)(nil),
 		(*message_ToolCall_Subagent_Advice)(nil),
@@ -36485,20 +45112,20 @@ func file_task_proto_init() {
 		(*message_ToolCall_Subagent_ConversationSearch)(nil),
 		(*message_ToolCall_Subagent_CognixDocumentationSearch)(nil),
 	}
-	file_task_proto_msgTypes[113].OneofWrappers = []any{
+	file_task_proto_msgTypes[133].OneofWrappers = []any{
 		(*message_ToolCall_ReadShellCommandOutput_Duration)(nil),
 		(*message_ToolCall_ReadShellCommandOutput_OnCompletion)(nil),
 	}
-	file_task_proto_msgTypes[115].OneofWrappers = []any{
+	file_task_proto_msgTypes[135].OneofWrappers = []any{
 		(*message_ToolCall_ReadSkill_SkillPath)(nil),
 		(*message_ToolCall_ReadSkill_BundledSkillId)(nil),
 	}
-	file_task_proto_msgTypes[119].OneofWrappers = []any{
+	file_task_proto_msgTypes[141].OneofWrappers = []any{
 		(*message_ToolCall_WriteToLongRunningShellCommand_Mode_Raw)(nil),
 		(*message_ToolCall_WriteToLongRunningShellCommand_Mode_Line)(nil),
 		(*message_ToolCall_WriteToLongRunningShellCommand_Mode_Block)(nil),
 	}
-	file_task_proto_msgTypes[136].OneofWrappers = []any{
+	file_task_proto_msgTypes[159].OneofWrappers = []any{
 		(*message_ToolCall_UseComputer_Action_MouseMove_)(nil),
 		(*message_ToolCall_UseComputer_Action_MouseDown_)(nil),
 		(*message_ToolCall_UseComputer_Action_MouseUp_)(nil),
@@ -36508,62 +45135,74 @@ func file_task_proto_init() {
 		(*message_ToolCall_UseComputer_Action_KeyDown_)(nil),
 		(*message_ToolCall_UseComputer_Action_KeyUp_)(nil),
 	}
-	file_task_proto_msgTypes[140].OneofWrappers = []any{
+	file_task_proto_msgTypes[163].OneofWrappers = []any{
 		(*message_ToolCall_UseComputer_Action_MouseWheel_Pixels)(nil),
 		(*message_ToolCall_UseComputer_Action_MouseWheel_Clicks)(nil),
 	}
-	file_task_proto_msgTypes[143].OneofWrappers = []any{
+	file_task_proto_msgTypes[166].OneofWrappers = []any{
 		(*message_ToolCall_UseComputer_Action_Key_Keycode)(nil),
 		(*message_ToolCall_UseComputer_Action_Key_Char)(nil),
 	}
-	file_task_proto_msgTypes[150].OneofWrappers = []any{
+	file_task_proto_msgTypes[173].OneofWrappers = []any{
 		(*message_WebSearch_Status_Searching_)(nil),
 		(*message_WebSearch_Status_Success_)(nil),
 		(*message_WebSearch_Status_Error)(nil),
 	}
-	file_task_proto_msgTypes[154].OneofWrappers = []any{
+	file_task_proto_msgTypes[177].OneofWrappers = []any{
 		(*message_WebFetch_Status_Fetching_)(nil),
 		(*message_WebFetch_Status_Success_)(nil),
 		(*message_WebFetch_Status_Error)(nil),
 	}
-	file_task_proto_msgTypes[162].OneofWrappers = []any{
+	file_task_proto_msgTypes[185].OneofWrappers = []any{
 		(*message_ArtifactEvent_ConversationArtifact_PullRequest)(nil),
 		(*message_ArtifactEvent_ConversationArtifact_Screenshot)(nil),
 		(*message_ArtifactEvent_ConversationArtifact_Plan)(nil),
 		(*message_ArtifactEvent_ConversationArtifact_File)(nil),
 	}
-	file_task_proto_msgTypes[163].OneofWrappers = []any{
+	file_task_proto_msgTypes[186].OneofWrappers = []any{
 		(*message_ArtifactEvent_ArtifactCreated_PullRequest)(nil),
 		(*message_ArtifactEvent_ArtifactCreated_Screenshot)(nil),
 		(*message_ArtifactEvent_ArtifactCreated_File)(nil),
 	}
-	file_task_proto_msgTypes[192].OneofWrappers = []any{
+	file_task_proto_msgTypes[217].OneofWrappers = []any{
 		(*callMCPToolResult_Success_Result_Text_)(nil),
 		(*callMCPToolResult_Success_Result_Image_)(nil),
 		(*callMCPToolResult_Success_Result_Resource)(nil),
 	}
-	file_task_proto_msgTypes[213].OneofWrappers = []any{
+	file_task_proto_msgTypes[239].OneofWrappers = []any{
 		(*startAgent_ExecutionMode_Local)(nil),
 		(*startAgent_ExecutionMode_Remote_)(nil),
 	}
-	file_task_proto_msgTypes[218].OneofWrappers = []any{
+	file_task_proto_msgTypes[244].OneofWrappers = []any{
 		(*startAgentV2_ExecutionMode_Local_)(nil),
 		(*startAgentV2_ExecutionMode_Remote_)(nil),
 	}
-	file_task_proto_msgTypes[228].OneofWrappers = []any{
+	file_task_proto_msgTypes[254].OneofWrappers = []any{
 		(*askUserQuestion_Question_MultipleChoice)(nil),
 	}
-	file_task_proto_msgTypes[231].OneofWrappers = []any{
+	file_task_proto_msgTypes[257].OneofWrappers = []any{
 		(*askUserQuestionResult_AnswerItem_MultipleChoice)(nil),
 		(*askUserQuestionResult_AnswerItem_Skipped)(nil),
+	}
+	file_task_proto_msgTypes[278].OneofWrappers = []any{
+		(*runAgentsResult_Launched_Local)(nil),
+		(*runAgentsResult_Launched_Remote_)(nil),
+	}
+	file_task_proto_msgTypes[281].OneofWrappers = []any{
+		(*runAgentsResult_AgentOutcome_Launched)(nil),
+		(*runAgentsResult_AgentOutcome_Failed)(nil),
+	}
+	file_task_proto_msgTypes[285].OneofWrappers = []any{
+		(*runAgentsResult_AgentOutcome_ExecutionMode_Local)(nil),
+		(*runAgentsResult_AgentOutcome_ExecutionMode_Remote_)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_task_proto_rawDesc), len(file_task_proto_rawDesc)),
-			NumEnums:      8,
-			NumMessages:   239,
+			NumEnums:      10,
+			NumMessages:   291,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

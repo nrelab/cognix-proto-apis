@@ -931,6 +931,15 @@ func (x *SkillDescriptor_Provider) GetOpenCode() *emptypb.Empty {
 	return nil
 }
 
+func (x *SkillDescriptor_Provider) GetKiro() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Type.(*skillDescriptor_Provider_Kiro); ok {
+			return x.Kiro
+		}
+	}
+	return nil
+}
+
 func (x *SkillDescriptor_Provider) SetCognix(v *emptypb.Empty) {
 	if v == nil {
 		x.xxx_hidden_Type = nil
@@ -1009,6 +1018,14 @@ func (x *SkillDescriptor_Provider) SetOpenCode(v *emptypb.Empty) {
 		return
 	}
 	x.xxx_hidden_Type = &skillDescriptor_Provider_OpenCode{v}
+}
+
+func (x *SkillDescriptor_Provider) SetKiro(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Type = nil
+		return
+	}
+	x.xxx_hidden_Type = &skillDescriptor_Provider_Kiro{v}
 }
 
 func (x *SkillDescriptor_Provider) HasType() bool {
@@ -1098,6 +1115,14 @@ func (x *SkillDescriptor_Provider) HasOpenCode() bool {
 	return ok
 }
 
+func (x *SkillDescriptor_Provider) HasKiro() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Type.(*skillDescriptor_Provider_Kiro)
+	return ok
+}
+
 func (x *SkillDescriptor_Provider) ClearType() {
 	x.xxx_hidden_Type = nil
 }
@@ -1162,6 +1187,12 @@ func (x *SkillDescriptor_Provider) ClearOpenCode() {
 	}
 }
 
+func (x *SkillDescriptor_Provider) ClearKiro() {
+	if _, ok := x.xxx_hidden_Type.(*skillDescriptor_Provider_Kiro); ok {
+		x.xxx_hidden_Type = nil
+	}
+}
+
 const SkillDescriptor_Provider_Type_not_set_case case_SkillDescriptor_Provider_Type = 0
 const SkillDescriptor_Provider_Cognix_case case_SkillDescriptor_Provider_Type = 1
 const SkillDescriptor_Provider_Agents_case case_SkillDescriptor_Provider_Type = 2
@@ -1173,6 +1204,7 @@ const SkillDescriptor_Provider_Copilot_case case_SkillDescriptor_Provider_Type =
 const SkillDescriptor_Provider_Droid_case case_SkillDescriptor_Provider_Type = 8
 const SkillDescriptor_Provider_Github_case case_SkillDescriptor_Provider_Type = 9
 const SkillDescriptor_Provider_OpenCode_case case_SkillDescriptor_Provider_Type = 10
+const SkillDescriptor_Provider_Kiro_case case_SkillDescriptor_Provider_Type = 11
 
 func (x *SkillDescriptor_Provider) WhichType() case_SkillDescriptor_Provider_Type {
 	if x == nil {
@@ -1199,6 +1231,8 @@ func (x *SkillDescriptor_Provider) WhichType() case_SkillDescriptor_Provider_Typ
 		return SkillDescriptor_Provider_Github_case
 	case *skillDescriptor_Provider_OpenCode:
 		return SkillDescriptor_Provider_OpenCode_case
+	case *skillDescriptor_Provider_Kiro:
+		return SkillDescriptor_Provider_Kiro_case
 	default:
 		return SkillDescriptor_Provider_Type_not_set_case
 	}
@@ -1218,6 +1252,7 @@ type SkillDescriptor_Provider_builder struct {
 	Droid    *emptypb.Empty
 	Github   *emptypb.Empty
 	OpenCode *emptypb.Empty
+	Kiro     *emptypb.Empty
 	// -- end of xxx_hidden_Type
 }
 
@@ -1254,6 +1289,9 @@ func (b0 SkillDescriptor_Provider_builder) Build() *SkillDescriptor_Provider {
 	}
 	if b.OpenCode != nil {
 		x.xxx_hidden_Type = &skillDescriptor_Provider_OpenCode{b.OpenCode}
+	}
+	if b.Kiro != nil {
+		x.xxx_hidden_Type = &skillDescriptor_Provider_Kiro{b.Kiro}
 	}
 	return m0
 }
@@ -1312,6 +1350,10 @@ type skillDescriptor_Provider_OpenCode struct {
 	OpenCode *emptypb.Empty `protobuf:"bytes,10,opt,name=open_code,json=openCode,oneof"`
 }
 
+type skillDescriptor_Provider_Kiro struct {
+	Kiro *emptypb.Empty `protobuf:"bytes,11,opt,name=kiro,oneof"`
+}
+
 func (*skillDescriptor_Provider_Cognix) isSkillDescriptor_Provider_Type() {}
 
 func (*skillDescriptor_Provider_Agents) isSkillDescriptor_Provider_Type() {}
@@ -1331,6 +1373,8 @@ func (*skillDescriptor_Provider_Droid) isSkillDescriptor_Provider_Type() {}
 func (*skillDescriptor_Provider_Github) isSkillDescriptor_Provider_Type() {}
 
 func (*skillDescriptor_Provider_OpenCode) isSkillDescriptor_Provider_Type() {}
+
+func (*skillDescriptor_Provider_Kiro) isSkillDescriptor_Provider_Type() {}
 
 type SkillDescriptor_Scope struct {
 	state           protoimpl.MessageState       `protogen:"opaque.v1"`
@@ -1551,7 +1595,7 @@ var File_skill_proto protoreflect.FileDescriptor
 
 const file_skill_proto_rawDesc = "" +
 	"\n" +
-	"\vskill.proto\x12\x15cognix.multi_agent.v1\x1a!google/protobuf/go_features.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x12file_content.proto\x1a\roptions.proto\"\xbc\b\n" +
+	"\vskill.proto\x12\x15cognix.multi_agent.v1\x1a!google/protobuf/go_features.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x12file_content.proto\x1a\roptions.proto\"\xea\b\n" +
 	"\x0fSkillDescriptor\x12\x14\n" +
 	"\x04path\x18\x01 \x01(\tH\x00R\x04path\x12*\n" +
 	"\x10bundled_skill_id\x18\x04 \x01(\tH\x00R\x0ebundledSkillId\x12\x12\n" +
@@ -1559,7 +1603,7 @@ const file_skill_proto_rawDesc = "" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12K\n" +
 	"\bprovider\x18\x05 \x01(\v2/.cognix.multi_agent.v1.SkillDescriptor.ProviderR\bprovider\x12B\n" +
 	"\x05scope\x18\x06 \x01(\v2,.cognix.multi_agent.v1.SkillDescriptor.ScopeR\x05scope\x12Y\n" +
-	"\x11referenced_source\x18\a \x01(\v2,.cognix.multi_agent.v1.ReferencedSkillSourceR\x10referencedSource\x1a\x89\x04\n" +
+	"\x11referenced_source\x18\a \x01(\v2,.cognix.multi_agent.v1.ReferencedSkillSourceR\x10referencedSource\x1a\xb7\x04\n" +
 	"\bProvider\x120\n" +
 	"\x06cognix\x18\x01 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x06cognix\x120\n" +
 	"\x06agents\x18\x02 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x06agents\x120\n" +
@@ -1571,7 +1615,8 @@ const file_skill_proto_rawDesc = "" +
 	"\x05droid\x18\b \x01(\v2\x16.google.protobuf.EmptyH\x00R\x05droid\x120\n" +
 	"\x06github\x18\t \x01(\v2\x16.google.protobuf.EmptyH\x00R\x06github\x125\n" +
 	"\topen_code\x18\n" +
-	" \x01(\v2\x16.google.protobuf.EmptyH\x00R\bopenCodeB\x06\n" +
+	" \x01(\v2\x16.google.protobuf.EmptyH\x00R\bopenCode\x12,\n" +
+	"\x04kiro\x18\v \x01(\v2\x16.google.protobuf.EmptyH\x00R\x04kiroB\x06\n" +
 	"\x04type\x1a\xa5\x01\n" +
 	"\x05Scope\x12,\n" +
 	"\x04home\x18\x01 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x04home\x122\n" +
@@ -1623,14 +1668,15 @@ var file_skill_proto_depIdxs = []int32{
 	7,  // 12: cognix.multi_agent.v1.SkillDescriptor.Provider.droid:type_name -> google.protobuf.Empty
 	7,  // 13: cognix.multi_agent.v1.SkillDescriptor.Provider.github:type_name -> google.protobuf.Empty
 	7,  // 14: cognix.multi_agent.v1.SkillDescriptor.Provider.open_code:type_name -> google.protobuf.Empty
-	7,  // 15: cognix.multi_agent.v1.SkillDescriptor.Scope.home:type_name -> google.protobuf.Empty
-	7,  // 16: cognix.multi_agent.v1.SkillDescriptor.Scope.project:type_name -> google.protobuf.Empty
-	7,  // 17: cognix.multi_agent.v1.SkillDescriptor.Scope.bundled:type_name -> google.protobuf.Empty
-	18, // [18:18] is the sub-list for method output_type
-	18, // [18:18] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	7,  // 15: cognix.multi_agent.v1.SkillDescriptor.Provider.kiro:type_name -> google.protobuf.Empty
+	7,  // 16: cognix.multi_agent.v1.SkillDescriptor.Scope.home:type_name -> google.protobuf.Empty
+	7,  // 17: cognix.multi_agent.v1.SkillDescriptor.Scope.project:type_name -> google.protobuf.Empty
+	7,  // 18: cognix.multi_agent.v1.SkillDescriptor.Scope.bundled:type_name -> google.protobuf.Empty
+	19, // [19:19] is the sub-list for method output_type
+	19, // [19:19] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_skill_proto_init() }
@@ -1659,6 +1705,7 @@ func file_skill_proto_init() {
 		(*skillDescriptor_Provider_Droid)(nil),
 		(*skillDescriptor_Provider_Github)(nil),
 		(*skillDescriptor_Provider_OpenCode)(nil),
+		(*skillDescriptor_Provider_Kiro)(nil),
 	}
 	file_skill_proto_msgTypes[5].OneofWrappers = []any{
 		(*skillDescriptor_Scope_Home)(nil),

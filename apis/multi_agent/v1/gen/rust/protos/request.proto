@@ -179,6 +179,11 @@ message Request {
         AskUserQuestionResult ask_user_question = 31;
         StartAgentV2Result start_agent_v2 = 32;
         UploadFileArtifactResult upload_file_artifact = 33;
+        RunAgentsResult run_agents_result = 34;
+        StartRecordingResult start_recording = 35;
+        StopRecordingResult stop_recording = 36;
+        NarrateResult narrate = 37;
+        WaitForEventsResult wait_for_events = 38;
       }
     }
 
@@ -438,6 +443,8 @@ message Request {
     // If `true`, the client supports orchestration v2 durable messaging.
     bool supports_orchestration_v2 = 27;
 
+    CustomModelProviders custom_model_providers = 28;
+
     message ModelConfig {
       // The LLM of preference for general tasks.
       string base = 1;
@@ -472,6 +479,9 @@ message Request {
       // Optional AWS credentials (e.g. for Bedrock).
       AWSCredentials aws_credentials = 6;
 
+      string grok_oauth_access_token = 7 [ (sensitive) = true ];
+      GoogleCloudCredentials google_cloud_credentials = 8;
+
       message AWSCredentials {
         string access_key = 1 [ (sensitive) = true ];
         string secret_key = 2 [ (sensitive) = true ];
@@ -479,7 +489,32 @@ message Request {
         string region = 4;
       }
 
-      // TODO(isaiah): Add Azure/GCP credentials here...
+      message GoogleCloudCredentials {
+        string access_token = 1 [ (sensitive) = true ];
+      }
+    }
+
+    message CustomModelProviders {
+      repeated CustomModelProvider providers = 1;
+
+      message CustomModelProvider {
+        string base_url = 1 [ (sensitive) = true ];
+        string api_key = 2 [ (sensitive) = true ];
+        CustomEndpointSchema schema = 3;
+        repeated CustomModel models = 4;
+      }
+
+      message CustomModel {
+        string name = 1;
+        string alias = 2;
+        string config_key = 3;
+      }
+
+      enum CustomEndpointSchema {
+        OPENAI_CHAT_COMPLETIONS = 0;
+        OPENAI_RESPONSES = 1;
+        ANTHROPIC_MESSAGES = 2;
+      }
     }
   }
 

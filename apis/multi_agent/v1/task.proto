@@ -17,6 +17,7 @@ import "document_content.proto";
 import "options.proto";
 import "todo.proto";
 import "skill.proto";
+import "usage.proto";
 
 option go_package = "github.com/nrelab/cognix-proto-apis/apis/multi_agent/v1/gen/go;v1";
 option features.(pb.go).api_level = API_OPAQUE;
@@ -208,6 +209,42 @@ message Message {
     ModelUsed model_used = 25;
     EventsFromAgents events_from_agents = 26;
     PassiveSuggestionResult passive_suggestion_result = 27;
+    RequestMetadata request_metadata = 28;
+    OrchestrationConfigSnapshot orchestration_config_snapshot = 29;
+  }
+
+  message RequestMetadata {
+    RequestTiming timing = 1;
+    RequestCharges charges = 2;
+    bool incomplete = 3;
+    Outcome outcome = 4;
+    ToolCallSummary tool_call_summary = 5;
+    ContextWindow context_window = 6;
+    string model_id = 7;
+
+    enum Outcome {
+      UNSPECIFIED = 0;
+      COMPLETED = 1;
+      FAILED = 2;
+      CANCELLED = 3;
+      INTERRUPTED = 4;
+    }
+
+    message ToolCallSummary {
+      uint32 tool_calls = 1;
+      uint32 commands_executed = 2;
+      uint32 files_changed = 3;
+      uint32 lines_added = 4;
+      uint32 lines_removed = 5;
+    }
+
+    message ContextWindow { float usage = 1; }
+  }
+
+  message OrchestrationConfigSnapshot {
+    string plan_id = 1;
+    OrchestrationConfig config = 2;
+    OrchestrationStatus status = 3;
   }
 
   message PassiveSuggestionResult {
@@ -390,7 +427,47 @@ message Message {
       AskUserQuestion ask_user_question = 32;
       StartAgentV2 start_agent_v2 = 33;
       UploadFileArtifact upload_file_artifact = 34;
+      RunAgents run_agents = 35;
+      StartRecording start_recording = 36;
+      StopRecording stop_recording = 37;
+      Narrate narrate = 38;
+      WaitForEvents wait_for_events = 39;
     }
+
+    message ComputerUseTarget {
+      oneof target {
+        Window window = 1;
+        google.protobuf.Empty screen = 2;
+      }
+
+      message Window {
+        string window_id = 1;
+        int32 pid = 2;
+      }
+    }
+
+    message StartRecording {
+      ComputerUseTarget target = 1;
+      int32 frame_rate = 2;
+      Limits limits = 3;
+      string summary = 4;
+      string description = 5;
+      int32 playback_speed_multiplier = 6;
+
+      message Limits {
+        google.protobuf.Duration max_duration = 1;
+        int64 max_size_bytes = 2;
+      }
+    }
+
+    message StopRecording {
+      string recording_id = 1;
+      bool discard = 2;
+    }
+
+    message Narrate { string text = 1; }
+
+    message WaitForEvents { int32 idle_timeout_seconds = 1; }
 
     // A tool call to fetch a conversation's tasks from the client.
     // Used by subagents that need to access a different conversation's data.
@@ -531,6 +608,14 @@ message Message {
           string new = 4;
           // The context lines right after the change.
           string post_context = 5;
+          LineData line_data = 6;
+
+          message LineData {
+            repeated string pre_context = 1;
+            repeated string old = 2;
+            repeated string new = 3;
+            repeated string post_context = 4;
+          }
         }
       }
 
@@ -539,6 +624,7 @@ message Message {
         string file_path = 1;
         // The new file contents.
         string content = 2;
+        bool allow_overwrite = 3;
       }
 
       message DeleteFile { string file_path = 1; }
@@ -870,6 +956,7 @@ message Message {
       // Capture a rectangular sub-region of the display. If unset, will capture
       // the full source.
       Region region = 3;
+      ComputerUseTarget target = 4;
 
       // A rectangular region defined by its top-left and bottom-right corners,
       // in physical screen pixel coordinates.
@@ -930,6 +1017,11 @@ message Message {
       AskUserQuestionResult ask_user_question = 36;
       StartAgentV2Result start_agent_v2 = 37;
       UploadFileArtifactResult upload_file_artifact = 38;
+      RunAgentsResult run_agents_result = 39;
+      StartRecordingResult start_recording = 40;
+      StopRecordingResult stop_recording = 41;
+      NarrateResult narrate = 42;
+      WaitForEventsResult wait_for_events = 43;
     }
 
     // Result of a server-side tool call.
@@ -1106,6 +1198,7 @@ message RunShellCommandResult {
 
     // The command was denied permission to run.
     PermissionDenied permission_denied = 6;
+    TerminalBusy terminal_busy = 7;
   }
 
   // Deprecated; use [ShellCommandFinished::output] instead;
@@ -1113,6 +1206,8 @@ message RunShellCommandResult {
 
   // Deprecated; use [ShellCommandFinished::exit_code] instead;
   int32 exit_code = 2 [ deprecated = true ];
+
+  message TerminalBusy { string running_command_id = 1; }
 }
 
 // Result of a `ReadFiles` tool call.
@@ -1125,7 +1220,15 @@ message ReadFilesResult {
 
   message TextFilesSuccess { repeated FileContent files = 1; }
 
-  message AnyFilesSuccess { repeated AnyFileContent files = 1; }
+  message AnyFilesSuccess {
+    repeated AnyFileContent files = 1;
+    repeated FailedRead failed_reads = 2;
+  }
+
+  message FailedRead {
+    string path = 1 [ (sensitive) = true ];
+    string message = 2;
+  }
 
   message Error { string message = 1 [ (sensitive) = true ]; }
 }
@@ -1329,6 +1432,8 @@ message ShellCommandFinished {
   string output = 1 [ (sensitive) = true ];
   int32 exit_code = 2;
   string command_id = 3;
+  google.protobuf.Timestamp start_ts = 4;
+  google.protobuf.Timestamp finish_ts = 5;
 }
 
 // The reason why a shell command was denied permission to run.
@@ -1453,6 +1558,14 @@ message UseComputerResult {
   message Success {
     RawImage screenshot = 1;
     Coordinates cursor_position = 2;
+    repeated WindowInfo windows = 3;
+    CapturedWindow captured_window = 4;
+
+    message CapturedWindow {
+      string window_id = 1;
+      int32 width_px = 2;
+      int32 height_px = 3;
+    }
   }
 
   message Error { string message = 1 [ (sensitive) = true ]; }
@@ -1498,6 +1611,7 @@ message RequestComputerUseResult {
 
     // That platform that computer use is running on.
     Platform platform = 3;
+    repeated WindowInfo windows = 4;
 
     enum Platform {
       MACOS = 0;
@@ -1577,6 +1691,11 @@ enum ToolType {
   ASK_USER_QUESTION = 29;
   START_AGENT_V2 = 30;
   UPLOAD_FILE_ARTIFACT = 31;
+  RUN_AGENTS = 32;
+  START_RECORDING = 33;
+  STOP_RECORDING = 34;
+  NARRATE = 35;
+  WAIT_FOR_EVENTS = 36;
 }
 
 message UserQueryMode {
@@ -1726,6 +1845,7 @@ message SendMessageToAgent {
   string subject = 2 [ (sensitive) = true ];
   // The body of the message.
   string message = 3 [ (sensitive) = true ];
+  RunAgents.GitHubCommitAttribution github_commit_attribution = 4;
 }
 
 // The result of a SendMessageToAgent tool call.
@@ -1818,6 +1938,42 @@ message UploadFileArtifactResult {
   message Error { string message = 1 [ (sensitive) = true ]; }
 }
 
+message RunAgents {
+  GitHubCommitAttribution github_commit_attribution = 1;
+  map<string, string> metadata = 2;
+  string summary = 3;
+  string base_prompt = 4 [ (sensitive) = true ];
+  repeated SkillRef skills = 5;
+  string model_id = 6;
+  Harness harness = 7;
+  repeated AgentRunConfig agent_run_configs = 8;
+  oneof execution_mode {
+    google.protobuf.Empty local = 9;
+    Remote remote = 10;
+  }
+  string plan_id = 11;
+
+  message GitHubCommitAttribution { string coauthor_user_uid = 1; }
+
+  message AgentRunConfig {
+    map<string, string> metadata = 1;
+    string name = 2;
+    string prompt = 3 [ (sensitive) = true ];
+    string title = 4 [ (sensitive) = true ];
+    string agent_identity_uid = 5;
+    string model_id = 6;
+  }
+
+  message Remote {
+    string environment_id = 1;
+    string worker_host = 2;
+    bool computer_use_enabled = 3;
+    string runner_id = 4;
+  }
+}
+
+message WaitForEventsResult {}
+
 message PassiveSuggestionResultType {
   oneof trigger {
     ExecutedShellCommand executed_shell_command = 1;
@@ -1850,12 +2006,177 @@ message PassiveSuggestionResultType {
 }
 
 message RawImage {
-  // Raw image bytes.
-  bytes data = 1 [ (sensitive) = true ];
+  oneof source {
+    // Raw image bytes.
+    bytes data = 1 [ (sensitive) = true ];
+    StoredScreenshotRef stored_ref = 5;
+  }
   // MIME type of the image content (e.g., "image/png").
   string mime_type = 2;
   // The width of the image, in pixels.
   int32 width = 3;
   // The height of the image, in pixels.
   int32 height = 4;
+}
+
+message StoredScreenshotRef {
+  string screenshot_uid = 1;
+  string conversation_id = 2;
+  int64 size_bytes = 3;
+}
+
+message WindowInfo {
+  string window_id = 1;
+  int32 pid = 2;
+  string app_name = 3 [ (sensitive) = true ];
+  string title = 4 [ (sensitive) = true ];
+  int32 layer = 5;
+}
+
+message StartRecordingResult {
+  oneof result {
+    Success success = 1;
+    Error error = 2;
+  }
+
+  message Success {
+    string recording_id = 1;
+    google.protobuf.Timestamp started_at = 2;
+    CaptureSettings settings = 3;
+  }
+
+  message CaptureSettings {
+    int32 width_px = 1;
+    int32 height_px = 2;
+  }
+
+  message Error { string message = 1; }
+}
+
+message NarrateResult {
+  oneof result {
+    Success success = 1;
+    Error error = 2;
+  }
+
+  message Success {}
+  message Error { string message = 1; }
+}
+
+message StopRecordingResult {
+  oneof result {
+    Success success = 1;
+    Error error = 2;
+    Discarded discarded = 3;
+  }
+
+  message Success {
+    string artifact_uid = 1;
+    google.protobuf.Duration duration = 2;
+    int32 width_px = 3;
+    int32 height_px = 4;
+    int64 size_bytes = 5;
+    CompletionStatus completion_status = 6;
+    string termination_reason = 7;
+  }
+
+  message Error { string message = 1; }
+  message Discarded {}
+
+  enum CompletionStatus {
+    COMPLETE = 0;
+    INCOMPLETE = 1;
+  }
+}
+
+message RunAgentsResult {
+  oneof outcome {
+    Launched launched = 1;
+    Denied denied = 2;
+    Failure failure = 3;
+  }
+
+  message Launched {
+    repeated AgentOutcome agents = 1;
+    string resolved_model_id = 2;
+    Harness resolved_harness = 3;
+    oneof resolved_execution_mode {
+      google.protobuf.Empty local = 4;
+      Remote remote = 5;
+    }
+
+    message Remote {
+      string environment_id = 1;
+      string worker_host = 2;
+      bool computer_use_enabled = 3;
+      string runner_id = 4;
+    }
+  }
+  message Denied { string reason = 1; }
+  message Failure { string error = 1; }
+
+  message AgentOutcome {
+    string name = 1;
+    oneof result {
+      LaunchedAgent launched = 2;
+      FailedAgent failed = 3;
+    }
+    string model_id = 4;
+    Harness harness = 5;
+    ExecutionMode execution_mode = 6;
+
+    message ExecutionMode {
+      oneof mode {
+        google.protobuf.Empty local = 1;
+        Remote remote = 2;
+      }
+
+      message Remote {
+        string environment_id = 1;
+        string worker_host = 2;
+        bool computer_use_enabled = 3;
+        string runner_id = 4;
+      }
+    }
+  }
+
+  message LaunchedAgent { string agent_id = 1; }
+  message FailedAgent { string error = 1; }
+}
+
+message OrchestrationConfig {
+  string model_id = 1;
+  Harness harness = 2;
+  oneof execution_mode {
+    Local local = 3;
+    Remote remote = 4;
+  }
+
+  message Local {}
+  message Remote {
+    string environment_id = 1;
+    string worker_host = 2;
+    string runner_id = 3;
+  }
+}
+
+message OrchestrationStatus {
+  oneof status {
+    Approved approved = 1;
+    Disapproved disapproved = 2;
+  }
+
+  message Approved {}
+  message Disapproved {}
+}
+
+message Harness {
+  oneof variant {
+    google.protobuf.Empty cognix = 1;
+    google.protobuf.Empty claude_code = 2;
+    google.protobuf.Empty open_code = 3;
+    google.protobuf.Empty gemini = 4;
+    google.protobuf.Empty codex = 5;
+    google.protobuf.Empty pi = 6;
+  }
 }
