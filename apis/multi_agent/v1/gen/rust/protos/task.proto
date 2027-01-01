@@ -270,6 +270,7 @@ message Message {
       repeated string addresses = 3;
       string subject = 4 [ (sensitive) = true ];
       string message_body = 5 [ (sensitive) = true ];
+      RunAgents.GitHubCommitAttribution github_commit_attribution = 6;
     }
   }
 
@@ -2248,6 +2249,7 @@ message QueryAuthor {
 message ExternalUser {
   string id = 1;
   bool is_bot = 2;
+  string handle = 3 [ (sensitive) = true ];
 }
 
 message ExternalMessage {
@@ -2255,7 +2257,10 @@ message ExternalMessage {
   ExternalUser sender = 2;
   oneof platform {
     Slack slack = 3;
+    Github github = 4;
   }
+
+  message Github {}
 
   message Slack {
     string channel_id = 1;

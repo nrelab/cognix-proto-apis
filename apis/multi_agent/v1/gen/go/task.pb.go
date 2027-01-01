@@ -13184,6 +13184,7 @@ type ExternalUser struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Id          *string                `protobuf:"bytes,1,opt,name=id"`
 	xxx_hidden_IsBot       bool                   `protobuf:"varint,2,opt,name=is_bot,json=isBot"`
+	xxx_hidden_Handle      *string                `protobuf:"bytes,3,opt,name=handle"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
@@ -13232,14 +13233,29 @@ func (x *ExternalUser) GetIsBot() bool {
 	return false
 }
 
+func (x *ExternalUser) GetHandle() string {
+	if x != nil {
+		if x.xxx_hidden_Handle != nil {
+			return *x.xxx_hidden_Handle
+		}
+		return ""
+	}
+	return ""
+}
+
 func (x *ExternalUser) SetId(v string) {
 	x.xxx_hidden_Id = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
 }
 
 func (x *ExternalUser) SetIsBot(v bool) {
 	x.xxx_hidden_IsBot = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *ExternalUser) SetHandle(v string) {
+	x.xxx_hidden_Handle = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
 }
 
 func (x *ExternalUser) HasId() bool {
@@ -13256,6 +13272,13 @@ func (x *ExternalUser) HasIsBot() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
 }
 
+func (x *ExternalUser) HasHandle() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
 func (x *ExternalUser) ClearId() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Id = nil
@@ -13266,11 +13289,17 @@ func (x *ExternalUser) ClearIsBot() {
 	x.xxx_hidden_IsBot = false
 }
 
+func (x *ExternalUser) ClearHandle() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Handle = nil
+}
+
 type ExternalUser_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	Id    *string
-	IsBot *bool
+	Id     *string
+	IsBot  *bool
+	Handle *string
 }
 
 func (b0 ExternalUser_builder) Build() *ExternalUser {
@@ -13278,12 +13307,16 @@ func (b0 ExternalUser_builder) Build() *ExternalUser {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Id != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
 		x.xxx_hidden_Id = b.Id
 	}
 	if b.IsBot != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
 		x.xxx_hidden_IsBot = *b.IsBot
+	}
+	if b.Handle != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_Handle = b.Handle
 	}
 	return m0
 }
@@ -13350,6 +13383,15 @@ func (x *ExternalMessage) GetSlack() *ExternalMessage_Slack {
 	return nil
 }
 
+func (x *ExternalMessage) GetGithub() *ExternalMessage_Github {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Platform.(*externalMessage_Github_); ok {
+			return x.Github
+		}
+	}
+	return nil
+}
+
 func (x *ExternalMessage) SetBody(v string) {
 	x.xxx_hidden_Body = &v
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
@@ -13365,6 +13407,14 @@ func (x *ExternalMessage) SetSlack(v *ExternalMessage_Slack) {
 		return
 	}
 	x.xxx_hidden_Platform = &externalMessage_Slack_{v}
+}
+
+func (x *ExternalMessage) SetGithub(v *ExternalMessage_Github) {
+	if v == nil {
+		x.xxx_hidden_Platform = nil
+		return
+	}
+	x.xxx_hidden_Platform = &externalMessage_Github_{v}
 }
 
 func (x *ExternalMessage) HasBody() bool {
@@ -13396,6 +13446,14 @@ func (x *ExternalMessage) HasSlack() bool {
 	return ok
 }
 
+func (x *ExternalMessage) HasGithub() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Platform.(*externalMessage_Github_)
+	return ok
+}
+
 func (x *ExternalMessage) ClearBody() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Body = nil
@@ -13415,8 +13473,15 @@ func (x *ExternalMessage) ClearSlack() {
 	}
 }
 
+func (x *ExternalMessage) ClearGithub() {
+	if _, ok := x.xxx_hidden_Platform.(*externalMessage_Github_); ok {
+		x.xxx_hidden_Platform = nil
+	}
+}
+
 const ExternalMessage_Platform_not_set_case case_ExternalMessage_Platform = 0
 const ExternalMessage_Slack_case case_ExternalMessage_Platform = 3
+const ExternalMessage_Github_case case_ExternalMessage_Platform = 4
 
 func (x *ExternalMessage) WhichPlatform() case_ExternalMessage_Platform {
 	if x == nil {
@@ -13425,6 +13490,8 @@ func (x *ExternalMessage) WhichPlatform() case_ExternalMessage_Platform {
 	switch x.xxx_hidden_Platform.(type) {
 	case *externalMessage_Slack_:
 		return ExternalMessage_Slack_case
+	case *externalMessage_Github_:
+		return ExternalMessage_Github_case
 	default:
 		return ExternalMessage_Platform_not_set_case
 	}
@@ -13436,7 +13503,8 @@ type ExternalMessage_builder struct {
 	Body   *string
 	Sender *ExternalUser
 	// Fields of oneof xxx_hidden_Platform:
-	Slack *ExternalMessage_Slack
+	Slack  *ExternalMessage_Slack
+	Github *ExternalMessage_Github
 	// -- end of xxx_hidden_Platform
 }
 
@@ -13451,6 +13519,9 @@ func (b0 ExternalMessage_builder) Build() *ExternalMessage {
 	x.xxx_hidden_Sender = b.Sender
 	if b.Slack != nil {
 		x.xxx_hidden_Platform = &externalMessage_Slack_{b.Slack}
+	}
+	if b.Github != nil {
+		x.xxx_hidden_Platform = &externalMessage_Github_{b.Github}
 	}
 	return m0
 }
@@ -13473,7 +13544,13 @@ type externalMessage_Slack_ struct {
 	Slack *ExternalMessage_Slack `protobuf:"bytes,3,opt,name=slack,oneof"`
 }
 
+type externalMessage_Github_ struct {
+	Github *ExternalMessage_Github `protobuf:"bytes,4,opt,name=github,oneof"`
+}
+
 func (*externalMessage_Slack_) isExternalMessage_Platform() {}
+
+func (*externalMessage_Github_) isExternalMessage_Platform() {}
 
 type UserQueryOrigin struct {
 	state              protoimpl.MessageState    `protogen:"opaque.v1"`
@@ -23242,16 +23319,17 @@ func (b0 Message_RequestMetadata_ContextWindow_builder) Build() *Message_Request
 }
 
 type Message_MessagesReceivedFromAgents_ReceivedMessage struct {
-	state                    protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_MessageId     *string                `protobuf:"bytes,1,opt,name=message_id,json=messageId"`
-	xxx_hidden_SenderAgentId *string                `protobuf:"bytes,2,opt,name=sender_agent_id,json=senderAgentId"`
-	xxx_hidden_Addresses     []string               `protobuf:"bytes,3,rep,name=addresses"`
-	xxx_hidden_Subject       *string                `protobuf:"bytes,4,opt,name=subject"`
-	xxx_hidden_MessageBody   *string                `protobuf:"bytes,5,opt,name=message_body,json=messageBody"`
-	XXX_raceDetectHookData   protoimpl.RaceDetectHookData
-	XXX_presence             [1]uint32
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	state                              protoimpl.MessageState             `protogen:"opaque.v1"`
+	xxx_hidden_MessageId               *string                            `protobuf:"bytes,1,opt,name=message_id,json=messageId"`
+	xxx_hidden_SenderAgentId           *string                            `protobuf:"bytes,2,opt,name=sender_agent_id,json=senderAgentId"`
+	xxx_hidden_Addresses               []string                           `protobuf:"bytes,3,rep,name=addresses"`
+	xxx_hidden_Subject                 *string                            `protobuf:"bytes,4,opt,name=subject"`
+	xxx_hidden_MessageBody             *string                            `protobuf:"bytes,5,opt,name=message_body,json=messageBody"`
+	xxx_hidden_GithubCommitAttribution *RunAgents_GitHubCommitAttribution `protobuf:"bytes,6,opt,name=github_commit_attribution,json=githubCommitAttribution"`
+	XXX_raceDetectHookData             protoimpl.RaceDetectHookData
+	XXX_presence                       [1]uint32
+	unknownFields                      protoimpl.UnknownFields
+	sizeCache                          protoimpl.SizeCache
 }
 
 func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) Reset() {
@@ -23326,14 +23404,21 @@ func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) GetMessageBody() st
 	return ""
 }
 
+func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) GetGithubCommitAttribution() *RunAgents_GitHubCommitAttribution {
+	if x != nil {
+		return x.xxx_hidden_GithubCommitAttribution
+	}
+	return nil
+}
+
 func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) SetMessageId(v string) {
 	x.xxx_hidden_MessageId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 6)
 }
 
 func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) SetSenderAgentId(v string) {
 	x.xxx_hidden_SenderAgentId = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
 }
 
 func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) SetAddresses(v []string) {
@@ -23342,12 +23427,16 @@ func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) SetAddresses(v []st
 
 func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) SetSubject(v string) {
 	x.xxx_hidden_Subject = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 6)
 }
 
 func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) SetMessageBody(v string) {
 	x.xxx_hidden_MessageBody = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 6)
+}
+
+func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) SetGithubCommitAttribution(v *RunAgents_GitHubCommitAttribution) {
+	x.xxx_hidden_GithubCommitAttribution = v
 }
 
 func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) HasMessageId() bool {
@@ -23378,6 +23467,13 @@ func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) HasMessageBody() bo
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
 }
 
+func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) HasGithubCommitAttribution() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_GithubCommitAttribution != nil
+}
+
 func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) ClearMessageId() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_MessageId = nil
@@ -23398,14 +23494,19 @@ func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) ClearMessageBody() 
 	x.xxx_hidden_MessageBody = nil
 }
 
+func (x *Message_MessagesReceivedFromAgents_ReceivedMessage) ClearGithubCommitAttribution() {
+	x.xxx_hidden_GithubCommitAttribution = nil
+}
+
 type Message_MessagesReceivedFromAgents_ReceivedMessage_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	MessageId     *string
-	SenderAgentId *string
-	Addresses     []string
-	Subject       *string
-	MessageBody   *string
+	MessageId               *string
+	SenderAgentId           *string
+	Addresses               []string
+	Subject                 *string
+	MessageBody             *string
+	GithubCommitAttribution *RunAgents_GitHubCommitAttribution
 }
 
 func (b0 Message_MessagesReceivedFromAgents_ReceivedMessage_builder) Build() *Message_MessagesReceivedFromAgents_ReceivedMessage {
@@ -23413,22 +23514,23 @@ func (b0 Message_MessagesReceivedFromAgents_ReceivedMessage_builder) Build() *Me
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.MessageId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 6)
 		x.xxx_hidden_MessageId = b.MessageId
 	}
 	if b.SenderAgentId != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
 		x.xxx_hidden_SenderAgentId = b.SenderAgentId
 	}
 	x.xxx_hidden_Addresses = b.Addresses
 	if b.Subject != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 6)
 		x.xxx_hidden_Subject = b.Subject
 	}
 	if b.MessageBody != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 6)
 		x.xxx_hidden_MessageBody = b.MessageBody
 	}
+	x.xxx_hidden_GithubCommitAttribution = b.GithubCommitAttribution
 	return m0
 }
 
@@ -44836,6 +44938,49 @@ func (b0 OrchestrationStatus_Disapproved_builder) Build() *OrchestrationStatus_D
 	return m0
 }
 
+type ExternalMessage_Github struct {
+	state         protoimpl.MessageState `protogen:"opaque.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExternalMessage_Github) Reset() {
+	*x = ExternalMessage_Github{}
+	mi := &file_task_proto_msgTypes[303]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExternalMessage_Github) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExternalMessage_Github) ProtoMessage() {}
+
+func (x *ExternalMessage_Github) ProtoReflect() protoreflect.Message {
+	mi := &file_task_proto_msgTypes[303]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+type ExternalMessage_Github_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+}
+
+func (b0 ExternalMessage_Github_builder) Build() *ExternalMessage_Github {
+	m0 := &ExternalMessage_Github{}
+	b, x := &b0, m0
+	_, _ = b, x
+	return m0
+}
+
 type ExternalMessage_Slack struct {
 	state                    protoimpl.MessageState                  `protogen:"opaque.v1"`
 	xxx_hidden_ChannelId     *string                                 `protobuf:"bytes,1,opt,name=channel_id,json=channelId"`
@@ -44850,7 +44995,7 @@ type ExternalMessage_Slack struct {
 
 func (x *ExternalMessage_Slack) Reset() {
 	*x = ExternalMessage_Slack{}
-	mi := &file_task_proto_msgTypes[303]
+	mi := &file_task_proto_msgTypes[304]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -44862,7 +45007,7 @@ func (x *ExternalMessage_Slack) String() string {
 func (*ExternalMessage_Slack) ProtoMessage() {}
 
 func (x *ExternalMessage_Slack) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[303]
+	mi := &file_task_proto_msgTypes[304]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45007,7 +45152,7 @@ type ExternalMessage_Slack_ThreadMessage struct {
 
 func (x *ExternalMessage_Slack_ThreadMessage) Reset() {
 	*x = ExternalMessage_Slack_ThreadMessage{}
-	mi := &file_task_proto_msgTypes[304]
+	mi := &file_task_proto_msgTypes[305]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45019,7 +45164,7 @@ func (x *ExternalMessage_Slack_ThreadMessage) String() string {
 func (*ExternalMessage_Slack_ThreadMessage) ProtoMessage() {}
 
 func (x *ExternalMessage_Slack_ThreadMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[304]
+	mi := &file_task_proto_msgTypes[305]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45082,7 +45227,7 @@ type UserQueryOrigin_CognixClient struct {
 
 func (x *UserQueryOrigin_CognixClient) Reset() {
 	*x = UserQueryOrigin_CognixClient{}
-	mi := &file_task_proto_msgTypes[305]
+	mi := &file_task_proto_msgTypes[306]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45094,7 +45239,7 @@ func (x *UserQueryOrigin_CognixClient) String() string {
 func (*UserQueryOrigin_CognixClient) ProtoMessage() {}
 
 func (x *UserQueryOrigin_CognixClient) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[305]
+	mi := &file_task_proto_msgTypes[306]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45125,7 +45270,7 @@ type UserQueryOrigin_PublicApi struct {
 
 func (x *UserQueryOrigin_PublicApi) Reset() {
 	*x = UserQueryOrigin_PublicApi{}
-	mi := &file_task_proto_msgTypes[306]
+	mi := &file_task_proto_msgTypes[307]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45137,7 +45282,7 @@ func (x *UserQueryOrigin_PublicApi) String() string {
 func (*UserQueryOrigin_PublicApi) ProtoMessage() {}
 
 func (x *UserQueryOrigin_PublicApi) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[306]
+	mi := &file_task_proto_msgTypes[307]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45168,7 +45313,7 @@ type UserQueryOrigin_ExternalPlatform struct {
 
 func (x *UserQueryOrigin_ExternalPlatform) Reset() {
 	*x = UserQueryOrigin_ExternalPlatform{}
-	mi := &file_task_proto_msgTypes[307]
+	mi := &file_task_proto_msgTypes[308]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45180,7 +45325,7 @@ func (x *UserQueryOrigin_ExternalPlatform) String() string {
 func (*UserQueryOrigin_ExternalPlatform) ProtoMessage() {}
 
 func (x *UserQueryOrigin_ExternalPlatform) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[307]
+	mi := &file_task_proto_msgTypes[308]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45211,7 +45356,7 @@ type UserQueryOrigin_ParentAgent struct {
 
 func (x *UserQueryOrigin_ParentAgent) Reset() {
 	*x = UserQueryOrigin_ParentAgent{}
-	mi := &file_task_proto_msgTypes[308]
+	mi := &file_task_proto_msgTypes[309]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45223,7 +45368,7 @@ func (x *UserQueryOrigin_ParentAgent) String() string {
 func (*UserQueryOrigin_ParentAgent) ProtoMessage() {}
 
 func (x *UserQueryOrigin_ParentAgent) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[308]
+	mi := &file_task_proto_msgTypes[309]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45254,7 +45399,7 @@ type UserQueryOrigin_Schedule struct {
 
 func (x *UserQueryOrigin_Schedule) Reset() {
 	*x = UserQueryOrigin_Schedule{}
-	mi := &file_task_proto_msgTypes[309]
+	mi := &file_task_proto_msgTypes[310]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45266,7 +45411,7 @@ func (x *UserQueryOrigin_Schedule) String() string {
 func (*UserQueryOrigin_Schedule) ProtoMessage() {}
 
 func (x *UserQueryOrigin_Schedule) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[309]
+	mi := &file_task_proto_msgTypes[310]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45300,7 +45445,7 @@ type UserQueryOrigin_Automation struct {
 
 func (x *UserQueryOrigin_Automation) Reset() {
 	*x = UserQueryOrigin_Automation{}
-	mi := &file_task_proto_msgTypes[310]
+	mi := &file_task_proto_msgTypes[311]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45312,7 +45457,7 @@ func (x *UserQueryOrigin_Automation) String() string {
 func (*UserQueryOrigin_Automation) ProtoMessage() {}
 
 func (x *UserQueryOrigin_Automation) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[310]
+	mi := &file_task_proto_msgTypes[311]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45378,7 +45523,7 @@ type UserQueryOrigin_AgentMessageWake struct {
 
 func (x *UserQueryOrigin_AgentMessageWake) Reset() {
 	*x = UserQueryOrigin_AgentMessageWake{}
-	mi := &file_task_proto_msgTypes[311]
+	mi := &file_task_proto_msgTypes[312]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45390,7 +45535,7 @@ func (x *UserQueryOrigin_AgentMessageWake) String() string {
 func (*UserQueryOrigin_AgentMessageWake) ProtoMessage() {}
 
 func (x *UserQueryOrigin_AgentMessageWake) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[311]
+	mi := &file_task_proto_msgTypes[312]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45453,7 +45598,7 @@ type UserQueryOrigin_ServerSynthesized struct {
 
 func (x *UserQueryOrigin_ServerSynthesized) Reset() {
 	*x = UserQueryOrigin_ServerSynthesized{}
-	mi := &file_task_proto_msgTypes[312]
+	mi := &file_task_proto_msgTypes[313]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45465,7 +45610,7 @@ func (x *UserQueryOrigin_ServerSynthesized) String() string {
 func (*UserQueryOrigin_ServerSynthesized) ProtoMessage() {}
 
 func (x *UserQueryOrigin_ServerSynthesized) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[312]
+	mi := &file_task_proto_msgTypes[313]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45528,7 +45673,7 @@ type Harness_Cognix struct {
 
 func (x *Harness_Cognix) Reset() {
 	*x = Harness_Cognix{}
-	mi := &file_task_proto_msgTypes[313]
+	mi := &file_task_proto_msgTypes[314]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45540,7 +45685,7 @@ func (x *Harness_Cognix) String() string {
 func (*Harness_Cognix) ProtoMessage() {}
 
 func (x *Harness_Cognix) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[313]
+	mi := &file_task_proto_msgTypes[314]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45571,7 +45716,7 @@ type Harness_ClaudeCode struct {
 
 func (x *Harness_ClaudeCode) Reset() {
 	*x = Harness_ClaudeCode{}
-	mi := &file_task_proto_msgTypes[314]
+	mi := &file_task_proto_msgTypes[315]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45583,7 +45728,7 @@ func (x *Harness_ClaudeCode) String() string {
 func (*Harness_ClaudeCode) ProtoMessage() {}
 
 func (x *Harness_ClaudeCode) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[314]
+	mi := &file_task_proto_msgTypes[315]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45614,7 +45759,7 @@ type Harness_OpenCode struct {
 
 func (x *Harness_OpenCode) Reset() {
 	*x = Harness_OpenCode{}
-	mi := &file_task_proto_msgTypes[315]
+	mi := &file_task_proto_msgTypes[316]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45626,7 +45771,7 @@ func (x *Harness_OpenCode) String() string {
 func (*Harness_OpenCode) ProtoMessage() {}
 
 func (x *Harness_OpenCode) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[315]
+	mi := &file_task_proto_msgTypes[316]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45657,7 +45802,7 @@ type Harness_Gemini struct {
 
 func (x *Harness_Gemini) Reset() {
 	*x = Harness_Gemini{}
-	mi := &file_task_proto_msgTypes[316]
+	mi := &file_task_proto_msgTypes[317]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45669,7 +45814,7 @@ func (x *Harness_Gemini) String() string {
 func (*Harness_Gemini) ProtoMessage() {}
 
 func (x *Harness_Gemini) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[316]
+	mi := &file_task_proto_msgTypes[317]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45700,7 +45845,7 @@ type Harness_Codex struct {
 
 func (x *Harness_Codex) Reset() {
 	*x = Harness_Codex{}
-	mi := &file_task_proto_msgTypes[317]
+	mi := &file_task_proto_msgTypes[318]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45712,7 +45857,7 @@ func (x *Harness_Codex) String() string {
 func (*Harness_Codex) ProtoMessage() {}
 
 func (x *Harness_Codex) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[317]
+	mi := &file_task_proto_msgTypes[318]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45743,7 +45888,7 @@ type Harness_Pi struct {
 
 func (x *Harness_Pi) Reset() {
 	*x = Harness_Pi{}
-	mi := &file_task_proto_msgTypes[318]
+	mi := &file_task_proto_msgTypes[319]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -45755,7 +45900,7 @@ func (x *Harness_Pi) String() string {
 func (*Harness_Pi) ProtoMessage() {}
 
 func (x *Harness_Pi) ProtoReflect() protoreflect.Message {
-	mi := &file_task_proto_msgTypes[318]
+	mi := &file_task_proto_msgTypes[319]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -45845,7 +45990,7 @@ const file_task_proto_rawDesc = "" +
 	"\x10CommentedDiffset\x12;\n" +
 	"\acurrent\x18\x01 \x01(\v2!.cognix.multi_agent.v1.CurrentRefR\acurrent\x122\n" +
 	"\x04base\x18\x02 \x01(\v2\x1e.cognix.multi_agent.v1.BaseRefR\x04baseB\x10\n" +
-	"\x0ecomment_target\"\xa3\xde\x01\n" +
+	"\x0ecomment_target\"\x99\xdf\x01\n" +
 	"\aMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\atask_id\x18\v \x01(\tR\x06taskId\x12\x1d\n" +
@@ -45915,16 +46060,17 @@ const file_task_proto_rawDesc = "" +
 	"\x06status\x18\x03 \x01(\v2*.cognix.multi_agent.v1.OrchestrationStatusR\x06status\x1a\xa4\x01\n" +
 	"\x17PassiveSuggestionResult\x12J\n" +
 	"\x06result\x18\x01 \x01(\v22.cognix.multi_agent.v1.PassiveSuggestionResultTypeR\x06result\x12=\n" +
-	"\acontext\x18\x02 \x01(\v2#.cognix.multi_agent.v1.InputContextR\acontext\x1a\xc5\x02\n" +
+	"\acontext\x18\x02 \x01(\v2#.cognix.multi_agent.v1.InputContextR\acontext\x1a\xbb\x03\n" +
 	"\x1aMessagesReceivedFromAgents\x12e\n" +
-	"\bmessages\x18\x01 \x03(\v2I.cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.ReceivedMessageR\bmessages\x1a\xbf\x01\n" +
+	"\bmessages\x18\x01 \x03(\v2I.cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.ReceivedMessageR\bmessages\x1a\xb5\x02\n" +
 	"\x0fReceivedMessage\x12\x1d\n" +
 	"\n" +
 	"message_id\x18\x01 \x01(\tR\tmessageId\x12&\n" +
 	"\x0fsender_agent_id\x18\x02 \x01(\tR\rsenderAgentId\x12\x1c\n" +
 	"\taddresses\x18\x03 \x03(\tR\taddresses\x12\x1e\n" +
 	"\asubject\x18\x04 \x01(\tB\x04\x80\xb5\x18\x01R\asubject\x12'\n" +
-	"\fmessage_body\x18\x05 \x01(\tB\x04\x80\xb5\x18\x01R\vmessageBody\x1aX\n" +
+	"\fmessage_body\x18\x05 \x01(\tB\x04\x80\xb5\x18\x01R\vmessageBody\x12t\n" +
+	"\x19github_commit_attribution\x18\x06 \x01(\v28.cognix.multi_agent.v1.RunAgents.GitHubCommitAttributionR\x17githubCommitAttribution\x1aX\n" +
 	"\x10EventsFromAgents\x12D\n" +
 	"\fagent_events\x18\x01 \x03(\v2!.cognix.multi_agent.v1.AgentEventR\vagentEvents\x1a\x9d\x05\n" +
 	"\tUserQuery\x12\x1a\n" +
@@ -47071,14 +47217,17 @@ const file_task_proto_rawDesc = "" +
 	"\n" +
 	"resolution\x18\x02 \x01(\x0e2).cognix.multi_agent.v1.IdentityResolutionR\n" +
 	"resolutionB\v\n" +
-	"\tprincipal\"5\n" +
+	"\tprincipal\"S\n" +
 	"\fExternalUser\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x15\n" +
-	"\x06is_bot\x18\x02 \x01(\bR\x05isBot\"\xaa\x03\n" +
+	"\x06is_bot\x18\x02 \x01(\bR\x05isBot\x12\x1c\n" +
+	"\x06handle\x18\x03 \x01(\tB\x04\x80\xb5\x18\x01R\x06handle\"\xfd\x03\n" +
 	"\x0fExternalMessage\x12\x18\n" +
 	"\x04body\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\x04body\x12;\n" +
 	"\x06sender\x18\x02 \x01(\v2#.cognix.multi_agent.v1.ExternalUserR\x06sender\x12D\n" +
-	"\x05slack\x18\x03 \x01(\v2,.cognix.multi_agent.v1.ExternalMessage.SlackH\x00R\x05slack\x1a\xed\x01\n" +
+	"\x05slack\x18\x03 \x01(\v2,.cognix.multi_agent.v1.ExternalMessage.SlackH\x00R\x05slack\x12G\n" +
+	"\x06github\x18\x04 \x01(\v2-.cognix.multi_agent.v1.ExternalMessage.GithubH\x00R\x06github\x1a\b\n" +
+	"\x06Github\x1a\xed\x01\n" +
 	"\x05Slack\x12\x1d\n" +
 	"\n" +
 	"channel_id\x18\x01 \x01(\tR\tchannelId\x12\x1b\n" +
@@ -47214,7 +47363,7 @@ const file_task_proto_rawDesc = "" +
 	"\x1fIDENTITY_RESOLUTION_EMAIL_MATCH\x10\x05BKZAgithub.com/nrelab/cognix-proto-apis/apis/multi_agent/v1/gen/go;v1\x92\x03\x05\xd2>\x02\x10\x03b\beditionsp\xe8\a"
 
 var file_task_proto_enumTypes = make([]protoimpl.EnumInfo, 12)
-var file_task_proto_msgTypes = make([]protoimpl.MessageInfo, 319)
+var file_task_proto_msgTypes = make([]protoimpl.MessageInfo, 320)
 var file_task_proto_goTypes = []any{
 	(LifecycleEventType)(0),              // 0: cognix.multi_agent.v1.LifecycleEventType
 	(ToolType)(0),                        // 1: cognix.multi_agent.v1.ToolType
@@ -47531,62 +47680,63 @@ var file_task_proto_goTypes = []any{
 	(*OrchestrationConfig_Remote)(nil),                                  // 312: cognix.multi_agent.v1.OrchestrationConfig.Remote
 	(*OrchestrationStatus_Approved)(nil),                                // 313: cognix.multi_agent.v1.OrchestrationStatus.Approved
 	(*OrchestrationStatus_Disapproved)(nil),                             // 314: cognix.multi_agent.v1.OrchestrationStatus.Disapproved
-	(*ExternalMessage_Slack)(nil),                                       // 315: cognix.multi_agent.v1.ExternalMessage.Slack
-	(*ExternalMessage_Slack_ThreadMessage)(nil),                         // 316: cognix.multi_agent.v1.ExternalMessage.Slack.ThreadMessage
-	(*UserQueryOrigin_CognixClient)(nil),                                // 317: cognix.multi_agent.v1.UserQueryOrigin.CognixClient
-	(*UserQueryOrigin_PublicApi)(nil),                                   // 318: cognix.multi_agent.v1.UserQueryOrigin.PublicApi
-	(*UserQueryOrigin_ExternalPlatform)(nil),                            // 319: cognix.multi_agent.v1.UserQueryOrigin.ExternalPlatform
-	(*UserQueryOrigin_ParentAgent)(nil),                                 // 320: cognix.multi_agent.v1.UserQueryOrigin.ParentAgent
-	(*UserQueryOrigin_Schedule)(nil),                                    // 321: cognix.multi_agent.v1.UserQueryOrigin.Schedule
-	(*UserQueryOrigin_Automation)(nil),                                  // 322: cognix.multi_agent.v1.UserQueryOrigin.Automation
-	(*UserQueryOrigin_AgentMessageWake)(nil),                            // 323: cognix.multi_agent.v1.UserQueryOrigin.AgentMessageWake
-	(*UserQueryOrigin_ServerSynthesized)(nil),                           // 324: cognix.multi_agent.v1.UserQueryOrigin.ServerSynthesized
-	(*Harness_Cognix)(nil),                                              // 325: cognix.multi_agent.v1.Harness.Cognix
-	(*Harness_ClaudeCode)(nil),                                          // 326: cognix.multi_agent.v1.Harness.ClaudeCode
-	(*Harness_OpenCode)(nil),                                            // 327: cognix.multi_agent.v1.Harness.OpenCode
-	(*Harness_Gemini)(nil),                                              // 328: cognix.multi_agent.v1.Harness.Gemini
-	(*Harness_Codex)(nil),                                               // 329: cognix.multi_agent.v1.Harness.Codex
-	(*Harness_Pi)(nil),                                                  // 330: cognix.multi_agent.v1.Harness.Pi
-	(*timestamppb.Timestamp)(nil),                                       // 331: google.protobuf.Timestamp
-	(*DiffSet)(nil),                                                     // 332: cognix.multi_agent.v1.DiffSet
-	(*DiffHunk)(nil),                                                    // 333: cognix.multi_agent.v1.DiffHunk
-	(*Citation)(nil),                                                    // 334: cognix.multi_agent.v1.Citation
-	(*LongRunningShellCommandSnapshot)(nil),                             // 335: cognix.multi_agent.v1.LongRunningShellCommandSnapshot
-	(*emptypb.Empty)(nil),                                               // 336: google.protobuf.Empty
-	(*FilePathReference)(nil),                                           // 337: cognix.multi_agent.v1.FilePathReference
-	(*SkillRef)(nil),                                                    // 338: cognix.multi_agent.v1.SkillRef
-	(*ExecutedShellCommand)(nil),                                        // 339: cognix.multi_agent.v1.ExecutedShellCommand
-	(*CurrentRef)(nil),                                                  // 340: cognix.multi_agent.v1.CurrentRef
-	(*BaseRef)(nil),                                                     // 341: cognix.multi_agent.v1.BaseRef
-	(*RequestTiming)(nil),                                               // 342: cognix.multi_agent.v1.RequestTiming
-	(*RequestCharges)(nil),                                              // 343: cognix.multi_agent.v1.RequestCharges
-	(*InputContext)(nil),                                                // 344: cognix.multi_agent.v1.InputContext
-	(*Attachment)(nil),                                                  // 345: cognix.multi_agent.v1.Attachment
-	(*durationpb.Duration)(nil),                                         // 346: google.protobuf.Duration
-	(*CreateTodoList)(nil),                                              // 347: cognix.multi_agent.v1.CreateTodoList
-	(*UpdatePendingTodos)(nil),                                          // 348: cognix.multi_agent.v1.UpdatePendingTodos
-	(*MarkTodosCompleted)(nil),                                          // 349: cognix.multi_agent.v1.MarkTodosCompleted
-	(*Skill)(nil),                                                       // 350: cognix.multi_agent.v1.Skill
-	(*AnyFileContent)(nil),                                              // 351: cognix.multi_agent.v1.AnyFileContent
-	(*structpb.Struct)(nil),                                             // 352: google.protobuf.Struct
-	(*FileContentLineRange)(nil),                                        // 353: cognix.multi_agent.v1.FileContentLineRange
-	(*FileContent)(nil),                                                 // 354: cognix.multi_agent.v1.FileContent
-	(*DocumentContent)(nil),                                             // 355: cognix.multi_agent.v1.DocumentContent
+	(*ExternalMessage_Github)(nil),                                      // 315: cognix.multi_agent.v1.ExternalMessage.Github
+	(*ExternalMessage_Slack)(nil),                                       // 316: cognix.multi_agent.v1.ExternalMessage.Slack
+	(*ExternalMessage_Slack_ThreadMessage)(nil),                         // 317: cognix.multi_agent.v1.ExternalMessage.Slack.ThreadMessage
+	(*UserQueryOrigin_CognixClient)(nil),                                // 318: cognix.multi_agent.v1.UserQueryOrigin.CognixClient
+	(*UserQueryOrigin_PublicApi)(nil),                                   // 319: cognix.multi_agent.v1.UserQueryOrigin.PublicApi
+	(*UserQueryOrigin_ExternalPlatform)(nil),                            // 320: cognix.multi_agent.v1.UserQueryOrigin.ExternalPlatform
+	(*UserQueryOrigin_ParentAgent)(nil),                                 // 321: cognix.multi_agent.v1.UserQueryOrigin.ParentAgent
+	(*UserQueryOrigin_Schedule)(nil),                                    // 322: cognix.multi_agent.v1.UserQueryOrigin.Schedule
+	(*UserQueryOrigin_Automation)(nil),                                  // 323: cognix.multi_agent.v1.UserQueryOrigin.Automation
+	(*UserQueryOrigin_AgentMessageWake)(nil),                            // 324: cognix.multi_agent.v1.UserQueryOrigin.AgentMessageWake
+	(*UserQueryOrigin_ServerSynthesized)(nil),                           // 325: cognix.multi_agent.v1.UserQueryOrigin.ServerSynthesized
+	(*Harness_Cognix)(nil),                                              // 326: cognix.multi_agent.v1.Harness.Cognix
+	(*Harness_ClaudeCode)(nil),                                          // 327: cognix.multi_agent.v1.Harness.ClaudeCode
+	(*Harness_OpenCode)(nil),                                            // 328: cognix.multi_agent.v1.Harness.OpenCode
+	(*Harness_Gemini)(nil),                                              // 329: cognix.multi_agent.v1.Harness.Gemini
+	(*Harness_Codex)(nil),                                               // 330: cognix.multi_agent.v1.Harness.Codex
+	(*Harness_Pi)(nil),                                                  // 331: cognix.multi_agent.v1.Harness.Pi
+	(*timestamppb.Timestamp)(nil),                                       // 332: google.protobuf.Timestamp
+	(*DiffSet)(nil),                                                     // 333: cognix.multi_agent.v1.DiffSet
+	(*DiffHunk)(nil),                                                    // 334: cognix.multi_agent.v1.DiffHunk
+	(*Citation)(nil),                                                    // 335: cognix.multi_agent.v1.Citation
+	(*LongRunningShellCommandSnapshot)(nil),                             // 336: cognix.multi_agent.v1.LongRunningShellCommandSnapshot
+	(*emptypb.Empty)(nil),                                               // 337: google.protobuf.Empty
+	(*FilePathReference)(nil),                                           // 338: cognix.multi_agent.v1.FilePathReference
+	(*SkillRef)(nil),                                                    // 339: cognix.multi_agent.v1.SkillRef
+	(*ExecutedShellCommand)(nil),                                        // 340: cognix.multi_agent.v1.ExecutedShellCommand
+	(*CurrentRef)(nil),                                                  // 341: cognix.multi_agent.v1.CurrentRef
+	(*BaseRef)(nil),                                                     // 342: cognix.multi_agent.v1.BaseRef
+	(*RequestTiming)(nil),                                               // 343: cognix.multi_agent.v1.RequestTiming
+	(*RequestCharges)(nil),                                              // 344: cognix.multi_agent.v1.RequestCharges
+	(*InputContext)(nil),                                                // 345: cognix.multi_agent.v1.InputContext
+	(*Attachment)(nil),                                                  // 346: cognix.multi_agent.v1.Attachment
+	(*durationpb.Duration)(nil),                                         // 347: google.protobuf.Duration
+	(*CreateTodoList)(nil),                                              // 348: cognix.multi_agent.v1.CreateTodoList
+	(*UpdatePendingTodos)(nil),                                          // 349: cognix.multi_agent.v1.UpdatePendingTodos
+	(*MarkTodosCompleted)(nil),                                          // 350: cognix.multi_agent.v1.MarkTodosCompleted
+	(*Skill)(nil),                                                       // 351: cognix.multi_agent.v1.Skill
+	(*AnyFileContent)(nil),                                              // 352: cognix.multi_agent.v1.AnyFileContent
+	(*structpb.Struct)(nil),                                             // 353: google.protobuf.Struct
+	(*FileContentLineRange)(nil),                                        // 354: cognix.multi_agent.v1.FileContentLineRange
+	(*FileContent)(nil),                                                 // 355: cognix.multi_agent.v1.FileContent
+	(*DocumentContent)(nil),                                             // 356: cognix.multi_agent.v1.DocumentContent
 }
 var file_task_proto_depIdxs = []int32{
 	81,  // 0: cognix.multi_agent.v1.Task.dependencies:type_name -> cognix.multi_agent.v1.Task.Dependencies
 	16,  // 1: cognix.multi_agent.v1.Task.messages:type_name -> cognix.multi_agent.v1.Message
-	331, // 2: cognix.multi_agent.v1.AgentEvent.occurred_at:type_name -> google.protobuf.Timestamp
+	332, // 2: cognix.multi_agent.v1.AgentEvent.occurred_at:type_name -> google.protobuf.Timestamp
 	82,  // 3: cognix.multi_agent.v1.AgentEvent.lifecycle_event:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent
 	15,  // 4: cognix.multi_agent.v1.ReviewComments.pending_comments:type_name -> cognix.multi_agent.v1.ReviewComment
 	15,  // 5: cognix.multi_agent.v1.ReviewComments.completed_comments:type_name -> cognix.multi_agent.v1.ReviewComment
-	332, // 6: cognix.multi_agent.v1.ReviewComments.diff_set:type_name -> cognix.multi_agent.v1.DiffSet
-	333, // 7: cognix.multi_agent.v1.ReviewComment.commented_line:type_name -> cognix.multi_agent.v1.DiffHunk
+	333, // 6: cognix.multi_agent.v1.ReviewComments.diff_set:type_name -> cognix.multi_agent.v1.DiffSet
+	334, // 7: cognix.multi_agent.v1.ReviewComment.commented_line:type_name -> cognix.multi_agent.v1.DiffHunk
 	87,  // 8: cognix.multi_agent.v1.ReviewComment.commented_file:type_name -> cognix.multi_agent.v1.ReviewComment.CommentedFile
 	88,  // 9: cognix.multi_agent.v1.ReviewComment.commented_diffset:type_name -> cognix.multi_agent.v1.ReviewComment.CommentedDiffset
-	331, // 10: cognix.multi_agent.v1.Message.timestamp:type_name -> google.protobuf.Timestamp
+	332, // 10: cognix.multi_agent.v1.Message.timestamp:type_name -> google.protobuf.Timestamp
 	102, // 11: cognix.multi_agent.v1.Message.fetched_memories:type_name -> cognix.multi_agent.v1.Message.FetchedMemory
-	334, // 12: cognix.multi_agent.v1.Message.citations:type_name -> cognix.multi_agent.v1.Citation
+	335, // 12: cognix.multi_agent.v1.Message.citations:type_name -> cognix.multi_agent.v1.Citation
 	94,  // 13: cognix.multi_agent.v1.Message.user_query:type_name -> cognix.multi_agent.v1.Message.UserQuery
 	104, // 14: cognix.multi_agent.v1.Message.agent_output:type_name -> cognix.multi_agent.v1.Message.AgentOutput
 	109, // 15: cognix.multi_agent.v1.Message.tool_call:type_name -> cognix.multi_agent.v1.Message.ToolCall
@@ -47609,7 +47759,7 @@ var file_task_proto_depIdxs = []int32{
 	91,  // 32: cognix.multi_agent.v1.Message.passive_suggestion_result:type_name -> cognix.multi_agent.v1.Message.PassiveSuggestionResult
 	89,  // 33: cognix.multi_agent.v1.Message.request_metadata:type_name -> cognix.multi_agent.v1.Message.RequestMetadata
 	90,  // 34: cognix.multi_agent.v1.Message.orchestration_config_snapshot:type_name -> cognix.multi_agent.v1.Message.OrchestrationConfigSnapshot
-	335, // 35: cognix.multi_agent.v1.RunShellCommandResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
+	336, // 35: cognix.multi_agent.v1.RunShellCommandResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
 	31,  // 36: cognix.multi_agent.v1.RunShellCommandResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
 	32,  // 37: cognix.multi_agent.v1.RunShellCommandResult.permission_denied:type_name -> cognix.multi_agent.v1.PermissionDenied
 	212, // 38: cognix.multi_agent.v1.RunShellCommandResult.terminal_busy:type_name -> cognix.multi_agent.v1.RunShellCommandResult.TerminalBusy
@@ -47620,7 +47770,7 @@ var file_task_proto_depIdxs = []int32{
 	218, // 43: cognix.multi_agent.v1.SearchCodebaseResult.error:type_name -> cognix.multi_agent.v1.SearchCodebaseResult.Error
 	219, // 44: cognix.multi_agent.v1.ApplyFileDiffsResult.success:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success
 	220, // 45: cognix.multi_agent.v1.ApplyFileDiffsResult.error:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Error
-	336, // 46: cognix.multi_agent.v1.SuggestPlanResult.accepted:type_name -> google.protobuf.Empty
+	337, // 46: cognix.multi_agent.v1.SuggestPlanResult.accepted:type_name -> google.protobuf.Empty
 	223, // 47: cognix.multi_agent.v1.SuggestPlanResult.user_edited_plan:type_name -> cognix.multi_agent.v1.SuggestPlanResult.UserEditedPlan
 	224, // 48: cognix.multi_agent.v1.GrepResult.success:type_name -> cognix.multi_agent.v1.GrepResult.Success
 	225, // 49: cognix.multi_agent.v1.GrepResult.error:type_name -> cognix.multi_agent.v1.GrepResult.Error
@@ -47632,28 +47782,28 @@ var file_task_proto_depIdxs = []int32{
 	234, // 55: cognix.multi_agent.v1.MCPResourceContent.binary:type_name -> cognix.multi_agent.v1.MCPResourceContent.Binary
 	235, // 56: cognix.multi_agent.v1.ReadMCPResourceResult.success:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult.Success
 	236, // 57: cognix.multi_agent.v1.ReadMCPResourceResult.error:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult.Error
-	335, // 58: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
+	336, // 58: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
 	31,  // 59: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
 	48,  // 60: cognix.multi_agent.v1.WriteToLongRunningShellCommandResult.error:type_name -> cognix.multi_agent.v1.ShellCommandError
-	335, // 61: cognix.multi_agent.v1.TransferShellCommandControlToUserResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
+	336, // 61: cognix.multi_agent.v1.TransferShellCommandControlToUserResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
 	31,  // 62: cognix.multi_agent.v1.TransferShellCommandControlToUserResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
 	48,  // 63: cognix.multi_agent.v1.TransferShellCommandControlToUserResult.error:type_name -> cognix.multi_agent.v1.ShellCommandError
 	237, // 64: cognix.multi_agent.v1.SuggestNewConversationResult.accepted:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult.Accepted
 	238, // 65: cognix.multi_agent.v1.SuggestNewConversationResult.rejected:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult.Rejected
-	331, // 66: cognix.multi_agent.v1.ShellCommandFinished.start_ts:type_name -> google.protobuf.Timestamp
-	331, // 67: cognix.multi_agent.v1.ShellCommandFinished.finish_ts:type_name -> google.protobuf.Timestamp
-	336, // 68: cognix.multi_agent.v1.PermissionDenied.denylisted_command:type_name -> google.protobuf.Empty
+	332, // 66: cognix.multi_agent.v1.ShellCommandFinished.start_ts:type_name -> google.protobuf.Timestamp
+	332, // 67: cognix.multi_agent.v1.ShellCommandFinished.finish_ts:type_name -> google.protobuf.Timestamp
+	337, // 68: cognix.multi_agent.v1.PermissionDenied.denylisted_command:type_name -> google.protobuf.Empty
 	239, // 69: cognix.multi_agent.v1.CallMCPToolResult.success:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success
 	240, // 70: cognix.multi_agent.v1.CallMCPToolResult.error:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Error
-	336, // 71: cognix.multi_agent.v1.SuggestPromptResult.accepted:type_name -> google.protobuf.Empty
-	336, // 72: cognix.multi_agent.v1.SuggestPromptResult.rejected:type_name -> google.protobuf.Empty
+	337, // 71: cognix.multi_agent.v1.SuggestPromptResult.accepted:type_name -> google.protobuf.Empty
+	337, // 72: cognix.multi_agent.v1.SuggestPromptResult.rejected:type_name -> google.protobuf.Empty
 	244, // 73: cognix.multi_agent.v1.ReadDocumentsResult.success:type_name -> cognix.multi_agent.v1.ReadDocumentsResult.Success
 	245, // 74: cognix.multi_agent.v1.ReadDocumentsResult.error:type_name -> cognix.multi_agent.v1.ReadDocumentsResult.Error
 	246, // 75: cognix.multi_agent.v1.EditDocumentsResult.success:type_name -> cognix.multi_agent.v1.EditDocumentsResult.Success
 	247, // 76: cognix.multi_agent.v1.EditDocumentsResult.error:type_name -> cognix.multi_agent.v1.EditDocumentsResult.Error
 	248, // 77: cognix.multi_agent.v1.CreateDocumentsResult.success:type_name -> cognix.multi_agent.v1.CreateDocumentsResult.Success
 	249, // 78: cognix.multi_agent.v1.CreateDocumentsResult.error:type_name -> cognix.multi_agent.v1.CreateDocumentsResult.Error
-	335, // 79: cognix.multi_agent.v1.ReadShellCommandOutputResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
+	336, // 79: cognix.multi_agent.v1.ReadShellCommandOutputResult.long_running_command_snapshot:type_name -> cognix.multi_agent.v1.LongRunningShellCommandSnapshot
 	31,  // 80: cognix.multi_agent.v1.ReadShellCommandOutputResult.command_finished:type_name -> cognix.multi_agent.v1.ShellCommandFinished
 	48,  // 81: cognix.multi_agent.v1.ReadShellCommandOutputResult.error:type_name -> cognix.multi_agent.v1.ShellCommandError
 	250, // 82: cognix.multi_agent.v1.InsertReviewCommentsResult.success:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult.Success
@@ -47667,9 +47817,9 @@ var file_task_proto_depIdxs = []int32{
 	259, // 90: cognix.multi_agent.v1.RequestComputerUseResult.error:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Error
 	260, // 91: cognix.multi_agent.v1.FetchConversationResult.success:type_name -> cognix.multi_agent.v1.FetchConversationResult.Success
 	261, // 92: cognix.multi_agent.v1.FetchConversationResult.error:type_name -> cognix.multi_agent.v1.FetchConversationResult.Error
-	336, // 93: cognix.multi_agent.v1.ShellCommandError.command_not_found:type_name -> google.protobuf.Empty
-	336, // 94: cognix.multi_agent.v1.UserQueryMode.plan:type_name -> google.protobuf.Empty
-	336, // 95: cognix.multi_agent.v1.UserQueryMode.orchestrate:type_name -> google.protobuf.Empty
+	337, // 93: cognix.multi_agent.v1.ShellCommandError.command_not_found:type_name -> google.protobuf.Empty
+	337, // 94: cognix.multi_agent.v1.UserQueryMode.plan:type_name -> google.protobuf.Empty
+	337, // 95: cognix.multi_agent.v1.UserQueryMode.orchestrate:type_name -> google.protobuf.Empty
 	262, // 96: cognix.multi_agent.v1.StartAgent.lifecycle_subscription:type_name -> cognix.multi_agent.v1.StartAgent.LifecycleSubscription
 	263, // 97: cognix.multi_agent.v1.StartAgent.execution_mode:type_name -> cognix.multi_agent.v1.StartAgent.ExecutionMode
 	265, // 98: cognix.multi_agent.v1.StartAgentResult.success:type_name -> cognix.multi_agent.v1.StartAgentResult.Success
@@ -47684,17 +47834,17 @@ var file_task_proto_depIdxs = []int32{
 	278, // 107: cognix.multi_agent.v1.AskUserQuestion.questions:type_name -> cognix.multi_agent.v1.AskUserQuestion.Question
 	279, // 108: cognix.multi_agent.v1.AskUserQuestionResult.success:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.Success
 	280, // 109: cognix.multi_agent.v1.AskUserQuestionResult.error:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.Error
-	337, // 110: cognix.multi_agent.v1.UploadFileArtifact.file:type_name -> cognix.multi_agent.v1.FilePathReference
+	338, // 110: cognix.multi_agent.v1.UploadFileArtifact.file:type_name -> cognix.multi_agent.v1.FilePathReference
 	283, // 111: cognix.multi_agent.v1.UploadFileArtifactResult.success:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult.Success
 	284, // 112: cognix.multi_agent.v1.UploadFileArtifactResult.error:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult.Error
 	286, // 113: cognix.multi_agent.v1.RunAgents.github_commit_attribution:type_name -> cognix.multi_agent.v1.RunAgents.GitHubCommitAttribution
 	285, // 114: cognix.multi_agent.v1.RunAgents.metadata:type_name -> cognix.multi_agent.v1.RunAgents.MetadataEntry
-	338, // 115: cognix.multi_agent.v1.RunAgents.skills:type_name -> cognix.multi_agent.v1.SkillRef
+	339, // 115: cognix.multi_agent.v1.RunAgents.skills:type_name -> cognix.multi_agent.v1.SkillRef
 	80,  // 116: cognix.multi_agent.v1.RunAgents.harness:type_name -> cognix.multi_agent.v1.Harness
 	287, // 117: cognix.multi_agent.v1.RunAgents.agent_run_configs:type_name -> cognix.multi_agent.v1.RunAgents.AgentRunConfig
-	336, // 118: cognix.multi_agent.v1.RunAgents.local:type_name -> google.protobuf.Empty
+	337, // 118: cognix.multi_agent.v1.RunAgents.local:type_name -> google.protobuf.Empty
 	288, // 119: cognix.multi_agent.v1.RunAgents.remote:type_name -> cognix.multi_agent.v1.RunAgents.Remote
-	339, // 120: cognix.multi_agent.v1.PassiveSuggestionResultType.executed_shell_command:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
+	340, // 120: cognix.multi_agent.v1.PassiveSuggestionResultType.executed_shell_command:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
 	290, // 121: cognix.multi_agent.v1.PassiveSuggestionResultType.agent_response_completed:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.AgentResponseCompleted
 	291, // 122: cognix.multi_agent.v1.PassiveSuggestionResultType.prompt:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.Prompt
 	292, // 123: cognix.multi_agent.v1.PassiveSuggestionResultType.code_diff:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff
@@ -47720,310 +47870,312 @@ var file_task_proto_depIdxs = []int32{
 	75,  // 143: cognix.multi_agent.v1.QueryAuthor.user:type_name -> cognix.multi_agent.v1.CognixUser
 	5,   // 144: cognix.multi_agent.v1.QueryAuthor.resolution:type_name -> cognix.multi_agent.v1.IdentityResolution
 	77,  // 145: cognix.multi_agent.v1.ExternalMessage.sender:type_name -> cognix.multi_agent.v1.ExternalUser
-	315, // 146: cognix.multi_agent.v1.ExternalMessage.slack:type_name -> cognix.multi_agent.v1.ExternalMessage.Slack
-	317, // 147: cognix.multi_agent.v1.UserQueryOrigin.cognix_client:type_name -> cognix.multi_agent.v1.UserQueryOrigin.CognixClient
-	318, // 148: cognix.multi_agent.v1.UserQueryOrigin.public_api:type_name -> cognix.multi_agent.v1.UserQueryOrigin.PublicApi
-	319, // 149: cognix.multi_agent.v1.UserQueryOrigin.external_platform:type_name -> cognix.multi_agent.v1.UserQueryOrigin.ExternalPlatform
-	320, // 150: cognix.multi_agent.v1.UserQueryOrigin.parent_agent:type_name -> cognix.multi_agent.v1.UserQueryOrigin.ParentAgent
-	321, // 151: cognix.multi_agent.v1.UserQueryOrigin.schedule:type_name -> cognix.multi_agent.v1.UserQueryOrigin.Schedule
-	322, // 152: cognix.multi_agent.v1.UserQueryOrigin.automation:type_name -> cognix.multi_agent.v1.UserQueryOrigin.Automation
-	323, // 153: cognix.multi_agent.v1.UserQueryOrigin.agent_message_wake:type_name -> cognix.multi_agent.v1.UserQueryOrigin.AgentMessageWake
-	324, // 154: cognix.multi_agent.v1.UserQueryOrigin.server_synthesized:type_name -> cognix.multi_agent.v1.UserQueryOrigin.ServerSynthesized
-	325, // 155: cognix.multi_agent.v1.Harness.cognix:type_name -> cognix.multi_agent.v1.Harness.Cognix
-	326, // 156: cognix.multi_agent.v1.Harness.claude_code:type_name -> cognix.multi_agent.v1.Harness.ClaudeCode
-	327, // 157: cognix.multi_agent.v1.Harness.open_code:type_name -> cognix.multi_agent.v1.Harness.OpenCode
-	328, // 158: cognix.multi_agent.v1.Harness.gemini:type_name -> cognix.multi_agent.v1.Harness.Gemini
-	329, // 159: cognix.multi_agent.v1.Harness.codex:type_name -> cognix.multi_agent.v1.Harness.Codex
-	330, // 160: cognix.multi_agent.v1.Harness.pi:type_name -> cognix.multi_agent.v1.Harness.Pi
-	84,  // 161: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.errored:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Errored
-	336, // 162: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.started:type_name -> google.protobuf.Empty
-	336, // 163: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.idle:type_name -> google.protobuf.Empty
-	336, // 164: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.restarted:type_name -> google.protobuf.Empty
-	83,  // 165: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.cancelled:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Cancelled
-	85,  // 166: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.blocked:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Blocked
-	336, // 167: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.in_progress:type_name -> google.protobuf.Empty
-	336, // 168: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.succeeded:type_name -> google.protobuf.Empty
-	86,  // 169: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.failed:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Failed
-	336, // 170: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.waiting:type_name -> google.protobuf.Empty
-	340, // 171: cognix.multi_agent.v1.ReviewComment.CommentedFile.current:type_name -> cognix.multi_agent.v1.CurrentRef
-	341, // 172: cognix.multi_agent.v1.ReviewComment.CommentedFile.base:type_name -> cognix.multi_agent.v1.BaseRef
-	340, // 173: cognix.multi_agent.v1.ReviewComment.CommentedDiffset.current:type_name -> cognix.multi_agent.v1.CurrentRef
-	341, // 174: cognix.multi_agent.v1.ReviewComment.CommentedDiffset.base:type_name -> cognix.multi_agent.v1.BaseRef
-	342, // 175: cognix.multi_agent.v1.Message.RequestMetadata.timing:type_name -> cognix.multi_agent.v1.RequestTiming
-	343, // 176: cognix.multi_agent.v1.Message.RequestMetadata.charges:type_name -> cognix.multi_agent.v1.RequestCharges
-	6,   // 177: cognix.multi_agent.v1.Message.RequestMetadata.outcome:type_name -> cognix.multi_agent.v1.Message.RequestMetadata.Outcome
-	120, // 178: cognix.multi_agent.v1.Message.RequestMetadata.tool_call_summary:type_name -> cognix.multi_agent.v1.Message.RequestMetadata.ToolCallSummary
-	121, // 179: cognix.multi_agent.v1.Message.RequestMetadata.context_window:type_name -> cognix.multi_agent.v1.Message.RequestMetadata.ContextWindow
-	70,  // 180: cognix.multi_agent.v1.Message.OrchestrationConfigSnapshot.config:type_name -> cognix.multi_agent.v1.OrchestrationConfig
-	71,  // 181: cognix.multi_agent.v1.Message.OrchestrationConfigSnapshot.status:type_name -> cognix.multi_agent.v1.OrchestrationStatus
-	62,  // 182: cognix.multi_agent.v1.Message.PassiveSuggestionResult.result:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType
-	344, // 183: cognix.multi_agent.v1.Message.PassiveSuggestionResult.context:type_name -> cognix.multi_agent.v1.InputContext
-	122, // 184: cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.messages:type_name -> cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.ReceivedMessage
-	13,  // 185: cognix.multi_agent.v1.Message.EventsFromAgents.agent_events:type_name -> cognix.multi_agent.v1.AgentEvent
-	344, // 186: cognix.multi_agent.v1.Message.UserQuery.context:type_name -> cognix.multi_agent.v1.InputContext
-	123, // 187: cognix.multi_agent.v1.Message.UserQuery.referenced_attachments:type_name -> cognix.multi_agent.v1.Message.UserQuery.ReferencedAttachmentsEntry
-	49,  // 188: cognix.multi_agent.v1.Message.UserQuery.mode:type_name -> cognix.multi_agent.v1.UserQueryMode
-	2,   // 189: cognix.multi_agent.v1.Message.UserQuery.intended_agent:type_name -> cognix.multi_agent.v1.AgentType
-	79,  // 190: cognix.multi_agent.v1.Message.UserQuery.origin:type_name -> cognix.multi_agent.v1.UserQueryOrigin
-	76,  // 191: cognix.multi_agent.v1.Message.UserQuery.author:type_name -> cognix.multi_agent.v1.QueryAuthor
-	78,  // 192: cognix.multi_agent.v1.Message.UserQuery.source_message:type_name -> cognix.multi_agent.v1.ExternalMessage
-	96,  // 193: cognix.multi_agent.v1.Message.SystemQuery.auto_code_diff:type_name -> cognix.multi_agent.v1.Message.AutoCodeDiff
-	97,  // 194: cognix.multi_agent.v1.Message.SystemQuery.resume_conversation:type_name -> cognix.multi_agent.v1.Message.ResumeConversation
-	98,  // 195: cognix.multi_agent.v1.Message.SystemQuery.generate_passive_suggestions:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions
-	99,  // 196: cognix.multi_agent.v1.Message.SystemQuery.create_new_project:type_name -> cognix.multi_agent.v1.Message.CreateNewProject
-	100, // 197: cognix.multi_agent.v1.Message.SystemQuery.clone_repository:type_name -> cognix.multi_agent.v1.Message.CloneRepository
-	103, // 198: cognix.multi_agent.v1.Message.SystemQuery.summarize_conversation:type_name -> cognix.multi_agent.v1.Message.SummarizeConversation
-	108, // 199: cognix.multi_agent.v1.Message.SystemQuery.fetch_review_comments:type_name -> cognix.multi_agent.v1.Message.FetchReviewComments
-	101, // 200: cognix.multi_agent.v1.Message.SystemQuery.handoff_rehydration:type_name -> cognix.multi_agent.v1.Message.HandoffRehydration
-	344, // 201: cognix.multi_agent.v1.Message.SystemQuery.context:type_name -> cognix.multi_agent.v1.InputContext
-	345, // 202: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.attachments:type_name -> cognix.multi_agent.v1.Attachment
-	336, // 203: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.files_changed:type_name -> google.protobuf.Empty
-	336, // 204: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.command_run:type_name -> google.protobuf.Empty
-	124, // 205: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.shell_command_completed:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted
-	125, // 206: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.agent_response_completed:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.AgentResponseCompleted
-	126, // 207: cognix.multi_agent.v1.Message.FetchedMemory.conversation:type_name -> cognix.multi_agent.v1.Message.FetchedMemory.Conversation
-	346, // 208: cognix.multi_agent.v1.Message.AgentReasoning.finished_duration:type_name -> google.protobuf.Duration
-	346, // 209: cognix.multi_agent.v1.Message.Summarization.finished_duration:type_name -> google.protobuf.Duration
-	127, // 210: cognix.multi_agent.v1.Message.Summarization.conversation_summary:type_name -> cognix.multi_agent.v1.Message.Summarization.ConversationSummary
-	128, // 211: cognix.multi_agent.v1.Message.Summarization.tool_call_result_summary:type_name -> cognix.multi_agent.v1.Message.Summarization.ToolCallResultSummary
-	14,  // 212: cognix.multi_agent.v1.Message.CodeReview.comments:type_name -> cognix.multi_agent.v1.ReviewComments
-	136, // 213: cognix.multi_agent.v1.Message.ToolCall.run_shell_command:type_name -> cognix.multi_agent.v1.Message.ToolCall.RunShellCommand
-	141, // 214: cognix.multi_agent.v1.Message.ToolCall.search_codebase:type_name -> cognix.multi_agent.v1.Message.ToolCall.SearchCodebase
-	135, // 215: cognix.multi_agent.v1.Message.ToolCall.server:type_name -> cognix.multi_agent.v1.Message.ToolCall.Server
-	140, // 216: cognix.multi_agent.v1.Message.ToolCall.read_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadFiles
-	142, // 217: cognix.multi_agent.v1.Message.ToolCall.apply_file_diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs
-	143, // 218: cognix.multi_agent.v1.Message.ToolCall.suggest_plan:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPlan
-	144, // 219: cognix.multi_agent.v1.Message.ToolCall.suggest_create_plan:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestCreatePlan
-	145, // 220: cognix.multi_agent.v1.Message.ToolCall.grep:type_name -> cognix.multi_agent.v1.Message.ToolCall.Grep
-	146, // 221: cognix.multi_agent.v1.Message.ToolCall.file_glob:type_name -> cognix.multi_agent.v1.Message.ToolCall.FileGlob
-	148, // 222: cognix.multi_agent.v1.Message.ToolCall.read_mcp_resource:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadMCPResource
-	149, // 223: cognix.multi_agent.v1.Message.ToolCall.call_mcp_tool:type_name -> cognix.multi_agent.v1.Message.ToolCall.CallMCPTool
-	137, // 224: cognix.multi_agent.v1.Message.ToolCall.write_to_long_running_shell_command:type_name -> cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand
-	139, // 225: cognix.multi_agent.v1.Message.ToolCall.suggest_new_conversation:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestNewConversation
-	147, // 226: cognix.multi_agent.v1.Message.ToolCall.file_glob_v2:type_name -> cognix.multi_agent.v1.Message.ToolCall.FileGlobV2
-	150, // 227: cognix.multi_agent.v1.Message.ToolCall.suggest_prompt:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt
-	151, // 228: cognix.multi_agent.v1.Message.ToolCall.open_code_review:type_name -> cognix.multi_agent.v1.Message.ToolCall.OpenCodeReview
-	152, // 229: cognix.multi_agent.v1.Message.ToolCall.init_project:type_name -> cognix.multi_agent.v1.Message.ToolCall.InitProject
-	153, // 230: cognix.multi_agent.v1.Message.ToolCall.subagent:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent
-	154, // 231: cognix.multi_agent.v1.Message.ToolCall.read_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadDocuments
-	155, // 232: cognix.multi_agent.v1.Message.ToolCall.edit_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.EditDocuments
-	156, // 233: cognix.multi_agent.v1.Message.ToolCall.create_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.CreateDocuments
-	157, // 234: cognix.multi_agent.v1.Message.ToolCall.read_shell_command_output:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput
-	160, // 235: cognix.multi_agent.v1.Message.ToolCall.use_computer:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer
-	158, // 236: cognix.multi_agent.v1.Message.ToolCall.insert_review_comments:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments
-	159, // 237: cognix.multi_agent.v1.Message.ToolCall.read_skill:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadSkill
-	161, // 238: cognix.multi_agent.v1.Message.ToolCall.request_computer_use:type_name -> cognix.multi_agent.v1.Message.ToolCall.RequestComputerUse
-	134, // 239: cognix.multi_agent.v1.Message.ToolCall.fetch_conversation:type_name -> cognix.multi_agent.v1.Message.ToolCall.FetchConversation
-	54,  // 240: cognix.multi_agent.v1.Message.ToolCall.send_message_to_agent:type_name -> cognix.multi_agent.v1.SendMessageToAgent
-	138, // 241: cognix.multi_agent.v1.Message.ToolCall.transfer_shell_command_control_to_user:type_name -> cognix.multi_agent.v1.Message.ToolCall.TransferShellCommandControlToUser
-	56,  // 242: cognix.multi_agent.v1.Message.ToolCall.ask_user_question:type_name -> cognix.multi_agent.v1.AskUserQuestion
-	58,  // 243: cognix.multi_agent.v1.Message.ToolCall.upload_file_artifact:type_name -> cognix.multi_agent.v1.UploadFileArtifact
-	60,  // 244: cognix.multi_agent.v1.Message.ToolCall.run_agents:type_name -> cognix.multi_agent.v1.RunAgents
-	130, // 245: cognix.multi_agent.v1.Message.ToolCall.start_recording:type_name -> cognix.multi_agent.v1.Message.ToolCall.StartRecording
-	131, // 246: cognix.multi_agent.v1.Message.ToolCall.stop_recording:type_name -> cognix.multi_agent.v1.Message.ToolCall.StopRecording
-	132, // 247: cognix.multi_agent.v1.Message.ToolCall.narrate:type_name -> cognix.multi_agent.v1.Message.ToolCall.Narrate
-	133, // 248: cognix.multi_agent.v1.Message.ToolCall.wait_for_events:type_name -> cognix.multi_agent.v1.Message.ToolCall.WaitForEvents
-	344, // 249: cognix.multi_agent.v1.Message.ToolCallResult.context:type_name -> cognix.multi_agent.v1.InputContext
-	17,  // 250: cognix.multi_agent.v1.Message.ToolCallResult.run_shell_command:type_name -> cognix.multi_agent.v1.RunShellCommandResult
-	19,  // 251: cognix.multi_agent.v1.Message.ToolCallResult.search_codebase:type_name -> cognix.multi_agent.v1.SearchCodebaseResult
-	194, // 252: cognix.multi_agent.v1.Message.ToolCallResult.server:type_name -> cognix.multi_agent.v1.Message.ToolCallResult.ServerResult
-	18,  // 253: cognix.multi_agent.v1.Message.ToolCallResult.read_files:type_name -> cognix.multi_agent.v1.ReadFilesResult
-	20,  // 254: cognix.multi_agent.v1.Message.ToolCallResult.apply_file_diffs:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult
-	22,  // 255: cognix.multi_agent.v1.Message.ToolCallResult.suggest_plan:type_name -> cognix.multi_agent.v1.SuggestPlanResult
-	21,  // 256: cognix.multi_agent.v1.Message.ToolCallResult.suggest_create_plan:type_name -> cognix.multi_agent.v1.SuggestCreatePlanResult
-	23,  // 257: cognix.multi_agent.v1.Message.ToolCallResult.grep:type_name -> cognix.multi_agent.v1.GrepResult
-	24,  // 258: cognix.multi_agent.v1.Message.ToolCallResult.file_glob:type_name -> cognix.multi_agent.v1.FileGlobResult
-	336, // 259: cognix.multi_agent.v1.Message.ToolCallResult.cancel:type_name -> google.protobuf.Empty
-	27,  // 260: cognix.multi_agent.v1.Message.ToolCallResult.read_mcp_resource:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult
-	33,  // 261: cognix.multi_agent.v1.Message.ToolCallResult.call_mcp_tool:type_name -> cognix.multi_agent.v1.CallMCPToolResult
-	28,  // 262: cognix.multi_agent.v1.Message.ToolCallResult.write_to_long_running_shell_command:type_name -> cognix.multi_agent.v1.WriteToLongRunningShellCommandResult
-	30,  // 263: cognix.multi_agent.v1.Message.ToolCallResult.suggest_new_conversation:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult
-	25,  // 264: cognix.multi_agent.v1.Message.ToolCallResult.file_glob_v2:type_name -> cognix.multi_agent.v1.FileGlobV2Result
-	34,  // 265: cognix.multi_agent.v1.Message.ToolCallResult.suggest_prompt:type_name -> cognix.multi_agent.v1.SuggestPromptResult
-	35,  // 266: cognix.multi_agent.v1.Message.ToolCallResult.open_code_review:type_name -> cognix.multi_agent.v1.OpenCodeReviewResult
-	36,  // 267: cognix.multi_agent.v1.Message.ToolCallResult.init_project:type_name -> cognix.multi_agent.v1.InitProjectResult
-	195, // 268: cognix.multi_agent.v1.Message.ToolCallResult.subagent:type_name -> cognix.multi_agent.v1.Message.ToolCallResult.SubagentResult
-	37,  // 269: cognix.multi_agent.v1.Message.ToolCallResult.read_documents:type_name -> cognix.multi_agent.v1.ReadDocumentsResult
-	38,  // 270: cognix.multi_agent.v1.Message.ToolCallResult.edit_documents:type_name -> cognix.multi_agent.v1.EditDocumentsResult
-	39,  // 271: cognix.multi_agent.v1.Message.ToolCallResult.create_documents:type_name -> cognix.multi_agent.v1.CreateDocumentsResult
-	40,  // 272: cognix.multi_agent.v1.Message.ToolCallResult.read_shell_command_output:type_name -> cognix.multi_agent.v1.ReadShellCommandOutputResult
-	43,  // 273: cognix.multi_agent.v1.Message.ToolCallResult.use_computer:type_name -> cognix.multi_agent.v1.UseComputerResult
-	41,  // 274: cognix.multi_agent.v1.Message.ToolCallResult.insert_review_comments:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult
-	44,  // 275: cognix.multi_agent.v1.Message.ToolCallResult.read_skill:type_name -> cognix.multi_agent.v1.ReadSkillResult
-	46,  // 276: cognix.multi_agent.v1.Message.ToolCallResult.request_computer_use_result:type_name -> cognix.multi_agent.v1.RequestComputerUseResult
-	47,  // 277: cognix.multi_agent.v1.Message.ToolCallResult.fetch_conversation:type_name -> cognix.multi_agent.v1.FetchConversationResult
-	55,  // 278: cognix.multi_agent.v1.Message.ToolCallResult.send_message_to_agent:type_name -> cognix.multi_agent.v1.SendMessageToAgentResult
-	29,  // 279: cognix.multi_agent.v1.Message.ToolCallResult.transfer_shell_command_control_to_user:type_name -> cognix.multi_agent.v1.TransferShellCommandControlToUserResult
-	57,  // 280: cognix.multi_agent.v1.Message.ToolCallResult.ask_user_question:type_name -> cognix.multi_agent.v1.AskUserQuestionResult
-	59,  // 281: cognix.multi_agent.v1.Message.ToolCallResult.upload_file_artifact:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult
-	69,  // 282: cognix.multi_agent.v1.Message.ToolCallResult.run_agents_result:type_name -> cognix.multi_agent.v1.RunAgentsResult
-	66,  // 283: cognix.multi_agent.v1.Message.ToolCallResult.start_recording:type_name -> cognix.multi_agent.v1.StartRecordingResult
-	68,  // 284: cognix.multi_agent.v1.Message.ToolCallResult.stop_recording:type_name -> cognix.multi_agent.v1.StopRecordingResult
-	67,  // 285: cognix.multi_agent.v1.Message.ToolCallResult.narrate:type_name -> cognix.multi_agent.v1.NarrateResult
-	61,  // 286: cognix.multi_agent.v1.Message.ToolCallResult.wait_for_events:type_name -> cognix.multi_agent.v1.WaitForEventsResult
-	73,  // 287: cognix.multi_agent.v1.Message.ToolCallResult.denied_by_hook:type_name -> cognix.multi_agent.v1.DeniedByHook
-	347, // 288: cognix.multi_agent.v1.Message.UpdateTodos.create_todo_list:type_name -> cognix.multi_agent.v1.CreateTodoList
-	348, // 289: cognix.multi_agent.v1.Message.UpdateTodos.update_pending_todos:type_name -> cognix.multi_agent.v1.UpdatePendingTodos
-	349, // 290: cognix.multi_agent.v1.Message.UpdateTodos.mark_todos_completed:type_name -> cognix.multi_agent.v1.MarkTodosCompleted
-	196, // 291: cognix.multi_agent.v1.Message.UpdateReviewComments.address_review_comments:type_name -> cognix.multi_agent.v1.Message.UpdateReviewComments.AddressReviewComments
-	197, // 292: cognix.multi_agent.v1.Message.WebSearch.status:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status
-	201, // 293: cognix.multi_agent.v1.Message.WebFetch.status:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status
-	210, // 294: cognix.multi_agent.v1.Message.ArtifactEvent.created:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated
-	211, // 295: cognix.multi_agent.v1.Message.ArtifactEvent.fork_artifacts:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ForkArtifacts
-	350, // 296: cognix.multi_agent.v1.Message.InvokeSkill.skill:type_name -> cognix.multi_agent.v1.Skill
-	94,  // 297: cognix.multi_agent.v1.Message.InvokeSkill.user_query:type_name -> cognix.multi_agent.v1.Message.UserQuery
-	331, // 298: cognix.multi_agent.v1.Message.ModelUsed.prompt_cache_expires_at:type_name -> google.protobuf.Timestamp
-	345, // 299: cognix.multi_agent.v1.Message.UserQuery.ReferencedAttachmentsEntry.value:type_name -> cognix.multi_agent.v1.Attachment
-	339, // 300: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted.executed_shell_command:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
-	351, // 301: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted.relevant_files:type_name -> cognix.multi_agent.v1.AnyFileContent
-	163, // 302: cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.window:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.Window
-	336, // 303: cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.screen:type_name -> google.protobuf.Empty
-	129, // 304: cognix.multi_agent.v1.Message.ToolCall.StartRecording.target:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget
-	164, // 305: cognix.multi_agent.v1.Message.ToolCall.StartRecording.limits:type_name -> cognix.multi_agent.v1.Message.ToolCall.StartRecording.Limits
-	334, // 306: cognix.multi_agent.v1.Message.ToolCall.RunShellCommand.citations:type_name -> cognix.multi_agent.v1.Citation
-	3,   // 307: cognix.multi_agent.v1.Message.ToolCall.RunShellCommand.risk_category:type_name -> cognix.multi_agent.v1.RiskCategory
-	165, // 308: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.mode:type_name -> cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode
-	166, // 309: cognix.multi_agent.v1.Message.ToolCall.ReadFiles.files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadFiles.File
-	167, // 310: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.FileDiff
-	169, // 311: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.new_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.NewFile
-	170, // 312: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.deleted_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.DeleteFile
-	168, // 313: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.v4a_updates:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate
-	12,  // 314: cognix.multi_agent.v1.Message.ToolCall.SuggestPlan.proposed_tasks:type_name -> cognix.multi_agent.v1.Task
-	352, // 315: cognix.multi_agent.v1.Message.ToolCall.CallMCPTool.args:type_name -> google.protobuf.Struct
-	74,  // 316: cognix.multi_agent.v1.Message.ToolCall.CallMCPTool.server_identity:type_name -> cognix.multi_agent.v1.McpServerIdentity
-	173, // 317: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.inline_query_banner:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.InlineQueryBanner
-	174, // 318: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.prompt_chip:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.PromptChip
-	175, // 319: cognix.multi_agent.v1.Message.ToolCall.Subagent.cli:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent.CLISubagent
-	336, // 320: cognix.multi_agent.v1.Message.ToolCall.Subagent.research:type_name -> google.protobuf.Empty
-	336, // 321: cognix.multi_agent.v1.Message.ToolCall.Subagent.advice:type_name -> google.protobuf.Empty
-	336, // 322: cognix.multi_agent.v1.Message.ToolCall.Subagent.computer_use:type_name -> google.protobuf.Empty
-	336, // 323: cognix.multi_agent.v1.Message.ToolCall.Subagent.summarization:type_name -> google.protobuf.Empty
-	176, // 324: cognix.multi_agent.v1.Message.ToolCall.Subagent.conversation_search:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent.ConversationSearchMetadata
-	336, // 325: cognix.multi_agent.v1.Message.ToolCall.Subagent.cognix_documentation_search:type_name -> google.protobuf.Empty
-	177, // 326: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.Document
-	178, // 327: cognix.multi_agent.v1.Message.ToolCall.EditDocuments.diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.EditDocuments.DocumentDiff
-	179, // 328: cognix.multi_agent.v1.Message.ToolCall.CreateDocuments.new_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.CreateDocuments.NewDocument
-	346, // 329: cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput.duration:type_name -> google.protobuf.Duration
-	336, // 330: cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput.on_completion:type_name -> google.protobuf.Empty
-	180, // 331: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.comments:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.Comment
-	183, // 332: cognix.multi_agent.v1.Message.ToolCall.UseComputer.actions:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action
-	162, // 333: cognix.multi_agent.v1.Message.ToolCall.UseComputer.post_actions_screenshot_params:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams
-	162, // 334: cognix.multi_agent.v1.Message.ToolCall.RequestComputerUse.screenshot_params:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams
-	193, // 335: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.region:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region
-	129, // 336: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.target:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget
-	346, // 337: cognix.multi_agent.v1.Message.ToolCall.StartRecording.Limits.max_duration:type_name -> google.protobuf.Duration
-	336, // 338: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.raw:type_name -> google.protobuf.Empty
-	336, // 339: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.line:type_name -> google.protobuf.Empty
-	336, // 340: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.block:type_name -> google.protobuf.Empty
-	353, // 341: cognix.multi_agent.v1.Message.ToolCall.ReadFiles.File.line_ranges:type_name -> cognix.multi_agent.v1.FileContentLineRange
-	171, // 342: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.hunks:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk
-	172, // 343: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk.line_data:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk.LineData
-	353, // 344: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.Document.line_ranges:type_name -> cognix.multi_agent.v1.FileContentLineRange
-	181, // 345: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.Comment.location:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLocation
-	182, // 346: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLocation.line:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange
-	353, // 347: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange.range:type_name -> cognix.multi_agent.v1.FileContentLineRange
-	7,   // 348: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange.side:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentSide
-	184, // 349: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_move:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseMove
-	185, // 350: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_down:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown
-	186, // 351: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_up:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseUp
-	187, // 352: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_wheel:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel
-	188, // 353: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.wait:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Wait
-	189, // 354: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.type_text:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.TypeText
-	191, // 355: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.key_down:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyDown
-	192, // 356: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.key_up:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyUp
-	129, // 357: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.target:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget
-	42,  // 358: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseMove.to:type_name -> cognix.multi_agent.v1.Coordinates
-	8,   // 359: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown.button:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseButton
-	42,  // 360: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown.at:type_name -> cognix.multi_agent.v1.Coordinates
-	8,   // 361: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseUp.button:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseButton
-	42,  // 362: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.at:type_name -> cognix.multi_agent.v1.Coordinates
-	9,   // 363: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.direction:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.Direction
-	346, // 364: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Wait.duration:type_name -> google.protobuf.Duration
-	190, // 365: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyDown.key:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Key
-	190, // 366: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyUp.key:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Key
-	42,  // 367: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region.top_left:type_name -> cognix.multi_agent.v1.Coordinates
-	42,  // 368: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region.bottom_right:type_name -> cognix.multi_agent.v1.Coordinates
-	198, // 369: cognix.multi_agent.v1.Message.WebSearch.Status.searching:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Searching
-	199, // 370: cognix.multi_agent.v1.Message.WebSearch.Status.success:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Success
-	336, // 371: cognix.multi_agent.v1.Message.WebSearch.Status.error:type_name -> google.protobuf.Empty
-	200, // 372: cognix.multi_agent.v1.Message.WebSearch.Status.Success.pages:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Success.SearchedPage
-	202, // 373: cognix.multi_agent.v1.Message.WebFetch.Status.fetching:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Fetching
-	203, // 374: cognix.multi_agent.v1.Message.WebFetch.Status.success:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Success
-	336, // 375: cognix.multi_agent.v1.Message.WebFetch.Status.error:type_name -> google.protobuf.Empty
-	204, // 376: cognix.multi_agent.v1.Message.WebFetch.Status.Success.pages:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Success.FetchedPage
-	205, // 377: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.pull_request:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PullRequestArtifact
-	206, // 378: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.screenshot:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ScreenshotArtifact
-	208, // 379: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.plan:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PlanArtifact
-	207, // 380: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.file:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.FileArtifact
-	205, // 381: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.pull_request:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PullRequestArtifact
-	206, // 382: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.screenshot:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ScreenshotArtifact
-	207, // 383: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.file:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.FileArtifact
-	209, // 384: cognix.multi_agent.v1.Message.ArtifactEvent.ForkArtifacts.artifacts:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact
-	354, // 385: cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccess.files:type_name -> cognix.multi_agent.v1.FileContent
-	215, // 386: cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccess.failed_reads:type_name -> cognix.multi_agent.v1.ReadFilesResult.FailedRead
-	351, // 387: cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess.files:type_name -> cognix.multi_agent.v1.AnyFileContent
-	215, // 388: cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess.failed_reads:type_name -> cognix.multi_agent.v1.ReadFilesResult.FailedRead
-	354, // 389: cognix.multi_agent.v1.SearchCodebaseResult.Success.files:type_name -> cognix.multi_agent.v1.FileContent
-	354, // 390: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.updated_files:type_name -> cognix.multi_agent.v1.FileContent
-	221, // 391: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.updated_files_v2:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success.UpdatedFileContent
-	222, // 392: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.deleted_files:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success.DeletedFile
-	354, // 393: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.UpdatedFileContent.file:type_name -> cognix.multi_agent.v1.FileContent
-	226, // 394: cognix.multi_agent.v1.GrepResult.Success.matched_files:type_name -> cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch
-	227, // 395: cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch.matched_lines:type_name -> cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch.GrepLineMatch
-	232, // 396: cognix.multi_agent.v1.FileGlobV2Result.Success.matched_files:type_name -> cognix.multi_agent.v1.FileGlobV2Result.Success.FileGlobMatch
-	26,  // 397: cognix.multi_agent.v1.ReadMCPResourceResult.Success.contents:type_name -> cognix.multi_agent.v1.MCPResourceContent
-	241, // 398: cognix.multi_agent.v1.CallMCPToolResult.Success.results:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result
-	242, // 399: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.text:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Text
-	243, // 400: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.image:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Image
-	26,  // 401: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.resource:type_name -> cognix.multi_agent.v1.MCPResourceContent
-	355, // 402: cognix.multi_agent.v1.ReadDocumentsResult.Success.documents:type_name -> cognix.multi_agent.v1.DocumentContent
-	355, // 403: cognix.multi_agent.v1.EditDocumentsResult.Success.updated_documents:type_name -> cognix.multi_agent.v1.DocumentContent
-	355, // 404: cognix.multi_agent.v1.CreateDocumentsResult.Success.created_documents:type_name -> cognix.multi_agent.v1.DocumentContent
-	63,  // 405: cognix.multi_agent.v1.UseComputerResult.Success.screenshot:type_name -> cognix.multi_agent.v1.RawImage
-	42,  // 406: cognix.multi_agent.v1.UseComputerResult.Success.cursor_position:type_name -> cognix.multi_agent.v1.Coordinates
-	65,  // 407: cognix.multi_agent.v1.UseComputerResult.Success.windows:type_name -> cognix.multi_agent.v1.WindowInfo
-	254, // 408: cognix.multi_agent.v1.UseComputerResult.Success.captured_window:type_name -> cognix.multi_agent.v1.UseComputerResult.Success.CapturedWindow
-	354, // 409: cognix.multi_agent.v1.ReadSkillResult.Success.content:type_name -> cognix.multi_agent.v1.FileContent
-	45,  // 410: cognix.multi_agent.v1.RequestComputerUseResult.Approved.screen_dimensions:type_name -> cognix.multi_agent.v1.ScreenDimensions
-	63,  // 411: cognix.multi_agent.v1.RequestComputerUseResult.Approved.initial_screenshot:type_name -> cognix.multi_agent.v1.RawImage
-	10,  // 412: cognix.multi_agent.v1.RequestComputerUseResult.Approved.platform:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Approved.Platform
-	65,  // 413: cognix.multi_agent.v1.RequestComputerUseResult.Approved.windows:type_name -> cognix.multi_agent.v1.WindowInfo
-	0,   // 414: cognix.multi_agent.v1.StartAgent.LifecycleSubscription.event_types:type_name -> cognix.multi_agent.v1.LifecycleEventType
-	336, // 415: cognix.multi_agent.v1.StartAgent.ExecutionMode.local:type_name -> google.protobuf.Empty
-	264, // 416: cognix.multi_agent.v1.StartAgent.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.StartAgent.ExecutionMode.Remote
-	0,   // 417: cognix.multi_agent.v1.StartAgentV2.LifecycleSubscription.event_types:type_name -> cognix.multi_agent.v1.LifecycleEventType
-	270, // 418: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.local:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Local
-	271, // 419: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote
-	269, // 420: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Local.harness:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Harness
-	338, // 421: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote.skills:type_name -> cognix.multi_agent.v1.SkillRef
-	269, // 422: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote.harness:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Harness
-	276, // 423: cognix.multi_agent.v1.AskUserQuestion.MultipleChoice.options:type_name -> cognix.multi_agent.v1.AskUserQuestion.Option
-	277, // 424: cognix.multi_agent.v1.AskUserQuestion.Question.multiple_choice:type_name -> cognix.multi_agent.v1.AskUserQuestion.MultipleChoice
-	281, // 425: cognix.multi_agent.v1.AskUserQuestionResult.Success.answers:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem
-	282, // 426: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.multiple_choice:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.MultipleChoiceAnswer
-	336, // 427: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.skipped:type_name -> google.protobuf.Empty
-	289, // 428: cognix.multi_agent.v1.RunAgents.AgentRunConfig.metadata:type_name -> cognix.multi_agent.v1.RunAgents.AgentRunConfig.MetadataEntry
-	293, // 429: cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff.diffs:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff.Diff
-	331, // 430: cognix.multi_agent.v1.StartRecordingResult.Success.started_at:type_name -> google.protobuf.Timestamp
-	295, // 431: cognix.multi_agent.v1.StartRecordingResult.Success.settings:type_name -> cognix.multi_agent.v1.StartRecordingResult.CaptureSettings
-	346, // 432: cognix.multi_agent.v1.StopRecordingResult.Success.duration:type_name -> google.protobuf.Duration
-	11,  // 433: cognix.multi_agent.v1.StopRecordingResult.Success.completion_status:type_name -> cognix.multi_agent.v1.StopRecordingResult.CompletionStatus
-	305, // 434: cognix.multi_agent.v1.RunAgentsResult.Launched.agents:type_name -> cognix.multi_agent.v1.RunAgentsResult.AgentOutcome
-	80,  // 435: cognix.multi_agent.v1.RunAgentsResult.Launched.resolved_harness:type_name -> cognix.multi_agent.v1.Harness
-	336, // 436: cognix.multi_agent.v1.RunAgentsResult.Launched.local:type_name -> google.protobuf.Empty
-	308, // 437: cognix.multi_agent.v1.RunAgentsResult.Launched.remote:type_name -> cognix.multi_agent.v1.RunAgentsResult.Launched.Remote
-	306, // 438: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.launched:type_name -> cognix.multi_agent.v1.RunAgentsResult.LaunchedAgent
-	307, // 439: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.failed:type_name -> cognix.multi_agent.v1.RunAgentsResult.FailedAgent
-	80,  // 440: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.harness:type_name -> cognix.multi_agent.v1.Harness
-	309, // 441: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.execution_mode:type_name -> cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode
-	336, // 442: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.local:type_name -> google.protobuf.Empty
-	310, // 443: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.Remote
-	316, // 444: cognix.multi_agent.v1.ExternalMessage.Slack.thread_history:type_name -> cognix.multi_agent.v1.ExternalMessage.Slack.ThreadMessage
-	445, // [445:445] is the sub-list for method output_type
-	445, // [445:445] is the sub-list for method input_type
-	445, // [445:445] is the sub-list for extension type_name
-	445, // [445:445] is the sub-list for extension extendee
-	0,   // [0:445] is the sub-list for field type_name
+	316, // 146: cognix.multi_agent.v1.ExternalMessage.slack:type_name -> cognix.multi_agent.v1.ExternalMessage.Slack
+	315, // 147: cognix.multi_agent.v1.ExternalMessage.github:type_name -> cognix.multi_agent.v1.ExternalMessage.Github
+	318, // 148: cognix.multi_agent.v1.UserQueryOrigin.cognix_client:type_name -> cognix.multi_agent.v1.UserQueryOrigin.CognixClient
+	319, // 149: cognix.multi_agent.v1.UserQueryOrigin.public_api:type_name -> cognix.multi_agent.v1.UserQueryOrigin.PublicApi
+	320, // 150: cognix.multi_agent.v1.UserQueryOrigin.external_platform:type_name -> cognix.multi_agent.v1.UserQueryOrigin.ExternalPlatform
+	321, // 151: cognix.multi_agent.v1.UserQueryOrigin.parent_agent:type_name -> cognix.multi_agent.v1.UserQueryOrigin.ParentAgent
+	322, // 152: cognix.multi_agent.v1.UserQueryOrigin.schedule:type_name -> cognix.multi_agent.v1.UserQueryOrigin.Schedule
+	323, // 153: cognix.multi_agent.v1.UserQueryOrigin.automation:type_name -> cognix.multi_agent.v1.UserQueryOrigin.Automation
+	324, // 154: cognix.multi_agent.v1.UserQueryOrigin.agent_message_wake:type_name -> cognix.multi_agent.v1.UserQueryOrigin.AgentMessageWake
+	325, // 155: cognix.multi_agent.v1.UserQueryOrigin.server_synthesized:type_name -> cognix.multi_agent.v1.UserQueryOrigin.ServerSynthesized
+	326, // 156: cognix.multi_agent.v1.Harness.cognix:type_name -> cognix.multi_agent.v1.Harness.Cognix
+	327, // 157: cognix.multi_agent.v1.Harness.claude_code:type_name -> cognix.multi_agent.v1.Harness.ClaudeCode
+	328, // 158: cognix.multi_agent.v1.Harness.open_code:type_name -> cognix.multi_agent.v1.Harness.OpenCode
+	329, // 159: cognix.multi_agent.v1.Harness.gemini:type_name -> cognix.multi_agent.v1.Harness.Gemini
+	330, // 160: cognix.multi_agent.v1.Harness.codex:type_name -> cognix.multi_agent.v1.Harness.Codex
+	331, // 161: cognix.multi_agent.v1.Harness.pi:type_name -> cognix.multi_agent.v1.Harness.Pi
+	84,  // 162: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.errored:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Errored
+	337, // 163: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.started:type_name -> google.protobuf.Empty
+	337, // 164: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.idle:type_name -> google.protobuf.Empty
+	337, // 165: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.restarted:type_name -> google.protobuf.Empty
+	83,  // 166: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.cancelled:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Cancelled
+	85,  // 167: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.blocked:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Blocked
+	337, // 168: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.in_progress:type_name -> google.protobuf.Empty
+	337, // 169: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.succeeded:type_name -> google.protobuf.Empty
+	86,  // 170: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.failed:type_name -> cognix.multi_agent.v1.AgentEvent.LifecycleEvent.Failed
+	337, // 171: cognix.multi_agent.v1.AgentEvent.LifecycleEvent.waiting:type_name -> google.protobuf.Empty
+	341, // 172: cognix.multi_agent.v1.ReviewComment.CommentedFile.current:type_name -> cognix.multi_agent.v1.CurrentRef
+	342, // 173: cognix.multi_agent.v1.ReviewComment.CommentedFile.base:type_name -> cognix.multi_agent.v1.BaseRef
+	341, // 174: cognix.multi_agent.v1.ReviewComment.CommentedDiffset.current:type_name -> cognix.multi_agent.v1.CurrentRef
+	342, // 175: cognix.multi_agent.v1.ReviewComment.CommentedDiffset.base:type_name -> cognix.multi_agent.v1.BaseRef
+	343, // 176: cognix.multi_agent.v1.Message.RequestMetadata.timing:type_name -> cognix.multi_agent.v1.RequestTiming
+	344, // 177: cognix.multi_agent.v1.Message.RequestMetadata.charges:type_name -> cognix.multi_agent.v1.RequestCharges
+	6,   // 178: cognix.multi_agent.v1.Message.RequestMetadata.outcome:type_name -> cognix.multi_agent.v1.Message.RequestMetadata.Outcome
+	120, // 179: cognix.multi_agent.v1.Message.RequestMetadata.tool_call_summary:type_name -> cognix.multi_agent.v1.Message.RequestMetadata.ToolCallSummary
+	121, // 180: cognix.multi_agent.v1.Message.RequestMetadata.context_window:type_name -> cognix.multi_agent.v1.Message.RequestMetadata.ContextWindow
+	70,  // 181: cognix.multi_agent.v1.Message.OrchestrationConfigSnapshot.config:type_name -> cognix.multi_agent.v1.OrchestrationConfig
+	71,  // 182: cognix.multi_agent.v1.Message.OrchestrationConfigSnapshot.status:type_name -> cognix.multi_agent.v1.OrchestrationStatus
+	62,  // 183: cognix.multi_agent.v1.Message.PassiveSuggestionResult.result:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType
+	345, // 184: cognix.multi_agent.v1.Message.PassiveSuggestionResult.context:type_name -> cognix.multi_agent.v1.InputContext
+	122, // 185: cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.messages:type_name -> cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.ReceivedMessage
+	13,  // 186: cognix.multi_agent.v1.Message.EventsFromAgents.agent_events:type_name -> cognix.multi_agent.v1.AgentEvent
+	345, // 187: cognix.multi_agent.v1.Message.UserQuery.context:type_name -> cognix.multi_agent.v1.InputContext
+	123, // 188: cognix.multi_agent.v1.Message.UserQuery.referenced_attachments:type_name -> cognix.multi_agent.v1.Message.UserQuery.ReferencedAttachmentsEntry
+	49,  // 189: cognix.multi_agent.v1.Message.UserQuery.mode:type_name -> cognix.multi_agent.v1.UserQueryMode
+	2,   // 190: cognix.multi_agent.v1.Message.UserQuery.intended_agent:type_name -> cognix.multi_agent.v1.AgentType
+	79,  // 191: cognix.multi_agent.v1.Message.UserQuery.origin:type_name -> cognix.multi_agent.v1.UserQueryOrigin
+	76,  // 192: cognix.multi_agent.v1.Message.UserQuery.author:type_name -> cognix.multi_agent.v1.QueryAuthor
+	78,  // 193: cognix.multi_agent.v1.Message.UserQuery.source_message:type_name -> cognix.multi_agent.v1.ExternalMessage
+	96,  // 194: cognix.multi_agent.v1.Message.SystemQuery.auto_code_diff:type_name -> cognix.multi_agent.v1.Message.AutoCodeDiff
+	97,  // 195: cognix.multi_agent.v1.Message.SystemQuery.resume_conversation:type_name -> cognix.multi_agent.v1.Message.ResumeConversation
+	98,  // 196: cognix.multi_agent.v1.Message.SystemQuery.generate_passive_suggestions:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions
+	99,  // 197: cognix.multi_agent.v1.Message.SystemQuery.create_new_project:type_name -> cognix.multi_agent.v1.Message.CreateNewProject
+	100, // 198: cognix.multi_agent.v1.Message.SystemQuery.clone_repository:type_name -> cognix.multi_agent.v1.Message.CloneRepository
+	103, // 199: cognix.multi_agent.v1.Message.SystemQuery.summarize_conversation:type_name -> cognix.multi_agent.v1.Message.SummarizeConversation
+	108, // 200: cognix.multi_agent.v1.Message.SystemQuery.fetch_review_comments:type_name -> cognix.multi_agent.v1.Message.FetchReviewComments
+	101, // 201: cognix.multi_agent.v1.Message.SystemQuery.handoff_rehydration:type_name -> cognix.multi_agent.v1.Message.HandoffRehydration
+	345, // 202: cognix.multi_agent.v1.Message.SystemQuery.context:type_name -> cognix.multi_agent.v1.InputContext
+	346, // 203: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.attachments:type_name -> cognix.multi_agent.v1.Attachment
+	337, // 204: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.files_changed:type_name -> google.protobuf.Empty
+	337, // 205: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.command_run:type_name -> google.protobuf.Empty
+	124, // 206: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.shell_command_completed:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted
+	125, // 207: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.agent_response_completed:type_name -> cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.AgentResponseCompleted
+	126, // 208: cognix.multi_agent.v1.Message.FetchedMemory.conversation:type_name -> cognix.multi_agent.v1.Message.FetchedMemory.Conversation
+	347, // 209: cognix.multi_agent.v1.Message.AgentReasoning.finished_duration:type_name -> google.protobuf.Duration
+	347, // 210: cognix.multi_agent.v1.Message.Summarization.finished_duration:type_name -> google.protobuf.Duration
+	127, // 211: cognix.multi_agent.v1.Message.Summarization.conversation_summary:type_name -> cognix.multi_agent.v1.Message.Summarization.ConversationSummary
+	128, // 212: cognix.multi_agent.v1.Message.Summarization.tool_call_result_summary:type_name -> cognix.multi_agent.v1.Message.Summarization.ToolCallResultSummary
+	14,  // 213: cognix.multi_agent.v1.Message.CodeReview.comments:type_name -> cognix.multi_agent.v1.ReviewComments
+	136, // 214: cognix.multi_agent.v1.Message.ToolCall.run_shell_command:type_name -> cognix.multi_agent.v1.Message.ToolCall.RunShellCommand
+	141, // 215: cognix.multi_agent.v1.Message.ToolCall.search_codebase:type_name -> cognix.multi_agent.v1.Message.ToolCall.SearchCodebase
+	135, // 216: cognix.multi_agent.v1.Message.ToolCall.server:type_name -> cognix.multi_agent.v1.Message.ToolCall.Server
+	140, // 217: cognix.multi_agent.v1.Message.ToolCall.read_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadFiles
+	142, // 218: cognix.multi_agent.v1.Message.ToolCall.apply_file_diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs
+	143, // 219: cognix.multi_agent.v1.Message.ToolCall.suggest_plan:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPlan
+	144, // 220: cognix.multi_agent.v1.Message.ToolCall.suggest_create_plan:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestCreatePlan
+	145, // 221: cognix.multi_agent.v1.Message.ToolCall.grep:type_name -> cognix.multi_agent.v1.Message.ToolCall.Grep
+	146, // 222: cognix.multi_agent.v1.Message.ToolCall.file_glob:type_name -> cognix.multi_agent.v1.Message.ToolCall.FileGlob
+	148, // 223: cognix.multi_agent.v1.Message.ToolCall.read_mcp_resource:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadMCPResource
+	149, // 224: cognix.multi_agent.v1.Message.ToolCall.call_mcp_tool:type_name -> cognix.multi_agent.v1.Message.ToolCall.CallMCPTool
+	137, // 225: cognix.multi_agent.v1.Message.ToolCall.write_to_long_running_shell_command:type_name -> cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand
+	139, // 226: cognix.multi_agent.v1.Message.ToolCall.suggest_new_conversation:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestNewConversation
+	147, // 227: cognix.multi_agent.v1.Message.ToolCall.file_glob_v2:type_name -> cognix.multi_agent.v1.Message.ToolCall.FileGlobV2
+	150, // 228: cognix.multi_agent.v1.Message.ToolCall.suggest_prompt:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt
+	151, // 229: cognix.multi_agent.v1.Message.ToolCall.open_code_review:type_name -> cognix.multi_agent.v1.Message.ToolCall.OpenCodeReview
+	152, // 230: cognix.multi_agent.v1.Message.ToolCall.init_project:type_name -> cognix.multi_agent.v1.Message.ToolCall.InitProject
+	153, // 231: cognix.multi_agent.v1.Message.ToolCall.subagent:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent
+	154, // 232: cognix.multi_agent.v1.Message.ToolCall.read_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadDocuments
+	155, // 233: cognix.multi_agent.v1.Message.ToolCall.edit_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.EditDocuments
+	156, // 234: cognix.multi_agent.v1.Message.ToolCall.create_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.CreateDocuments
+	157, // 235: cognix.multi_agent.v1.Message.ToolCall.read_shell_command_output:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput
+	160, // 236: cognix.multi_agent.v1.Message.ToolCall.use_computer:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer
+	158, // 237: cognix.multi_agent.v1.Message.ToolCall.insert_review_comments:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments
+	159, // 238: cognix.multi_agent.v1.Message.ToolCall.read_skill:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadSkill
+	161, // 239: cognix.multi_agent.v1.Message.ToolCall.request_computer_use:type_name -> cognix.multi_agent.v1.Message.ToolCall.RequestComputerUse
+	134, // 240: cognix.multi_agent.v1.Message.ToolCall.fetch_conversation:type_name -> cognix.multi_agent.v1.Message.ToolCall.FetchConversation
+	54,  // 241: cognix.multi_agent.v1.Message.ToolCall.send_message_to_agent:type_name -> cognix.multi_agent.v1.SendMessageToAgent
+	138, // 242: cognix.multi_agent.v1.Message.ToolCall.transfer_shell_command_control_to_user:type_name -> cognix.multi_agent.v1.Message.ToolCall.TransferShellCommandControlToUser
+	56,  // 243: cognix.multi_agent.v1.Message.ToolCall.ask_user_question:type_name -> cognix.multi_agent.v1.AskUserQuestion
+	58,  // 244: cognix.multi_agent.v1.Message.ToolCall.upload_file_artifact:type_name -> cognix.multi_agent.v1.UploadFileArtifact
+	60,  // 245: cognix.multi_agent.v1.Message.ToolCall.run_agents:type_name -> cognix.multi_agent.v1.RunAgents
+	130, // 246: cognix.multi_agent.v1.Message.ToolCall.start_recording:type_name -> cognix.multi_agent.v1.Message.ToolCall.StartRecording
+	131, // 247: cognix.multi_agent.v1.Message.ToolCall.stop_recording:type_name -> cognix.multi_agent.v1.Message.ToolCall.StopRecording
+	132, // 248: cognix.multi_agent.v1.Message.ToolCall.narrate:type_name -> cognix.multi_agent.v1.Message.ToolCall.Narrate
+	133, // 249: cognix.multi_agent.v1.Message.ToolCall.wait_for_events:type_name -> cognix.multi_agent.v1.Message.ToolCall.WaitForEvents
+	345, // 250: cognix.multi_agent.v1.Message.ToolCallResult.context:type_name -> cognix.multi_agent.v1.InputContext
+	17,  // 251: cognix.multi_agent.v1.Message.ToolCallResult.run_shell_command:type_name -> cognix.multi_agent.v1.RunShellCommandResult
+	19,  // 252: cognix.multi_agent.v1.Message.ToolCallResult.search_codebase:type_name -> cognix.multi_agent.v1.SearchCodebaseResult
+	194, // 253: cognix.multi_agent.v1.Message.ToolCallResult.server:type_name -> cognix.multi_agent.v1.Message.ToolCallResult.ServerResult
+	18,  // 254: cognix.multi_agent.v1.Message.ToolCallResult.read_files:type_name -> cognix.multi_agent.v1.ReadFilesResult
+	20,  // 255: cognix.multi_agent.v1.Message.ToolCallResult.apply_file_diffs:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult
+	22,  // 256: cognix.multi_agent.v1.Message.ToolCallResult.suggest_plan:type_name -> cognix.multi_agent.v1.SuggestPlanResult
+	21,  // 257: cognix.multi_agent.v1.Message.ToolCallResult.suggest_create_plan:type_name -> cognix.multi_agent.v1.SuggestCreatePlanResult
+	23,  // 258: cognix.multi_agent.v1.Message.ToolCallResult.grep:type_name -> cognix.multi_agent.v1.GrepResult
+	24,  // 259: cognix.multi_agent.v1.Message.ToolCallResult.file_glob:type_name -> cognix.multi_agent.v1.FileGlobResult
+	337, // 260: cognix.multi_agent.v1.Message.ToolCallResult.cancel:type_name -> google.protobuf.Empty
+	27,  // 261: cognix.multi_agent.v1.Message.ToolCallResult.read_mcp_resource:type_name -> cognix.multi_agent.v1.ReadMCPResourceResult
+	33,  // 262: cognix.multi_agent.v1.Message.ToolCallResult.call_mcp_tool:type_name -> cognix.multi_agent.v1.CallMCPToolResult
+	28,  // 263: cognix.multi_agent.v1.Message.ToolCallResult.write_to_long_running_shell_command:type_name -> cognix.multi_agent.v1.WriteToLongRunningShellCommandResult
+	30,  // 264: cognix.multi_agent.v1.Message.ToolCallResult.suggest_new_conversation:type_name -> cognix.multi_agent.v1.SuggestNewConversationResult
+	25,  // 265: cognix.multi_agent.v1.Message.ToolCallResult.file_glob_v2:type_name -> cognix.multi_agent.v1.FileGlobV2Result
+	34,  // 266: cognix.multi_agent.v1.Message.ToolCallResult.suggest_prompt:type_name -> cognix.multi_agent.v1.SuggestPromptResult
+	35,  // 267: cognix.multi_agent.v1.Message.ToolCallResult.open_code_review:type_name -> cognix.multi_agent.v1.OpenCodeReviewResult
+	36,  // 268: cognix.multi_agent.v1.Message.ToolCallResult.init_project:type_name -> cognix.multi_agent.v1.InitProjectResult
+	195, // 269: cognix.multi_agent.v1.Message.ToolCallResult.subagent:type_name -> cognix.multi_agent.v1.Message.ToolCallResult.SubagentResult
+	37,  // 270: cognix.multi_agent.v1.Message.ToolCallResult.read_documents:type_name -> cognix.multi_agent.v1.ReadDocumentsResult
+	38,  // 271: cognix.multi_agent.v1.Message.ToolCallResult.edit_documents:type_name -> cognix.multi_agent.v1.EditDocumentsResult
+	39,  // 272: cognix.multi_agent.v1.Message.ToolCallResult.create_documents:type_name -> cognix.multi_agent.v1.CreateDocumentsResult
+	40,  // 273: cognix.multi_agent.v1.Message.ToolCallResult.read_shell_command_output:type_name -> cognix.multi_agent.v1.ReadShellCommandOutputResult
+	43,  // 274: cognix.multi_agent.v1.Message.ToolCallResult.use_computer:type_name -> cognix.multi_agent.v1.UseComputerResult
+	41,  // 275: cognix.multi_agent.v1.Message.ToolCallResult.insert_review_comments:type_name -> cognix.multi_agent.v1.InsertReviewCommentsResult
+	44,  // 276: cognix.multi_agent.v1.Message.ToolCallResult.read_skill:type_name -> cognix.multi_agent.v1.ReadSkillResult
+	46,  // 277: cognix.multi_agent.v1.Message.ToolCallResult.request_computer_use_result:type_name -> cognix.multi_agent.v1.RequestComputerUseResult
+	47,  // 278: cognix.multi_agent.v1.Message.ToolCallResult.fetch_conversation:type_name -> cognix.multi_agent.v1.FetchConversationResult
+	55,  // 279: cognix.multi_agent.v1.Message.ToolCallResult.send_message_to_agent:type_name -> cognix.multi_agent.v1.SendMessageToAgentResult
+	29,  // 280: cognix.multi_agent.v1.Message.ToolCallResult.transfer_shell_command_control_to_user:type_name -> cognix.multi_agent.v1.TransferShellCommandControlToUserResult
+	57,  // 281: cognix.multi_agent.v1.Message.ToolCallResult.ask_user_question:type_name -> cognix.multi_agent.v1.AskUserQuestionResult
+	59,  // 282: cognix.multi_agent.v1.Message.ToolCallResult.upload_file_artifact:type_name -> cognix.multi_agent.v1.UploadFileArtifactResult
+	69,  // 283: cognix.multi_agent.v1.Message.ToolCallResult.run_agents_result:type_name -> cognix.multi_agent.v1.RunAgentsResult
+	66,  // 284: cognix.multi_agent.v1.Message.ToolCallResult.start_recording:type_name -> cognix.multi_agent.v1.StartRecordingResult
+	68,  // 285: cognix.multi_agent.v1.Message.ToolCallResult.stop_recording:type_name -> cognix.multi_agent.v1.StopRecordingResult
+	67,  // 286: cognix.multi_agent.v1.Message.ToolCallResult.narrate:type_name -> cognix.multi_agent.v1.NarrateResult
+	61,  // 287: cognix.multi_agent.v1.Message.ToolCallResult.wait_for_events:type_name -> cognix.multi_agent.v1.WaitForEventsResult
+	73,  // 288: cognix.multi_agent.v1.Message.ToolCallResult.denied_by_hook:type_name -> cognix.multi_agent.v1.DeniedByHook
+	348, // 289: cognix.multi_agent.v1.Message.UpdateTodos.create_todo_list:type_name -> cognix.multi_agent.v1.CreateTodoList
+	349, // 290: cognix.multi_agent.v1.Message.UpdateTodos.update_pending_todos:type_name -> cognix.multi_agent.v1.UpdatePendingTodos
+	350, // 291: cognix.multi_agent.v1.Message.UpdateTodos.mark_todos_completed:type_name -> cognix.multi_agent.v1.MarkTodosCompleted
+	196, // 292: cognix.multi_agent.v1.Message.UpdateReviewComments.address_review_comments:type_name -> cognix.multi_agent.v1.Message.UpdateReviewComments.AddressReviewComments
+	197, // 293: cognix.multi_agent.v1.Message.WebSearch.status:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status
+	201, // 294: cognix.multi_agent.v1.Message.WebFetch.status:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status
+	210, // 295: cognix.multi_agent.v1.Message.ArtifactEvent.created:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated
+	211, // 296: cognix.multi_agent.v1.Message.ArtifactEvent.fork_artifacts:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ForkArtifacts
+	351, // 297: cognix.multi_agent.v1.Message.InvokeSkill.skill:type_name -> cognix.multi_agent.v1.Skill
+	94,  // 298: cognix.multi_agent.v1.Message.InvokeSkill.user_query:type_name -> cognix.multi_agent.v1.Message.UserQuery
+	332, // 299: cognix.multi_agent.v1.Message.ModelUsed.prompt_cache_expires_at:type_name -> google.protobuf.Timestamp
+	286, // 300: cognix.multi_agent.v1.Message.MessagesReceivedFromAgents.ReceivedMessage.github_commit_attribution:type_name -> cognix.multi_agent.v1.RunAgents.GitHubCommitAttribution
+	346, // 301: cognix.multi_agent.v1.Message.UserQuery.ReferencedAttachmentsEntry.value:type_name -> cognix.multi_agent.v1.Attachment
+	340, // 302: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted.executed_shell_command:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
+	352, // 303: cognix.multi_agent.v1.Message.GeneratePassiveSuggestions.ShellCommandCompleted.relevant_files:type_name -> cognix.multi_agent.v1.AnyFileContent
+	163, // 304: cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.window:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.Window
+	337, // 305: cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget.screen:type_name -> google.protobuf.Empty
+	129, // 306: cognix.multi_agent.v1.Message.ToolCall.StartRecording.target:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget
+	164, // 307: cognix.multi_agent.v1.Message.ToolCall.StartRecording.limits:type_name -> cognix.multi_agent.v1.Message.ToolCall.StartRecording.Limits
+	335, // 308: cognix.multi_agent.v1.Message.ToolCall.RunShellCommand.citations:type_name -> cognix.multi_agent.v1.Citation
+	3,   // 309: cognix.multi_agent.v1.Message.ToolCall.RunShellCommand.risk_category:type_name -> cognix.multi_agent.v1.RiskCategory
+	165, // 310: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.mode:type_name -> cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode
+	166, // 311: cognix.multi_agent.v1.Message.ToolCall.ReadFiles.files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadFiles.File
+	167, // 312: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.FileDiff
+	169, // 313: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.new_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.NewFile
+	170, // 314: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.deleted_files:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.DeleteFile
+	168, // 315: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.v4a_updates:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate
+	12,  // 316: cognix.multi_agent.v1.Message.ToolCall.SuggestPlan.proposed_tasks:type_name -> cognix.multi_agent.v1.Task
+	353, // 317: cognix.multi_agent.v1.Message.ToolCall.CallMCPTool.args:type_name -> google.protobuf.Struct
+	74,  // 318: cognix.multi_agent.v1.Message.ToolCall.CallMCPTool.server_identity:type_name -> cognix.multi_agent.v1.McpServerIdentity
+	173, // 319: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.inline_query_banner:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.InlineQueryBanner
+	174, // 320: cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.prompt_chip:type_name -> cognix.multi_agent.v1.Message.ToolCall.SuggestPrompt.PromptChip
+	175, // 321: cognix.multi_agent.v1.Message.ToolCall.Subagent.cli:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent.CLISubagent
+	337, // 322: cognix.multi_agent.v1.Message.ToolCall.Subagent.research:type_name -> google.protobuf.Empty
+	337, // 323: cognix.multi_agent.v1.Message.ToolCall.Subagent.advice:type_name -> google.protobuf.Empty
+	337, // 324: cognix.multi_agent.v1.Message.ToolCall.Subagent.computer_use:type_name -> google.protobuf.Empty
+	337, // 325: cognix.multi_agent.v1.Message.ToolCall.Subagent.summarization:type_name -> google.protobuf.Empty
+	176, // 326: cognix.multi_agent.v1.Message.ToolCall.Subagent.conversation_search:type_name -> cognix.multi_agent.v1.Message.ToolCall.Subagent.ConversationSearchMetadata
+	337, // 327: cognix.multi_agent.v1.Message.ToolCall.Subagent.cognix_documentation_search:type_name -> google.protobuf.Empty
+	177, // 328: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.Document
+	178, // 329: cognix.multi_agent.v1.Message.ToolCall.EditDocuments.diffs:type_name -> cognix.multi_agent.v1.Message.ToolCall.EditDocuments.DocumentDiff
+	179, // 330: cognix.multi_agent.v1.Message.ToolCall.CreateDocuments.new_documents:type_name -> cognix.multi_agent.v1.Message.ToolCall.CreateDocuments.NewDocument
+	347, // 331: cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput.duration:type_name -> google.protobuf.Duration
+	337, // 332: cognix.multi_agent.v1.Message.ToolCall.ReadShellCommandOutput.on_completion:type_name -> google.protobuf.Empty
+	180, // 333: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.comments:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.Comment
+	183, // 334: cognix.multi_agent.v1.Message.ToolCall.UseComputer.actions:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action
+	162, // 335: cognix.multi_agent.v1.Message.ToolCall.UseComputer.post_actions_screenshot_params:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams
+	162, // 336: cognix.multi_agent.v1.Message.ToolCall.RequestComputerUse.screenshot_params:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams
+	193, // 337: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.region:type_name -> cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region
+	129, // 338: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.target:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget
+	347, // 339: cognix.multi_agent.v1.Message.ToolCall.StartRecording.Limits.max_duration:type_name -> google.protobuf.Duration
+	337, // 340: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.raw:type_name -> google.protobuf.Empty
+	337, // 341: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.line:type_name -> google.protobuf.Empty
+	337, // 342: cognix.multi_agent.v1.Message.ToolCall.WriteToLongRunningShellCommand.Mode.block:type_name -> google.protobuf.Empty
+	354, // 343: cognix.multi_agent.v1.Message.ToolCall.ReadFiles.File.line_ranges:type_name -> cognix.multi_agent.v1.FileContentLineRange
+	171, // 344: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.hunks:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk
+	172, // 345: cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk.line_data:type_name -> cognix.multi_agent.v1.Message.ToolCall.ApplyFileDiffs.V4AFileUpdate.Hunk.LineData
+	354, // 346: cognix.multi_agent.v1.Message.ToolCall.ReadDocuments.Document.line_ranges:type_name -> cognix.multi_agent.v1.FileContentLineRange
+	181, // 347: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.Comment.location:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLocation
+	182, // 348: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLocation.line:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange
+	354, // 349: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange.range:type_name -> cognix.multi_agent.v1.FileContentLineRange
+	7,   // 350: cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentLineRange.side:type_name -> cognix.multi_agent.v1.Message.ToolCall.InsertReviewComments.CommentSide
+	184, // 351: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_move:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseMove
+	185, // 352: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_down:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown
+	186, // 353: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_up:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseUp
+	187, // 354: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.mouse_wheel:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel
+	188, // 355: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.wait:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Wait
+	189, // 356: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.type_text:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.TypeText
+	191, // 357: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.key_down:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyDown
+	192, // 358: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.key_up:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyUp
+	129, // 359: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.target:type_name -> cognix.multi_agent.v1.Message.ToolCall.ComputerUseTarget
+	42,  // 360: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseMove.to:type_name -> cognix.multi_agent.v1.Coordinates
+	8,   // 361: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown.button:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseButton
+	42,  // 362: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseDown.at:type_name -> cognix.multi_agent.v1.Coordinates
+	8,   // 363: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseUp.button:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseButton
+	42,  // 364: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.at:type_name -> cognix.multi_agent.v1.Coordinates
+	9,   // 365: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.direction:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.MouseWheel.Direction
+	347, // 366: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Wait.duration:type_name -> google.protobuf.Duration
+	190, // 367: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyDown.key:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Key
+	190, // 368: cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.KeyUp.key:type_name -> cognix.multi_agent.v1.Message.ToolCall.UseComputer.Action.Key
+	42,  // 369: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region.top_left:type_name -> cognix.multi_agent.v1.Coordinates
+	42,  // 370: cognix.multi_agent.v1.Message.ToolCall.ScreenshotParams.Region.bottom_right:type_name -> cognix.multi_agent.v1.Coordinates
+	198, // 371: cognix.multi_agent.v1.Message.WebSearch.Status.searching:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Searching
+	199, // 372: cognix.multi_agent.v1.Message.WebSearch.Status.success:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Success
+	337, // 373: cognix.multi_agent.v1.Message.WebSearch.Status.error:type_name -> google.protobuf.Empty
+	200, // 374: cognix.multi_agent.v1.Message.WebSearch.Status.Success.pages:type_name -> cognix.multi_agent.v1.Message.WebSearch.Status.Success.SearchedPage
+	202, // 375: cognix.multi_agent.v1.Message.WebFetch.Status.fetching:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Fetching
+	203, // 376: cognix.multi_agent.v1.Message.WebFetch.Status.success:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Success
+	337, // 377: cognix.multi_agent.v1.Message.WebFetch.Status.error:type_name -> google.protobuf.Empty
+	204, // 378: cognix.multi_agent.v1.Message.WebFetch.Status.Success.pages:type_name -> cognix.multi_agent.v1.Message.WebFetch.Status.Success.FetchedPage
+	205, // 379: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.pull_request:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PullRequestArtifact
+	206, // 380: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.screenshot:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ScreenshotArtifact
+	208, // 381: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.plan:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PlanArtifact
+	207, // 382: cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact.file:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.FileArtifact
+	205, // 383: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.pull_request:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.PullRequestArtifact
+	206, // 384: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.screenshot:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ScreenshotArtifact
+	207, // 385: cognix.multi_agent.v1.Message.ArtifactEvent.ArtifactCreated.file:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.FileArtifact
+	209, // 386: cognix.multi_agent.v1.Message.ArtifactEvent.ForkArtifacts.artifacts:type_name -> cognix.multi_agent.v1.Message.ArtifactEvent.ConversationArtifact
+	355, // 387: cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccess.files:type_name -> cognix.multi_agent.v1.FileContent
+	215, // 388: cognix.multi_agent.v1.ReadFilesResult.TextFilesSuccess.failed_reads:type_name -> cognix.multi_agent.v1.ReadFilesResult.FailedRead
+	352, // 389: cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess.files:type_name -> cognix.multi_agent.v1.AnyFileContent
+	215, // 390: cognix.multi_agent.v1.ReadFilesResult.AnyFilesSuccess.failed_reads:type_name -> cognix.multi_agent.v1.ReadFilesResult.FailedRead
+	355, // 391: cognix.multi_agent.v1.SearchCodebaseResult.Success.files:type_name -> cognix.multi_agent.v1.FileContent
+	355, // 392: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.updated_files:type_name -> cognix.multi_agent.v1.FileContent
+	221, // 393: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.updated_files_v2:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success.UpdatedFileContent
+	222, // 394: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.deleted_files:type_name -> cognix.multi_agent.v1.ApplyFileDiffsResult.Success.DeletedFile
+	355, // 395: cognix.multi_agent.v1.ApplyFileDiffsResult.Success.UpdatedFileContent.file:type_name -> cognix.multi_agent.v1.FileContent
+	226, // 396: cognix.multi_agent.v1.GrepResult.Success.matched_files:type_name -> cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch
+	227, // 397: cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch.matched_lines:type_name -> cognix.multi_agent.v1.GrepResult.Success.GrepFileMatch.GrepLineMatch
+	232, // 398: cognix.multi_agent.v1.FileGlobV2Result.Success.matched_files:type_name -> cognix.multi_agent.v1.FileGlobV2Result.Success.FileGlobMatch
+	26,  // 399: cognix.multi_agent.v1.ReadMCPResourceResult.Success.contents:type_name -> cognix.multi_agent.v1.MCPResourceContent
+	241, // 400: cognix.multi_agent.v1.CallMCPToolResult.Success.results:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result
+	242, // 401: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.text:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Text
+	243, // 402: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.image:type_name -> cognix.multi_agent.v1.CallMCPToolResult.Success.Result.Image
+	26,  // 403: cognix.multi_agent.v1.CallMCPToolResult.Success.Result.resource:type_name -> cognix.multi_agent.v1.MCPResourceContent
+	356, // 404: cognix.multi_agent.v1.ReadDocumentsResult.Success.documents:type_name -> cognix.multi_agent.v1.DocumentContent
+	356, // 405: cognix.multi_agent.v1.EditDocumentsResult.Success.updated_documents:type_name -> cognix.multi_agent.v1.DocumentContent
+	356, // 406: cognix.multi_agent.v1.CreateDocumentsResult.Success.created_documents:type_name -> cognix.multi_agent.v1.DocumentContent
+	63,  // 407: cognix.multi_agent.v1.UseComputerResult.Success.screenshot:type_name -> cognix.multi_agent.v1.RawImage
+	42,  // 408: cognix.multi_agent.v1.UseComputerResult.Success.cursor_position:type_name -> cognix.multi_agent.v1.Coordinates
+	65,  // 409: cognix.multi_agent.v1.UseComputerResult.Success.windows:type_name -> cognix.multi_agent.v1.WindowInfo
+	254, // 410: cognix.multi_agent.v1.UseComputerResult.Success.captured_window:type_name -> cognix.multi_agent.v1.UseComputerResult.Success.CapturedWindow
+	355, // 411: cognix.multi_agent.v1.ReadSkillResult.Success.content:type_name -> cognix.multi_agent.v1.FileContent
+	45,  // 412: cognix.multi_agent.v1.RequestComputerUseResult.Approved.screen_dimensions:type_name -> cognix.multi_agent.v1.ScreenDimensions
+	63,  // 413: cognix.multi_agent.v1.RequestComputerUseResult.Approved.initial_screenshot:type_name -> cognix.multi_agent.v1.RawImage
+	10,  // 414: cognix.multi_agent.v1.RequestComputerUseResult.Approved.platform:type_name -> cognix.multi_agent.v1.RequestComputerUseResult.Approved.Platform
+	65,  // 415: cognix.multi_agent.v1.RequestComputerUseResult.Approved.windows:type_name -> cognix.multi_agent.v1.WindowInfo
+	0,   // 416: cognix.multi_agent.v1.StartAgent.LifecycleSubscription.event_types:type_name -> cognix.multi_agent.v1.LifecycleEventType
+	337, // 417: cognix.multi_agent.v1.StartAgent.ExecutionMode.local:type_name -> google.protobuf.Empty
+	264, // 418: cognix.multi_agent.v1.StartAgent.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.StartAgent.ExecutionMode.Remote
+	0,   // 419: cognix.multi_agent.v1.StartAgentV2.LifecycleSubscription.event_types:type_name -> cognix.multi_agent.v1.LifecycleEventType
+	270, // 420: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.local:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Local
+	271, // 421: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote
+	269, // 422: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Local.harness:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Harness
+	339, // 423: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote.skills:type_name -> cognix.multi_agent.v1.SkillRef
+	269, // 424: cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Remote.harness:type_name -> cognix.multi_agent.v1.StartAgentV2.ExecutionMode.Harness
+	276, // 425: cognix.multi_agent.v1.AskUserQuestion.MultipleChoice.options:type_name -> cognix.multi_agent.v1.AskUserQuestion.Option
+	277, // 426: cognix.multi_agent.v1.AskUserQuestion.Question.multiple_choice:type_name -> cognix.multi_agent.v1.AskUserQuestion.MultipleChoice
+	281, // 427: cognix.multi_agent.v1.AskUserQuestionResult.Success.answers:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem
+	282, // 428: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.multiple_choice:type_name -> cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.MultipleChoiceAnswer
+	337, // 429: cognix.multi_agent.v1.AskUserQuestionResult.AnswerItem.skipped:type_name -> google.protobuf.Empty
+	289, // 430: cognix.multi_agent.v1.RunAgents.AgentRunConfig.metadata:type_name -> cognix.multi_agent.v1.RunAgents.AgentRunConfig.MetadataEntry
+	293, // 431: cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff.diffs:type_name -> cognix.multi_agent.v1.PassiveSuggestionResultType.CodeDiff.Diff
+	332, // 432: cognix.multi_agent.v1.StartRecordingResult.Success.started_at:type_name -> google.protobuf.Timestamp
+	295, // 433: cognix.multi_agent.v1.StartRecordingResult.Success.settings:type_name -> cognix.multi_agent.v1.StartRecordingResult.CaptureSettings
+	347, // 434: cognix.multi_agent.v1.StopRecordingResult.Success.duration:type_name -> google.protobuf.Duration
+	11,  // 435: cognix.multi_agent.v1.StopRecordingResult.Success.completion_status:type_name -> cognix.multi_agent.v1.StopRecordingResult.CompletionStatus
+	305, // 436: cognix.multi_agent.v1.RunAgentsResult.Launched.agents:type_name -> cognix.multi_agent.v1.RunAgentsResult.AgentOutcome
+	80,  // 437: cognix.multi_agent.v1.RunAgentsResult.Launched.resolved_harness:type_name -> cognix.multi_agent.v1.Harness
+	337, // 438: cognix.multi_agent.v1.RunAgentsResult.Launched.local:type_name -> google.protobuf.Empty
+	308, // 439: cognix.multi_agent.v1.RunAgentsResult.Launched.remote:type_name -> cognix.multi_agent.v1.RunAgentsResult.Launched.Remote
+	306, // 440: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.launched:type_name -> cognix.multi_agent.v1.RunAgentsResult.LaunchedAgent
+	307, // 441: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.failed:type_name -> cognix.multi_agent.v1.RunAgentsResult.FailedAgent
+	80,  // 442: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.harness:type_name -> cognix.multi_agent.v1.Harness
+	309, // 443: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.execution_mode:type_name -> cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode
+	337, // 444: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.local:type_name -> google.protobuf.Empty
+	310, // 445: cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.remote:type_name -> cognix.multi_agent.v1.RunAgentsResult.AgentOutcome.ExecutionMode.Remote
+	317, // 446: cognix.multi_agent.v1.ExternalMessage.Slack.thread_history:type_name -> cognix.multi_agent.v1.ExternalMessage.Slack.ThreadMessage
+	447, // [447:447] is the sub-list for method output_type
+	447, // [447:447] is the sub-list for method input_type
+	447, // [447:447] is the sub-list for extension type_name
+	447, // [447:447] is the sub-list for extension extendee
+	0,   // [0:447] is the sub-list for field type_name
 }
 
 func init() { file_task_proto_init() }
@@ -48250,6 +48402,7 @@ func file_task_proto_init() {
 	}
 	file_task_proto_msgTypes[66].OneofWrappers = []any{
 		(*externalMessage_Slack_)(nil),
+		(*externalMessage_Github_)(nil),
 	}
 	file_task_proto_msgTypes[67].OneofWrappers = []any{
 		(*userQueryOrigin_CognixClient_)(nil),
@@ -48508,7 +48661,7 @@ func file_task_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_task_proto_rawDesc), len(file_task_proto_rawDesc)),
 			NumEnums:      12,
-			NumMessages:   319,
+			NumMessages:   320,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
