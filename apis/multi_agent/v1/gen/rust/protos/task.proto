@@ -73,6 +73,7 @@ enum LifecycleEventType {
   LIFECYCLE_EVENT_TYPE_IN_PROGRESS = 7;
   LIFECYCLE_EVENT_TYPE_SUCCEEDED = 8;
   LIFECYCLE_EVENT_TYPE_FAILED = 9;
+  LIFECYCLE_EVENT_TYPE_WAITING = 10;
 }
 
 // A generic event emitted by an agent and routed to other agents.
@@ -98,12 +99,15 @@ message AgentEvent {
       google.protobuf.Empty idle = 4 [deprecated = true];
       // Deprecated: use in_progress instead. Restart is no longer distinguished from start.
       google.protobuf.Empty restarted = 5 [deprecated = true];
-      google.protobuf.Empty cancelled = 6;
+      Cancelled cancelled = 6;
       Blocked blocked = 7;
       google.protobuf.Empty in_progress = 8;
       google.protobuf.Empty succeeded = 9;
       Failed failed = 10;
+      google.protobuf.Empty waiting = 11;
     }
+
+    message Cancelled { string reason = 1; }
 
     message Errored {
       string stage = 1;
@@ -180,6 +184,7 @@ message Message {
   // For output messages, this is the timestamp the server finished the response
   // for the request.
   google.protobuf.Timestamp timestamp = 14;
+  repeated FetchedMemory fetched_memories = 30;
 
   // An opaque payload that the client should simply roundtrip.
   string server_message_data = 7;
@@ -283,6 +288,9 @@ message Message {
     UserQueryMode mode = 4;
 
     AgentType intended_agent = 5;
+    UserQueryOrigin origin = 6;
+    QueryAuthor author = 7;
+    ExternalMessage source_message = 8;
   }
 
   // System queries represent prompts from the Cognix client that were
@@ -297,6 +305,7 @@ message Message {
       CloneRepository clone_repository = 6;
       SummarizeConversation summarize_conversation = 7;
       FetchReviewComments fetch_review_comments = 8;
+      HandoffRehydration handoff_rehydration = 9;
     }
 
     InputContext context = 2;
@@ -334,6 +343,19 @@ message Message {
   message CreateNewProject { string query = 1 [ (sensitive) = true ]; }
 
   message CloneRepository { string url = 1 [ (sensitive) = true ]; }
+
+  message HandoffRehydration { string instructions = 1 [ (sensitive) = true ]; }
+
+  message FetchedMemory {
+    string memory_id = 1;
+    string content = 2 [ (sensitive) = true ];
+    string memory_store_id = 3;
+    oneof source {
+      Conversation conversation = 4;
+    }
+
+    message Conversation { string conversation_id = 1; }
+  }
 
   // A user-requested summarization.
   message SummarizeConversation {
@@ -388,6 +410,8 @@ message Message {
 
   // Tool call message type
   message ToolCall {
+    reserved 29, 33;
+
     string tool_call_id = 1;
 
     // The specific tool being called
@@ -420,12 +444,10 @@ message Message {
       ReadSkill read_skill = 26;
       RequestComputerUse request_computer_use = 27;
       FetchConversation fetch_conversation = 28;
-      StartAgent start_agent = 29;
       SendMessageToAgent send_message_to_agent = 30;
       TransferShellCommandControlToUser transfer_shell_command_control_to_user =
           31;
       AskUserQuestion ask_user_question = 32;
-      StartAgentV2 start_agent_v2 = 33;
       UploadFileArtifact upload_file_artifact = 34;
       RunAgents run_agents = 35;
       StartRecording start_recording = 36;
@@ -694,6 +716,7 @@ message Message {
       // If set, this should match the `id` of an MCPServer in the request's
       // MCPContext.
       string server_id = 3;
+      McpServerIdentity server_identity = 4;
     }
 
     // A tool call to suggest a prompt for the user to run.
@@ -754,9 +777,10 @@ message Message {
       message ConversationSearchMetadata {
         // The natural language query describing what to find in conversation history.
         string query = 1;
-        // The ID of the conversation being searched. Empty when searching the
-        // current conversation.
-        string conversation_id = 2;
+        oneof target {
+          string conversation_id = 2;
+          string agent_run_id = 3;
+        }
       }
     }
 
@@ -878,6 +902,8 @@ message Message {
           KeyUp key_up = 8;
         }
 
+        ComputerUseTarget target = 9;
+
         enum MouseButton {
           LEFT = 0;
           RIGHT = 1;
@@ -970,6 +996,7 @@ message Message {
   // Entry in the message log representing the result of a tool call.
   message ToolCallResult {
     reserved 13;     // Removed: RefineResult - no longer used by client
+    reserved 33, 37;  // Removed: StartAgentResult and StartAgentV2Result
     reserved refine; // Field name also reserved for field masks
 
     string tool_call_id = 1;
@@ -1010,18 +1037,17 @@ message Message {
       ReadSkillResult read_skill = 30;
       RequestComputerUseResult request_computer_use_result = 31;
       FetchConversationResult fetch_conversation = 32;
-      StartAgentResult start_agent = 33;
       SendMessageToAgentResult send_message_to_agent = 34;
       TransferShellCommandControlToUserResult
           transfer_shell_command_control_to_user = 35;
       AskUserQuestionResult ask_user_question = 36;
-      StartAgentV2Result start_agent_v2 = 37;
       UploadFileArtifactResult upload_file_artifact = 38;
       RunAgentsResult run_agents_result = 39;
       StartRecordingResult start_recording = 40;
       StopRecordingResult stop_recording = 41;
       NarrateResult narrate = 42;
       WaitForEventsResult wait_for_events = 43;
+      DeniedByHook denied_by_hook = 44;
     }
 
     // Result of a server-side tool call.
@@ -1178,6 +1204,7 @@ message Message {
     string model_id = 1;
     string model_display_name = 2;
     bool is_fallback = 3;
+    google.protobuf.Timestamp prompt_cache_expires_at = 4;
   }
 }
 
@@ -1218,7 +1245,10 @@ message ReadFilesResult {
     Error error = 2;
   }
 
-  message TextFilesSuccess { repeated FileContent files = 1; }
+  message TextFilesSuccess {
+    repeated FileContent files = 1;
+    repeated FailedRead failed_reads = 2;
+  }
 
   message AnyFilesSuccess {
     repeated AnyFileContent files = 1;
@@ -2170,13 +2200,109 @@ message OrchestrationStatus {
   message Disapproved {}
 }
 
+message OrchestrationConfigUpdate {
+  string plan_id = 1;
+  OrchestrationConfig config = 2;
+  OrchestrationStatus status = 3;
+}
+
+message DeniedByHook { string reason = 1 [ (sensitive) = true ]; }
+
+message McpServerIdentity {
+  string display_name = 1;
+  string managed_server_uid = 2;
+  McpIntegration integration = 3;
+}
+
+enum McpIntegration {
+  MCP_INTEGRATION_UNSPECIFIED = 0;
+  MCP_INTEGRATION_LINEAR = 1;
+  MCP_INTEGRATION_SLACK = 2;
+  MCP_INTEGRATION_JIRA = 3;
+  MCP_INTEGRATION_LINEAR_AGENT_SESSION = 4;
+  MCP_INTEGRATION_GITHUB = 5;
+}
+
+message CognixUser {
+  string uid = 1;
+  string email = 2;
+  string team_uid = 3;
+}
+
+enum IdentityResolution {
+  IDENTITY_RESOLUTION_UNSPECIFIED = 0;
+  IDENTITY_RESOLUTION_UNRESOLVED = 1;
+  IDENTITY_RESOLUTION_CLIENT_SESSION = 2;
+  IDENTITY_RESOLUTION_API_KEY = 3;
+  IDENTITY_RESOLUTION_EXTERNAL_ACCOUNT_BINDING = 4;
+  IDENTITY_RESOLUTION_EMAIL_MATCH = 5;
+}
+
+message QueryAuthor {
+  oneof principal {
+    CognixUser user = 1;
+  }
+  IdentityResolution resolution = 2;
+}
+
+message ExternalUser {
+  string id = 1;
+  bool is_bot = 2;
+}
+
+message ExternalMessage {
+  string body = 1 [ (sensitive) = true ];
+  ExternalUser sender = 2;
+  oneof platform {
+    Slack slack = 3;
+  }
+
+  message Slack {
+    string channel_id = 1;
+    string thread_ts = 2;
+    repeated ThreadMessage thread_history = 3;
+    string reaction = 4;
+
+    message ThreadMessage { string text = 1 [ (sensitive) = true ]; }
+  }
+}
+
+message UserQueryOrigin {
+  oneof variant {
+    CognixClient cognix_client = 1;
+    PublicApi public_api = 2;
+    ExternalPlatform external_platform = 3;
+    ParentAgent parent_agent = 4;
+    Schedule schedule = 5;
+    Automation automation = 6;
+    AgentMessageWake agent_message_wake = 7;
+    ServerSynthesized server_synthesized = 8;
+  }
+
+  message CognixClient {}
+  message PublicApi {}
+  message ExternalPlatform {}
+  message ParentAgent {}
+  message Schedule {}
+  message Automation { string matched_event_kind = 1; }
+  message AgentMessageWake { uint32 message_count = 1; }
+  message ServerSynthesized { string reason = 1; }
+}
+
 message Harness {
   oneof variant {
-    google.protobuf.Empty cognix = 1;
-    google.protobuf.Empty claude_code = 2;
-    google.protobuf.Empty open_code = 3;
-    google.protobuf.Empty gemini = 4;
-    google.protobuf.Empty codex = 5;
-    google.protobuf.Empty pi = 6;
+    Cognix cognix = 1;
+    ClaudeCode claude_code = 2;
+    OpenCode open_code = 3;
+    Gemini gemini = 4;
+    Codex codex = 5;
+    Pi pi = 6;
   }
+
+  message Cognix {}
+  message ClaudeCode {}
+  message OpenCode {}
+  message Gemini {}
+  message Codex {}
+  message Pi {}
 }

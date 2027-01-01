@@ -76,6 +76,9 @@ message Request {
       map<string, Attachment> referenced_attachments = 2;
       UserQueryMode mode = 3;
       AgentType intended_agent = 4;
+      UserQueryOrigin origin = 5;
+      QueryAuthor author = 6;
+      ExternalMessage source_message = 7;
     }
 
     // Initial query to spawn the CLI (long-running command) subagent on a running command.
@@ -114,6 +117,8 @@ message Request {
 
           // Resolution of a passive suggestion that should be brought into context.
           PassiveSuggestionResultInput passive_suggestion_result = 6;
+          OrchestrationConfigUpdate orchestration_config_update = 7;
+          AgentWake agent_wake = 8;
         }
       }
 
@@ -138,6 +143,8 @@ message Request {
       message PassiveSuggestionResultInput {
         PassiveSuggestionResultType result = 1;
       }
+
+      message AgentWake {}
     }
 
     // Tool call result
@@ -184,6 +191,7 @@ message Request {
         StopRecordingResult stop_recording = 36;
         NarrateResult narrate = 37;
         WaitForEventsResult wait_for_events = 38;
+        DeniedByHook denied_by_hook = 39;
       }
     }
 
@@ -444,6 +452,14 @@ message Request {
     bool supports_orchestration_v2 = 27;
 
     CustomModelProviders custom_model_providers = 28;
+    bool supports_create_file_overwrite = 29;
+    bool supports_orchestration_runners = 30;
+    bool supports_background_computer_use = 31;
+    bool supports_stored_screenshots = 32;
+    bool supports_server_side_agent_message_injection = 33;
+    bool supports_chatgpt_subscription_error = 34;
+    bool supports_chatgpt_subscription_copy_text = 35;
+    CustomModelRouters custom_model_routers = 36;
 
     message ModelConfig {
       // The LLM of preference for general tasks.
@@ -463,7 +479,7 @@ message Request {
 
       // User-selected max input-token context window for the base model.
       // Zero or unset means "use the model's default max".
-      int32 base_model_context_window_limit = 6;
+      uint32 base_model_context_window_limit = 6;
     }
 
     message ApiKeys {
@@ -481,6 +497,7 @@ message Request {
 
       string grok_oauth_access_token = 7 [ (sensitive) = true ];
       GoogleCloudCredentials google_cloud_credentials = 8;
+      bool skip_chatgpt_subscription = 9;
 
       message AWSCredentials {
         string access_key = 1 [ (sensitive) = true ];
@@ -505,15 +522,45 @@ message Request {
       }
 
       message CustomModel {
-        string name = 1;
-        string alias = 2;
-        string config_key = 3;
+        string slug = 1;
+        string config_key = 2;
+        string reasoning_effort = 3;
       }
 
       enum CustomEndpointSchema {
         OPENAI_CHAT_COMPLETIONS = 0;
         OPENAI_RESPONSES = 1;
         ANTHROPIC_MESSAGES = 2;
+      }
+    }
+
+    message CustomModelRouters {
+      repeated CustomModelRouter routers = 1;
+
+      message CustomModelRouter {
+        string config_key = 1;
+        string name = 2;
+        oneof router {
+          ComplexityBasedRouter complexity = 3;
+          PromptBasedRouter prompt = 4;
+        }
+      }
+
+      message ComplexityBasedRouter {
+        string default = 1;
+        string easy = 2;
+        string medium = 3;
+        string hard = 4;
+      }
+
+      message PromptBasedRouter {
+        string default = 1;
+        repeated PromptRule rules = 2;
+
+        message PromptRule {
+          string rule = 1;
+          string model = 2;
+        }
       }
     }
   }
@@ -551,6 +598,7 @@ message Request {
 
       // Unique identifier for this MCP server.
       string id = 5;
+      McpServerIdentity identity = 6;
 
       // Resources provided by this server.
       repeated MCPResource resources = 3;

@@ -12,6 +12,7 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	_ "google.golang.org/protobuf/types/gofeaturespb"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
 	reflect "reflect"
 	unsafe "unsafe"
@@ -27,13 +28,14 @@ const (
 type LLMProvider int32
 
 const (
-	LLMProvider_LLM_PROVIDER_UNKNOWN     LLMProvider = 0
-	LLMProvider_LLM_PROVIDER_ANTHROPIC   LLMProvider = 1
-	LLMProvider_LLM_PROVIDER_OPENAI      LLMProvider = 2
-	LLMProvider_LLM_PROVIDER_GOOGLE      LLMProvider = 3
-	LLMProvider_LLM_PROVIDER_XAI         LLMProvider = 4
-	LLMProvider_LLM_PROVIDER_OPENROUTER  LLMProvider = 5
-	LLMProvider_LLM_PROVIDER_AWS_BEDROCK LLMProvider = 6
+	LLMProvider_LLM_PROVIDER_UNKNOWN           LLMProvider = 0
+	LLMProvider_LLM_PROVIDER_ANTHROPIC         LLMProvider = 1
+	LLMProvider_LLM_PROVIDER_OPENAI            LLMProvider = 2
+	LLMProvider_LLM_PROVIDER_GOOGLE            LLMProvider = 3
+	LLMProvider_LLM_PROVIDER_XAI               LLMProvider = 4
+	LLMProvider_LLM_PROVIDER_OPENROUTER        LLMProvider = 5
+	LLMProvider_LLM_PROVIDER_AWS_BEDROCK       LLMProvider = 6
+	LLMProvider_LLM_PROVIDER_GEMINI_ENTERPRISE LLMProvider = 7
 )
 
 // Enum value maps for LLMProvider.
@@ -46,15 +48,17 @@ var (
 		4: "LLM_PROVIDER_XAI",
 		5: "LLM_PROVIDER_OPENROUTER",
 		6: "LLM_PROVIDER_AWS_BEDROCK",
+		7: "LLM_PROVIDER_GEMINI_ENTERPRISE",
 	}
 	LLMProvider_value = map[string]int32{
-		"LLM_PROVIDER_UNKNOWN":     0,
-		"LLM_PROVIDER_ANTHROPIC":   1,
-		"LLM_PROVIDER_OPENAI":      2,
-		"LLM_PROVIDER_GOOGLE":      3,
-		"LLM_PROVIDER_XAI":         4,
-		"LLM_PROVIDER_OPENROUTER":  5,
-		"LLM_PROVIDER_AWS_BEDROCK": 6,
+		"LLM_PROVIDER_UNKNOWN":           0,
+		"LLM_PROVIDER_ANTHROPIC":         1,
+		"LLM_PROVIDER_OPENAI":            2,
+		"LLM_PROVIDER_GOOGLE":            3,
+		"LLM_PROVIDER_XAI":               4,
+		"LLM_PROVIDER_OPENROUTER":        5,
+		"LLM_PROVIDER_AWS_BEDROCK":       6,
+		"LLM_PROVIDER_GEMINI_ENTERPRISE": 7,
 	}
 )
 
@@ -1353,6 +1357,15 @@ func (x *ResponseEvent_StreamFinished) GetInvalidApiKey() *ResponseEvent_StreamF
 	return nil
 }
 
+func (x *ResponseEvent_StreamFinished) GetChatgptSubscriptionError() *ResponseEvent_StreamFinished_ChatGptSubscriptionError {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Reason.(*responseEvent_StreamFinished_ChatgptSubscriptionError); ok {
+			return x.ChatgptSubscriptionError
+		}
+	}
+	return nil
+}
+
 func (x *ResponseEvent_StreamFinished) GetTokenUsage() []*ResponseEvent_StreamFinished_TokenUsage {
 	if x != nil {
 		if x.xxx_hidden_TokenUsage != nil {
@@ -1454,6 +1467,14 @@ func (x *ResponseEvent_StreamFinished) SetInvalidApiKey(v *ResponseEvent_StreamF
 	x.xxx_hidden_Reason = &responseEvent_StreamFinished_InvalidApiKey_{v}
 }
 
+func (x *ResponseEvent_StreamFinished) SetChatgptSubscriptionError(v *ResponseEvent_StreamFinished_ChatGptSubscriptionError) {
+	if v == nil {
+		x.xxx_hidden_Reason = nil
+		return
+	}
+	x.xxx_hidden_Reason = &responseEvent_StreamFinished_ChatgptSubscriptionError{v}
+}
+
 func (x *ResponseEvent_StreamFinished) SetTokenUsage(v []*ResponseEvent_StreamFinished_TokenUsage) {
 	x.xxx_hidden_TokenUsage = &v
 }
@@ -1546,6 +1567,14 @@ func (x *ResponseEvent_StreamFinished) HasInvalidApiKey() bool {
 	return ok
 }
 
+func (x *ResponseEvent_StreamFinished) HasChatgptSubscriptionError() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Reason.(*responseEvent_StreamFinished_ChatgptSubscriptionError)
+	return ok
+}
+
 func (x *ResponseEvent_StreamFinished) HasShouldRefreshModelConfig() bool {
 	if x == nil {
 		return false
@@ -1626,6 +1655,12 @@ func (x *ResponseEvent_StreamFinished) ClearInvalidApiKey() {
 	}
 }
 
+func (x *ResponseEvent_StreamFinished) ClearChatgptSubscriptionError() {
+	if _, ok := x.xxx_hidden_Reason.(*responseEvent_StreamFinished_ChatgptSubscriptionError); ok {
+		x.xxx_hidden_Reason = nil
+	}
+}
+
 func (x *ResponseEvent_StreamFinished) ClearShouldRefreshModelConfig() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
 	x.xxx_hidden_ShouldRefreshModelConfig = false
@@ -1652,6 +1687,7 @@ const ResponseEvent_StreamFinished_ContextWindowExceeded_case case_ResponseEvent
 const ResponseEvent_StreamFinished_LlmUnavailable_case case_ResponseEvent_StreamFinished_Reason = 6
 const ResponseEvent_StreamFinished_InternalError_case case_ResponseEvent_StreamFinished_Reason = 7
 const ResponseEvent_StreamFinished_InvalidApiKey_case case_ResponseEvent_StreamFinished_Reason = 12
+const ResponseEvent_StreamFinished_ChatgptSubscriptionError_case case_ResponseEvent_StreamFinished_Reason = 14
 
 func (x *ResponseEvent_StreamFinished) WhichReason() case_ResponseEvent_StreamFinished_Reason {
 	if x == nil {
@@ -1674,6 +1710,8 @@ func (x *ResponseEvent_StreamFinished) WhichReason() case_ResponseEvent_StreamFi
 		return ResponseEvent_StreamFinished_InternalError_case
 	case *responseEvent_StreamFinished_InvalidApiKey_:
 		return ResponseEvent_StreamFinished_InvalidApiKey_case
+	case *responseEvent_StreamFinished_ChatgptSubscriptionError:
+		return ResponseEvent_StreamFinished_ChatgptSubscriptionError_case
 	default:
 		return ResponseEvent_StreamFinished_Reason_not_set_case
 	}
@@ -1683,14 +1721,15 @@ type ResponseEvent_StreamFinished_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
 	// Fields of oneof xxx_hidden_Reason:
-	Other                 *ResponseEvent_StreamFinished_Other
-	Done                  *ResponseEvent_StreamFinished_Done
-	MaxTokenLimit         *ResponseEvent_StreamFinished_ReachedMaxTokenLimit
-	QuotaLimit            *ResponseEvent_StreamFinished_QuotaLimit
-	ContextWindowExceeded *ResponseEvent_StreamFinished_ContextWindowExceeded
-	LlmUnavailable        *ResponseEvent_StreamFinished_LLMUnavailable
-	InternalError         *ResponseEvent_StreamFinished_InternalError
-	InvalidApiKey         *ResponseEvent_StreamFinished_InvalidApiKey
+	Other                    *ResponseEvent_StreamFinished_Other
+	Done                     *ResponseEvent_StreamFinished_Done
+	MaxTokenLimit            *ResponseEvent_StreamFinished_ReachedMaxTokenLimit
+	QuotaLimit               *ResponseEvent_StreamFinished_QuotaLimit
+	ContextWindowExceeded    *ResponseEvent_StreamFinished_ContextWindowExceeded
+	LlmUnavailable           *ResponseEvent_StreamFinished_LLMUnavailable
+	InternalError            *ResponseEvent_StreamFinished_InternalError
+	InvalidApiKey            *ResponseEvent_StreamFinished_InvalidApiKey
+	ChatgptSubscriptionError *ResponseEvent_StreamFinished_ChatGptSubscriptionError
 	// -- end of xxx_hidden_Reason
 	// Internal-only field containing per-model token usage incurred in producing the response
 	// stream.
@@ -1733,6 +1772,9 @@ func (b0 ResponseEvent_StreamFinished_builder) Build() *ResponseEvent_StreamFini
 	}
 	if b.InvalidApiKey != nil {
 		x.xxx_hidden_Reason = &responseEvent_StreamFinished_InvalidApiKey_{b.InvalidApiKey}
+	}
+	if b.ChatgptSubscriptionError != nil {
+		x.xxx_hidden_Reason = &responseEvent_StreamFinished_ChatgptSubscriptionError{b.ChatgptSubscriptionError}
 	}
 	x.xxx_hidden_TokenUsage = &b.TokenUsage
 	if b.ShouldRefreshModelConfig != nil {
@@ -1791,6 +1833,10 @@ type responseEvent_StreamFinished_InvalidApiKey_ struct {
 	InvalidApiKey *ResponseEvent_StreamFinished_InvalidApiKey `protobuf:"bytes,12,opt,name=invalid_api_key,json=invalidApiKey,oneof"`
 }
 
+type responseEvent_StreamFinished_ChatgptSubscriptionError struct {
+	ChatgptSubscriptionError *ResponseEvent_StreamFinished_ChatGptSubscriptionError `protobuf:"bytes,14,opt,name=chatgpt_subscription_error,json=chatgptSubscriptionError,oneof"`
+}
+
 func (*responseEvent_StreamFinished_Other_) isResponseEvent_StreamFinished_Reason() {}
 
 func (*responseEvent_StreamFinished_Done_) isResponseEvent_StreamFinished_Reason() {}
@@ -1806,6 +1852,9 @@ func (*responseEvent_StreamFinished_LlmUnavailable) isResponseEvent_StreamFinish
 func (*responseEvent_StreamFinished_InternalError_) isResponseEvent_StreamFinished_Reason() {}
 
 func (*responseEvent_StreamFinished_InvalidApiKey_) isResponseEvent_StreamFinished_Reason() {}
+
+func (*responseEvent_StreamFinished_ChatgptSubscriptionError) isResponseEvent_StreamFinished_Reason() {
+}
 
 type ResponseEvent_StreamFinished_ConversationUsageMetadata struct {
 	state                               protoimpl.MessageState                                                          `protogen:"opaque.v1"`
@@ -2997,12 +3046,13 @@ func (b0 ResponseEvent_StreamFinished_RunCommandStats_builder) Build() *Response
 }
 
 type ResponseEvent_StreamFinished_RequestCost struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Exact       float32                `protobuf:"fixed32,1,opt,name=exact"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state                      protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Exact           float32                `protobuf:"fixed32,1,opt,name=exact"`
+	xxx_hidden_PlatformCredits float32                `protobuf:"fixed32,2,opt,name=platform_credits,json=platformCredits"`
+	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
+	XXX_presence               [1]uint32
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *ResponseEvent_StreamFinished_RequestCost) Reset() {
@@ -3037,9 +3087,21 @@ func (x *ResponseEvent_StreamFinished_RequestCost) GetExact() float32 {
 	return 0
 }
 
+func (x *ResponseEvent_StreamFinished_RequestCost) GetPlatformCredits() float32 {
+	if x != nil {
+		return x.xxx_hidden_PlatformCredits
+	}
+	return 0
+}
+
 func (x *ResponseEvent_StreamFinished_RequestCost) SetExact(v float32) {
 	x.xxx_hidden_Exact = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *ResponseEvent_StreamFinished_RequestCost) SetPlatformCredits(v float32) {
+	x.xxx_hidden_PlatformCredits = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
 }
 
 func (x *ResponseEvent_StreamFinished_RequestCost) HasExact() bool {
@@ -3049,16 +3111,29 @@ func (x *ResponseEvent_StreamFinished_RequestCost) HasExact() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
 }
 
+func (x *ResponseEvent_StreamFinished_RequestCost) HasPlatformCredits() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
 func (x *ResponseEvent_StreamFinished_RequestCost) ClearExact() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Exact = 0
+}
+
+func (x *ResponseEvent_StreamFinished_RequestCost) ClearPlatformCredits() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_PlatformCredits = 0
 }
 
 type ResponseEvent_StreamFinished_RequestCost_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
 	// The exact, fractional cost of the request.
-	Exact *float32
+	Exact           *float32
+	PlatformCredits *float32
 }
 
 func (b0 ResponseEvent_StreamFinished_RequestCost_builder) Build() *ResponseEvent_StreamFinished_RequestCost {
@@ -3066,9 +3141,173 @@ func (b0 ResponseEvent_StreamFinished_RequestCost_builder) Build() *ResponseEven
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Exact != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
 		x.xxx_hidden_Exact = *b.Exact
 	}
+	if b.PlatformCredits != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_PlatformCredits = *b.PlatformCredits
+	}
+	return m0
+}
+
+type ResponseEvent_StreamFinished_ChatGptSubscriptionError struct {
+	state                  protoimpl.MessageState                                           `protogen:"opaque.v1"`
+	xxx_hidden_Code        *string                                                          `protobuf:"bytes,1,opt,name=code"`
+	xxx_hidden_Title       *string                                                          `protobuf:"bytes,2,opt,name=title"`
+	xxx_hidden_Message     *string                                                          `protobuf:"bytes,3,opt,name=message"`
+	xxx_hidden_Actions     *[]*ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action `protobuf:"bytes,4,rep,name=actions"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) Reset() {
+	*x = ResponseEvent_StreamFinished_ChatGptSubscriptionError{}
+	mi := &file_response_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResponseEvent_StreamFinished_ChatGptSubscriptionError) ProtoMessage() {}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) ProtoReflect() protoreflect.Message {
+	mi := &file_response_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) GetCode() string {
+	if x != nil {
+		if x.xxx_hidden_Code != nil {
+			return *x.xxx_hidden_Code
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) GetTitle() string {
+	if x != nil {
+		if x.xxx_hidden_Title != nil {
+			return *x.xxx_hidden_Title
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) GetMessage() string {
+	if x != nil {
+		if x.xxx_hidden_Message != nil {
+			return *x.xxx_hidden_Message
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) GetActions() []*ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action {
+	if x != nil {
+		if x.xxx_hidden_Actions != nil {
+			return *x.xxx_hidden_Actions
+		}
+	}
+	return nil
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) SetCode(v string) {
+	x.xxx_hidden_Code = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) SetTitle(v string) {
+	x.xxx_hidden_Title = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) SetMessage(v string) {
+	x.xxx_hidden_Message = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) SetActions(v []*ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) {
+	x.xxx_hidden_Actions = &v
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) HasCode() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) HasTitle() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) HasMessage() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) ClearCode() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Code = nil
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) ClearTitle() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Title = nil
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError) ClearMessage() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Message = nil
+}
+
+type ResponseEvent_StreamFinished_ChatGptSubscriptionError_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Code    *string
+	Title   *string
+	Message *string
+	Actions []*ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action
+}
+
+func (b0 ResponseEvent_StreamFinished_ChatGptSubscriptionError_builder) Build() *ResponseEvent_StreamFinished_ChatGptSubscriptionError {
+	m0 := &ResponseEvent_StreamFinished_ChatGptSubscriptionError{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Code != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		x.xxx_hidden_Code = b.Code
+	}
+	if b.Title != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_Title = b.Title
+	}
+	if b.Message != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_Message = b.Message
+	}
+	x.xxx_hidden_Actions = &b.Actions
 	return m0
 }
 
@@ -3091,7 +3330,7 @@ type ResponseEvent_StreamFinished_TokenUsage struct {
 
 func (x *ResponseEvent_StreamFinished_TokenUsage) Reset() {
 	*x = ResponseEvent_StreamFinished_TokenUsage{}
-	mi := &file_response_proto_msgTypes[12]
+	mi := &file_response_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3103,7 +3342,7 @@ func (x *ResponseEvent_StreamFinished_TokenUsage) String() string {
 func (*ResponseEvent_StreamFinished_TokenUsage) ProtoMessage() {}
 
 func (x *ResponseEvent_StreamFinished_TokenUsage) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[12]
+	mi := &file_response_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3322,7 +3561,7 @@ type ResponseEvent_StreamFinished_Other struct {
 
 func (x *ResponseEvent_StreamFinished_Other) Reset() {
 	*x = ResponseEvent_StreamFinished_Other{}
-	mi := &file_response_proto_msgTypes[13]
+	mi := &file_response_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3334,7 +3573,7 @@ func (x *ResponseEvent_StreamFinished_Other) String() string {
 func (*ResponseEvent_StreamFinished_Other) ProtoMessage() {}
 
 func (x *ResponseEvent_StreamFinished_Other) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[13]
+	mi := &file_response_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3365,7 +3604,7 @@ type ResponseEvent_StreamFinished_Done struct {
 
 func (x *ResponseEvent_StreamFinished_Done) Reset() {
 	*x = ResponseEvent_StreamFinished_Done{}
-	mi := &file_response_proto_msgTypes[14]
+	mi := &file_response_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3377,7 +3616,7 @@ func (x *ResponseEvent_StreamFinished_Done) String() string {
 func (*ResponseEvent_StreamFinished_Done) ProtoMessage() {}
 
 func (x *ResponseEvent_StreamFinished_Done) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[14]
+	mi := &file_response_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3408,7 +3647,7 @@ type ResponseEvent_StreamFinished_ReachedMaxTokenLimit struct {
 
 func (x *ResponseEvent_StreamFinished_ReachedMaxTokenLimit) Reset() {
 	*x = ResponseEvent_StreamFinished_ReachedMaxTokenLimit{}
-	mi := &file_response_proto_msgTypes[15]
+	mi := &file_response_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3420,7 +3659,7 @@ func (x *ResponseEvent_StreamFinished_ReachedMaxTokenLimit) String() string {
 func (*ResponseEvent_StreamFinished_ReachedMaxTokenLimit) ProtoMessage() {}
 
 func (x *ResponseEvent_StreamFinished_ReachedMaxTokenLimit) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[15]
+	mi := &file_response_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3451,7 +3690,7 @@ type ResponseEvent_StreamFinished_QuotaLimit struct {
 
 func (x *ResponseEvent_StreamFinished_QuotaLimit) Reset() {
 	*x = ResponseEvent_StreamFinished_QuotaLimit{}
-	mi := &file_response_proto_msgTypes[16]
+	mi := &file_response_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3463,7 +3702,7 @@ func (x *ResponseEvent_StreamFinished_QuotaLimit) String() string {
 func (*ResponseEvent_StreamFinished_QuotaLimit) ProtoMessage() {}
 
 func (x *ResponseEvent_StreamFinished_QuotaLimit) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[16]
+	mi := &file_response_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3494,7 +3733,7 @@ type ResponseEvent_StreamFinished_ContextWindowExceeded struct {
 
 func (x *ResponseEvent_StreamFinished_ContextWindowExceeded) Reset() {
 	*x = ResponseEvent_StreamFinished_ContextWindowExceeded{}
-	mi := &file_response_proto_msgTypes[17]
+	mi := &file_response_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3506,7 +3745,7 @@ func (x *ResponseEvent_StreamFinished_ContextWindowExceeded) String() string {
 func (*ResponseEvent_StreamFinished_ContextWindowExceeded) ProtoMessage() {}
 
 func (x *ResponseEvent_StreamFinished_ContextWindowExceeded) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[17]
+	mi := &file_response_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3537,7 +3776,7 @@ type ResponseEvent_StreamFinished_LLMUnavailable struct {
 
 func (x *ResponseEvent_StreamFinished_LLMUnavailable) Reset() {
 	*x = ResponseEvent_StreamFinished_LLMUnavailable{}
-	mi := &file_response_proto_msgTypes[18]
+	mi := &file_response_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3549,7 +3788,7 @@ func (x *ResponseEvent_StreamFinished_LLMUnavailable) String() string {
 func (*ResponseEvent_StreamFinished_LLMUnavailable) ProtoMessage() {}
 
 func (x *ResponseEvent_StreamFinished_LLMUnavailable) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[18]
+	mi := &file_response_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3584,7 +3823,7 @@ type ResponseEvent_StreamFinished_InvalidApiKey struct {
 
 func (x *ResponseEvent_StreamFinished_InvalidApiKey) Reset() {
 	*x = ResponseEvent_StreamFinished_InvalidApiKey{}
-	mi := &file_response_proto_msgTypes[19]
+	mi := &file_response_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3596,7 +3835,7 @@ func (x *ResponseEvent_StreamFinished_InvalidApiKey) String() string {
 func (*ResponseEvent_StreamFinished_InvalidApiKey) ProtoMessage() {}
 
 func (x *ResponseEvent_StreamFinished_InvalidApiKey) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[19]
+	mi := &file_response_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3693,7 +3932,7 @@ type ResponseEvent_StreamFinished_InternalError struct {
 
 func (x *ResponseEvent_StreamFinished_InternalError) Reset() {
 	*x = ResponseEvent_StreamFinished_InternalError{}
-	mi := &file_response_proto_msgTypes[20]
+	mi := &file_response_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3705,7 +3944,7 @@ func (x *ResponseEvent_StreamFinished_InternalError) String() string {
 func (*ResponseEvent_StreamFinished_InternalError) ProtoMessage() {}
 
 func (x *ResponseEvent_StreamFinished_InternalError) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[20]
+	mi := &file_response_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3772,7 +4011,7 @@ type ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment
 
 func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) Reset() {
 	*x = ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment{}
-	mi := &file_response_proto_msgTypes[24]
+	mi := &file_response_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3784,7 +4023,7 @@ func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSeg
 func (*ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) ProtoMessage() {}
 
 func (x *ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[24]
+	mi := &file_response_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3867,6 +4106,460 @@ func (b0 ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSeg
 	return m0
 }
 
+type ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action struct {
+	state                  protoimpl.MessageState                                              `protogen:"opaque.v1"`
+	xxx_hidden_Label       *string                                                             `protobuf:"bytes,1,opt,name=label"`
+	xxx_hidden_Kind        isResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind `protobuf_oneof:"kind"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) Reset() {
+	*x = ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action{}
+	mi := &file_response_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) ProtoMessage() {}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) ProtoReflect() protoreflect.Message {
+	mi := &file_response_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) GetLabel() string {
+	if x != nil {
+		if x.xxx_hidden_Label != nil {
+			return *x.xxx_hidden_Label
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) GetRetry() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry); ok {
+			return x.Retry
+		}
+	}
+	return nil
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) GetContinueWithCognixCredits() *emptypb.Empty {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits); ok {
+			return x.ContinueWithCognixCredits
+		}
+	}
+	return nil
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) GetOpenUrl() *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_); ok {
+			return x.OpenUrl
+		}
+	}
+	return nil
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) GetCopyText() *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_); ok {
+			return x.CopyText
+		}
+	}
+	return nil
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) SetLabel(v string) {
+	x.xxx_hidden_Label = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) SetRetry(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &responseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry{v}
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) SetContinueWithCognixCredits(v *emptypb.Empty) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &responseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits{v}
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) SetOpenUrl(v *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &responseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_{v}
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) SetCopyText(v *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &responseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_{v}
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) HasLabel() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) HasKind() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Kind != nil
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) HasRetry() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry)
+	return ok
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) HasContinueWithCognixCredits() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits)
+	return ok
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) HasOpenUrl() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_)
+	return ok
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) HasCopyText() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_)
+	return ok
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) ClearLabel() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Label = nil
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) ClearKind() {
+	x.xxx_hidden_Kind = nil
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) ClearRetry() {
+	if _, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) ClearContinueWithCognixCredits() {
+	if _, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) ClearOpenUrl() {
+	if _, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) ClearCopyText() {
+	if _, ok := x.xxx_hidden_Kind.(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+const ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind_not_set_case case_ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind = 0
+const ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry_case case_ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind = 2
+const ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits_case case_ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind = 3
+const ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_case case_ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind = 4
+const ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_case case_ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind = 5
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action) WhichKind() case_ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind {
+	if x == nil {
+		return ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind_not_set_case
+	}
+	switch x.xxx_hidden_Kind.(type) {
+	case *responseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry:
+		return ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry_case
+	case *responseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits:
+		return ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits_case
+	case *responseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_:
+		return ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_case
+	case *responseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_:
+		return ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_case
+	default:
+		return ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind_not_set_case
+	}
+}
+
+type ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Label *string
+	// Fields of oneof xxx_hidden_Kind:
+	Retry                     *emptypb.Empty
+	ContinueWithCognixCredits *emptypb.Empty
+	OpenUrl                   *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl
+	CopyText                  *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText
+	// -- end of xxx_hidden_Kind
+}
+
+func (b0 ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_builder) Build() *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action {
+	m0 := &ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Label != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		x.xxx_hidden_Label = b.Label
+	}
+	if b.Retry != nil {
+		x.xxx_hidden_Kind = &responseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry{b.Retry}
+	}
+	if b.ContinueWithCognixCredits != nil {
+		x.xxx_hidden_Kind = &responseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits{b.ContinueWithCognixCredits}
+	}
+	if b.OpenUrl != nil {
+		x.xxx_hidden_Kind = &responseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_{b.OpenUrl}
+	}
+	if b.CopyText != nil {
+		x.xxx_hidden_Kind = &responseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_{b.CopyText}
+	}
+	return m0
+}
+
+type case_ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind protoreflect.FieldNumber
+
+func (x case_ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind) String() string {
+	md := file_response_proto_msgTypes[27].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind interface {
+	isResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind()
+}
+
+type responseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry struct {
+	Retry *emptypb.Empty `protobuf:"bytes,2,opt,name=retry,oneof"`
+}
+
+type responseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits struct {
+	ContinueWithCognixCredits *emptypb.Empty `protobuf:"bytes,3,opt,name=continue_with_cognix_credits,json=continueWithCognixCredits,oneof"`
+}
+
+type responseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_ struct {
+	OpenUrl *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl `protobuf:"bytes,4,opt,name=open_url,json=openUrl,oneof"`
+}
+
+type responseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_ struct {
+	CopyText *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText `protobuf:"bytes,5,opt,name=copy_text,json=copyText,oneof"`
+}
+
+func (*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry) isResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind() {
+}
+
+func (*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits) isResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind() {
+}
+
+func (*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_) isResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind() {
+}
+
+func (*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_) isResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_Kind() {
+}
+
+type ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Url         *string                `protobuf:"bytes,1,opt,name=url"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl) Reset() {
+	*x = ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl{}
+	mi := &file_response_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl) ProtoMessage() {}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl) ProtoReflect() protoreflect.Message {
+	mi := &file_response_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl) GetUrl() string {
+	if x != nil {
+		if x.xxx_hidden_Url != nil {
+			return *x.xxx_hidden_Url
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl) SetUrl(v string) {
+	x.xxx_hidden_Url = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl) HasUrl() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl) ClearUrl() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Url = nil
+}
+
+type ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Url *string
+}
+
+func (b0 ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_builder) Build() *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl {
+	m0 := &ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Url != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Url = b.Url
+	}
+	return m0
+}
+
+type ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Text        *string                `protobuf:"bytes,1,opt,name=text"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText) Reset() {
+	*x = ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText{}
+	mi := &file_response_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText) ProtoMessage() {}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText) ProtoReflect() protoreflect.Message {
+	mi := &file_response_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText) GetText() string {
+	if x != nil {
+		if x.xxx_hidden_Text != nil {
+			return *x.xxx_hidden_Text
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText) SetText(v string) {
+	x.xxx_hidden_Text = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 1)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText) HasText() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText) ClearText() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Text = nil
+}
+
+type ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Text *string
+}
+
+func (b0 ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_builder) Build() *ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText {
+	m0 := &ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Text != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 1)
+		x.xxx_hidden_Text = b.Text
+	}
+	return m0
+}
+
 // Create task action
 type ClientAction_CreateTask struct {
 	state           protoimpl.MessageState `protogen:"opaque.v1"`
@@ -3877,7 +4570,7 @@ type ClientAction_CreateTask struct {
 
 func (x *ClientAction_CreateTask) Reset() {
 	*x = ClientAction_CreateTask{}
-	mi := &file_response_proto_msgTypes[26]
+	mi := &file_response_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3889,7 +4582,7 @@ func (x *ClientAction_CreateTask) String() string {
 func (*ClientAction_CreateTask) ProtoMessage() {}
 
 func (x *ClientAction_CreateTask) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[26]
+	mi := &file_response_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3948,7 +4641,7 @@ type ClientAction_UpdateTaskServerData struct {
 
 func (x *ClientAction_UpdateTaskServerData) Reset() {
 	*x = ClientAction_UpdateTaskServerData{}
-	mi := &file_response_proto_msgTypes[27]
+	mi := &file_response_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3960,7 +4653,7 @@ func (x *ClientAction_UpdateTaskServerData) String() string {
 func (*ClientAction_UpdateTaskServerData) ProtoMessage() {}
 
 func (x *ClientAction_UpdateTaskServerData) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[27]
+	mi := &file_response_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4060,7 +4753,7 @@ type ClientAction_UpdateTaskDescription struct {
 
 func (x *ClientAction_UpdateTaskDescription) Reset() {
 	*x = ClientAction_UpdateTaskDescription{}
-	mi := &file_response_proto_msgTypes[28]
+	mi := &file_response_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4072,7 +4765,7 @@ func (x *ClientAction_UpdateTaskDescription) String() string {
 func (*ClientAction_UpdateTaskDescription) ProtoMessage() {}
 
 func (x *ClientAction_UpdateTaskDescription) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[28]
+	mi := &file_response_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4172,7 +4865,7 @@ type ClientAction_AddMessagesToTask struct {
 
 func (x *ClientAction_AddMessagesToTask) Reset() {
 	*x = ClientAction_AddMessagesToTask{}
-	mi := &file_response_proto_msgTypes[29]
+	mi := &file_response_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4184,7 +4877,7 @@ func (x *ClientAction_AddMessagesToTask) String() string {
 func (*ClientAction_AddMessagesToTask) ProtoMessage() {}
 
 func (x *ClientAction_AddMessagesToTask) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[29]
+	mi := &file_response_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4268,7 +4961,7 @@ type ClientAction_UpdateTaskMessage struct {
 
 func (x *ClientAction_UpdateTaskMessage) Reset() {
 	*x = ClientAction_UpdateTaskMessage{}
-	mi := &file_response_proto_msgTypes[30]
+	mi := &file_response_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4280,7 +4973,7 @@ func (x *ClientAction_UpdateTaskMessage) String() string {
 func (*ClientAction_UpdateTaskMessage) ProtoMessage() {}
 
 func (x *ClientAction_UpdateTaskMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[30]
+	mi := &file_response_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4398,7 +5091,7 @@ type ClientAction_AppendToMessageContent struct {
 
 func (x *ClientAction_AppendToMessageContent) Reset() {
 	*x = ClientAction_AppendToMessageContent{}
-	mi := &file_response_proto_msgTypes[31]
+	mi := &file_response_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4410,7 +5103,7 @@ func (x *ClientAction_AppendToMessageContent) String() string {
 func (*ClientAction_AppendToMessageContent) ProtoMessage() {}
 
 func (x *ClientAction_AppendToMessageContent) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[31]
+	mi := &file_response_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4528,7 +5221,7 @@ type ClientAction_UpdateTaskSummary struct {
 
 func (x *ClientAction_UpdateTaskSummary) Reset() {
 	*x = ClientAction_UpdateTaskSummary{}
-	mi := &file_response_proto_msgTypes[32]
+	mi := &file_response_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4540,7 +5233,7 @@ func (x *ClientAction_UpdateTaskSummary) String() string {
 func (*ClientAction_UpdateTaskSummary) ProtoMessage() {}
 
 func (x *ClientAction_UpdateTaskSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[32]
+	mi := &file_response_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4638,7 +5331,7 @@ type ClientAction_BeginTransaction struct {
 
 func (x *ClientAction_BeginTransaction) Reset() {
 	*x = ClientAction_BeginTransaction{}
-	mi := &file_response_proto_msgTypes[33]
+	mi := &file_response_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4650,7 +5343,7 @@ func (x *ClientAction_BeginTransaction) String() string {
 func (*ClientAction_BeginTransaction) ProtoMessage() {}
 
 func (x *ClientAction_BeginTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[33]
+	mi := &file_response_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4682,7 +5375,7 @@ type ClientAction_CommitTransaction struct {
 
 func (x *ClientAction_CommitTransaction) Reset() {
 	*x = ClientAction_CommitTransaction{}
-	mi := &file_response_proto_msgTypes[34]
+	mi := &file_response_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4694,7 +5387,7 @@ func (x *ClientAction_CommitTransaction) String() string {
 func (*ClientAction_CommitTransaction) ProtoMessage() {}
 
 func (x *ClientAction_CommitTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[34]
+	mi := &file_response_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4726,7 +5419,7 @@ type ClientAction_RollbackTransaction struct {
 
 func (x *ClientAction_RollbackTransaction) Reset() {
 	*x = ClientAction_RollbackTransaction{}
-	mi := &file_response_proto_msgTypes[35]
+	mi := &file_response_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4738,7 +5431,7 @@ func (x *ClientAction_RollbackTransaction) String() string {
 func (*ClientAction_RollbackTransaction) ProtoMessage() {}
 
 func (x *ClientAction_RollbackTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[35]
+	mi := &file_response_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4773,7 +5466,7 @@ type ClientAction_StartNewConversation struct {
 
 func (x *ClientAction_StartNewConversation) Reset() {
 	*x = ClientAction_StartNewConversation{}
-	mi := &file_response_proto_msgTypes[36]
+	mi := &file_response_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4785,7 +5478,7 @@ func (x *ClientAction_StartNewConversation) String() string {
 func (*ClientAction_StartNewConversation) ProtoMessage() {}
 
 func (x *ClientAction_StartNewConversation) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[36]
+	mi := &file_response_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4858,7 +5551,7 @@ type ClientAction_MoveMessagesToNewTask struct {
 
 func (x *ClientAction_MoveMessagesToNewTask) Reset() {
 	*x = ClientAction_MoveMessagesToNewTask{}
-	mi := &file_response_proto_msgTypes[37]
+	mi := &file_response_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4870,7 +5563,7 @@ func (x *ClientAction_MoveMessagesToNewTask) String() string {
 func (*ClientAction_MoveMessagesToNewTask) ProtoMessage() {}
 
 func (x *ClientAction_MoveMessagesToNewTask) ProtoReflect() protoreflect.Message {
-	mi := &file_response_proto_msgTypes[37]
+	mi := &file_response_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5069,8 +5762,8 @@ var File_response_proto protoreflect.FileDescriptor
 
 const file_response_proto_rawDesc = "" +
 	"\n" +
-	"\x0eresponse.proto\x12\x15cognix.multi_agent.v1\x1a google/protobuf/field_mask.proto\x1a!google/protobuf/go_features.proto\x1a\roptions.proto\x1a\x11suggestions.proto\x1a\n" +
-	"task.proto\x1a\vusage.proto\"\x9c2\n" +
+	"\x0eresponse.proto\x12\x15cognix.multi_agent.v1\x1a google/protobuf/field_mask.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a!google/protobuf/go_features.proto\x1a\roptions.proto\x1a\x11suggestions.proto\x1a\n" +
+	"task.proto\x1a\vusage.proto\"\x949\n" +
 	"\rResponseEvent\x12E\n" +
 	"\x04init\x18\x01 \x01(\v2/.cognix.multi_agent.v1.ResponseEvent.StreamInitH\x00R\x04init\x12[\n" +
 	"\x0eclient_actions\x18\x02 \x01(\v22.cognix.multi_agent.v1.ResponseEvent.ClientActionsH\x00R\rclientActions\x12Q\n" +
@@ -5082,7 +5775,7 @@ const file_response_proto_rawDesc = "" +
 	"request_id\x18\x02 \x01(\tR\trequestId\x12\x15\n" +
 	"\x06run_id\x18\x03 \x01(\tR\x05runId\x1aN\n" +
 	"\rClientActions\x12=\n" +
-	"\aactions\x18\x01 \x03(\v2#.cognix.multi_agent.v1.ClientActionR\aactions\x1a\xce.\n" +
+	"\aactions\x18\x01 \x03(\v2#.cognix.multi_agent.v1.ClientActionR\aactions\x1a\xc65\n" +
 	"\x0eStreamFinished\x12Q\n" +
 	"\x05other\x18\x01 \x01(\v29.cognix.multi_agent.v1.ResponseEvent.StreamFinished.OtherH\x00R\x05other\x12N\n" +
 	"\x04done\x18\x02 \x01(\v28.cognix.multi_agent.v1.ResponseEvent.StreamFinished.DoneH\x00R\x04done\x12r\n" +
@@ -5092,7 +5785,8 @@ const file_response_proto_rawDesc = "" +
 	"\x17context_window_exceeded\x18\x05 \x01(\v2I.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ContextWindowExceededH\x00R\x15contextWindowExceeded\x12m\n" +
 	"\x0fllm_unavailable\x18\x06 \x01(\v2B.cognix.multi_agent.v1.ResponseEvent.StreamFinished.LLMUnavailableH\x00R\x0ellmUnavailable\x12j\n" +
 	"\x0einternal_error\x18\a \x01(\v2A.cognix.multi_agent.v1.ResponseEvent.StreamFinished.InternalErrorH\x00R\rinternalError\x12k\n" +
-	"\x0finvalid_api_key\x18\f \x01(\v2A.cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKeyH\x00R\rinvalidApiKey\x12e\n" +
+	"\x0finvalid_api_key\x18\f \x01(\v2A.cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKeyH\x00R\rinvalidApiKey\x12\x8c\x01\n" +
+	"\x1achatgpt_subscription_error\x18\x0e \x01(\v2L.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionErrorH\x00R\x18chatgptSubscriptionError\x12e\n" +
 	"\vtoken_usage\x18\b \x03(\v2>.cognix.multi_agent.v1.ResponseEvent.StreamFinished.TokenUsageB\x04\x88\xb5\x18\x01R\n" +
 	"tokenUsage\x12=\n" +
 	"\x1bshould_refresh_model_config\x18\t \x01(\bR\x18shouldRefreshModelConfig\x12b\n" +
@@ -5172,9 +5866,26 @@ const file_response_proto_rawDesc = "" +
 	"\rfiles_changed\x18\x04 \x01(\x05R\ffilesChanged\x1aR\n" +
 	"\x0fRunCommandStats\x12\x14\n" +
 	"\x05count\x18\x01 \x01(\x05R\x05count\x12)\n" +
-	"\x10command_executed\x18\x02 \x01(\x05R\x0fcommandExecuted\x1a#\n" +
+	"\x10command_executed\x18\x02 \x01(\x05R\x0fcommandExecuted\x1aN\n" +
 	"\vRequestCost\x12\x14\n" +
-	"\x05exact\x18\x01 \x01(\x02R\x05exact\x1a\xda\x01\n" +
+	"\x05exact\x18\x01 \x01(\x02R\x05exact\x12)\n" +
+	"\x10platform_credits\x18\x02 \x01(\x02R\x0fplatformCredits\x1a\xbb\x05\n" +
+	"\x18ChatGptSubscriptionError\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\x12m\n" +
+	"\aactions\x18\x04 \x03(\v2S.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.ActionR\aactions\x1a\xeb\x03\n" +
+	"\x06Action\x12\x14\n" +
+	"\x05label\x18\x01 \x01(\tR\x05label\x12.\n" +
+	"\x05retry\x18\x02 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x05retry\x12Y\n" +
+	"\x1ccontinue_with_cognix_credits\x18\x03 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x19continueWithCognixCredits\x12x\n" +
+	"\bopen_url\x18\x04 \x01(\v2[.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action.OpenUrlH\x00R\aopenUrl\x12{\n" +
+	"\tcopy_text\x18\x05 \x01(\v2\\.cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action.CopyTextH\x00R\bcopyText\x1a\x1b\n" +
+	"\aOpenUrl\x12\x10\n" +
+	"\x03url\x18\x01 \x01(\tR\x03url\x1a$\n" +
+	"\bCopyText\x12\x18\n" +
+	"\x04text\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\x04textB\x06\n" +
+	"\x04kind\x1a\xda\x01\n" +
 	"\n" +
 	"TokenUsage\x12\x19\n" +
 	"\bmodel_id\x18\x01 \x01(\tR\amodelId\x12\x1f\n" +
@@ -5251,7 +5962,7 @@ const file_response_proto_rawDesc = "" +
 	"\x0flast_message_id\x18\x04 \x01(\tR\rlastMessageId\x124\n" +
 	"\x16expected_message_count\x18\x05 \x01(\rR\x14expectedMessageCount\x12Q\n" +
 	"\x14replacement_messages\x18\x06 \x03(\v2\x1e.cognix.multi_agent.v1.MessageR\x13replacementMessagesB\b\n" +
-	"\x06actionJ\x04\b\x02\x10\x03R\x12update_task_status*\xc6\x01\n" +
+	"\x06actionJ\x04\b\x02\x10\x03R\x12update_task_status*\xea\x01\n" +
 	"\vLLMProvider\x12\x18\n" +
 	"\x14LLM_PROVIDER_UNKNOWN\x10\x00\x12\x1a\n" +
 	"\x16LLM_PROVIDER_ANTHROPIC\x10\x01\x12\x17\n" +
@@ -5259,10 +5970,11 @@ const file_response_proto_rawDesc = "" +
 	"\x13LLM_PROVIDER_GOOGLE\x10\x03\x12\x14\n" +
 	"\x10LLM_PROVIDER_XAI\x10\x04\x12\x1b\n" +
 	"\x17LLM_PROVIDER_OPENROUTER\x10\x05\x12\x1c\n" +
-	"\x18LLM_PROVIDER_AWS_BEDROCK\x10\x06BKZAgithub.com/nrelab/cognix-proto-apis/apis/multi_agent/v1/gen/go;v1\x92\x03\x05\xd2>\x02\x10\x03b\beditionsp\xe8\a"
+	"\x18LLM_PROVIDER_AWS_BEDROCK\x10\x06\x12\"\n" +
+	"\x1eLLM_PROVIDER_GEMINI_ENTERPRISE\x10\aBKZAgithub.com/nrelab/cognix-proto-apis/apis/multi_agent/v1/gen/go;v1\x92\x03\x05\xd2>\x02\x10\x03b\beditionsp\xe8\a"
 
 var file_response_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_response_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
+var file_response_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
 var file_response_proto_goTypes = []any{
 	(LLMProvider)(0), // 0: cognix.multi_agent.v1.LLMProvider
 	(ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegmentType)(0), // 1: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegmentType
@@ -5278,107 +5990,118 @@ var file_response_proto_goTypes = []any{
 	(*ResponseEvent_StreamFinished_ApplyFileDiffStats)(nil),        // 11: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ApplyFileDiffStats
 	(*ResponseEvent_StreamFinished_RunCommandStats)(nil),           // 12: cognix.multi_agent.v1.ResponseEvent.StreamFinished.RunCommandStats
 	(*ResponseEvent_StreamFinished_RequestCost)(nil),               // 13: cognix.multi_agent.v1.ResponseEvent.StreamFinished.RequestCost
-	(*ResponseEvent_StreamFinished_TokenUsage)(nil),                // 14: cognix.multi_agent.v1.ResponseEvent.StreamFinished.TokenUsage
-	(*ResponseEvent_StreamFinished_Other)(nil),                     // 15: cognix.multi_agent.v1.ResponseEvent.StreamFinished.Other
-	(*ResponseEvent_StreamFinished_Done)(nil),                      // 16: cognix.multi_agent.v1.ResponseEvent.StreamFinished.Done
-	(*ResponseEvent_StreamFinished_ReachedMaxTokenLimit)(nil),      // 17: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ReachedMaxTokenLimit
-	(*ResponseEvent_StreamFinished_QuotaLimit)(nil),                // 18: cognix.multi_agent.v1.ResponseEvent.StreamFinished.QuotaLimit
-	(*ResponseEvent_StreamFinished_ContextWindowExceeded)(nil),     // 19: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ContextWindowExceeded
-	(*ResponseEvent_StreamFinished_LLMUnavailable)(nil),            // 20: cognix.multi_agent.v1.ResponseEvent.StreamFinished.LLMUnavailable
-	(*ResponseEvent_StreamFinished_InvalidApiKey)(nil),             // 21: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey
-	(*ResponseEvent_StreamFinished_InternalError)(nil),             // 22: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InternalError
-	nil, // 23: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry
-	nil, // 24: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry
-	nil, // 25: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CustomEndpointTokenUsageEntry
-	(*ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment)(nil), // 26: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegment
-	nil,                             // 27: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.TokenUsageByCategoryEntry
-	(*ClientAction_CreateTask)(nil), // 28: cognix.multi_agent.v1.ClientAction.CreateTask
-	(*ClientAction_UpdateTaskServerData)(nil),   // 29: cognix.multi_agent.v1.ClientAction.UpdateTaskServerData
-	(*ClientAction_UpdateTaskDescription)(nil),  // 30: cognix.multi_agent.v1.ClientAction.UpdateTaskDescription
-	(*ClientAction_AddMessagesToTask)(nil),      // 31: cognix.multi_agent.v1.ClientAction.AddMessagesToTask
-	(*ClientAction_UpdateTaskMessage)(nil),      // 32: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage
-	(*ClientAction_AppendToMessageContent)(nil), // 33: cognix.multi_agent.v1.ClientAction.AppendToMessageContent
-	(*ClientAction_UpdateTaskSummary)(nil),      // 34: cognix.multi_agent.v1.ClientAction.UpdateTaskSummary
-	(*ClientAction_BeginTransaction)(nil),       // 35: cognix.multi_agent.v1.ClientAction.BeginTransaction
-	(*ClientAction_CommitTransaction)(nil),      // 36: cognix.multi_agent.v1.ClientAction.CommitTransaction
-	(*ClientAction_RollbackTransaction)(nil),    // 37: cognix.multi_agent.v1.ClientAction.RollbackTransaction
-	(*ClientAction_StartNewConversation)(nil),   // 38: cognix.multi_agent.v1.ClientAction.StartNewConversation
-	(*ClientAction_MoveMessagesToNewTask)(nil),  // 39: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask
-	(*Suggestions)(nil),                         // 40: cognix.multi_agent.v1.Suggestions
-	(*RequestCharges)(nil),                      // 41: cognix.multi_agent.v1.RequestCharges
-	(*Task)(nil),                                // 42: cognix.multi_agent.v1.Task
-	(*Message)(nil),                             // 43: cognix.multi_agent.v1.Message
-	(*fieldmaskpb.FieldMask)(nil),               // 44: google.protobuf.FieldMask
+	(*ResponseEvent_StreamFinished_ChatGptSubscriptionError)(nil),  // 14: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError
+	(*ResponseEvent_StreamFinished_TokenUsage)(nil),                // 15: cognix.multi_agent.v1.ResponseEvent.StreamFinished.TokenUsage
+	(*ResponseEvent_StreamFinished_Other)(nil),                     // 16: cognix.multi_agent.v1.ResponseEvent.StreamFinished.Other
+	(*ResponseEvent_StreamFinished_Done)(nil),                      // 17: cognix.multi_agent.v1.ResponseEvent.StreamFinished.Done
+	(*ResponseEvent_StreamFinished_ReachedMaxTokenLimit)(nil),      // 18: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ReachedMaxTokenLimit
+	(*ResponseEvent_StreamFinished_QuotaLimit)(nil),                // 19: cognix.multi_agent.v1.ResponseEvent.StreamFinished.QuotaLimit
+	(*ResponseEvent_StreamFinished_ContextWindowExceeded)(nil),     // 20: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ContextWindowExceeded
+	(*ResponseEvent_StreamFinished_LLMUnavailable)(nil),            // 21: cognix.multi_agent.v1.ResponseEvent.StreamFinished.LLMUnavailable
+	(*ResponseEvent_StreamFinished_InvalidApiKey)(nil),             // 22: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey
+	(*ResponseEvent_StreamFinished_InternalError)(nil),             // 23: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InternalError
+	nil, // 24: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry
+	nil, // 25: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry
+	nil, // 26: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CustomEndpointTokenUsageEntry
+	(*ResponseEvent_StreamFinished_ConversationUsageMetadata_ContextWindowSegment)(nil), // 27: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegment
+	nil, // 28: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.TokenUsageByCategoryEntry
+	(*ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action)(nil),          // 29: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action
+	(*ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl)(nil),  // 30: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action.OpenUrl
+	(*ResponseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText)(nil), // 31: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action.CopyText
+	(*ClientAction_CreateTask)(nil),                                               // 32: cognix.multi_agent.v1.ClientAction.CreateTask
+	(*ClientAction_UpdateTaskServerData)(nil),                                     // 33: cognix.multi_agent.v1.ClientAction.UpdateTaskServerData
+	(*ClientAction_UpdateTaskDescription)(nil),                                    // 34: cognix.multi_agent.v1.ClientAction.UpdateTaskDescription
+	(*ClientAction_AddMessagesToTask)(nil),                                        // 35: cognix.multi_agent.v1.ClientAction.AddMessagesToTask
+	(*ClientAction_UpdateTaskMessage)(nil),                                        // 36: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage
+	(*ClientAction_AppendToMessageContent)(nil),                                   // 37: cognix.multi_agent.v1.ClientAction.AppendToMessageContent
+	(*ClientAction_UpdateTaskSummary)(nil),                                        // 38: cognix.multi_agent.v1.ClientAction.UpdateTaskSummary
+	(*ClientAction_BeginTransaction)(nil),                                         // 39: cognix.multi_agent.v1.ClientAction.BeginTransaction
+	(*ClientAction_CommitTransaction)(nil),                                        // 40: cognix.multi_agent.v1.ClientAction.CommitTransaction
+	(*ClientAction_RollbackTransaction)(nil),                                      // 41: cognix.multi_agent.v1.ClientAction.RollbackTransaction
+	(*ClientAction_StartNewConversation)(nil),                                     // 42: cognix.multi_agent.v1.ClientAction.StartNewConversation
+	(*ClientAction_MoveMessagesToNewTask)(nil),                                    // 43: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask
+	(*Suggestions)(nil),                                                           // 44: cognix.multi_agent.v1.Suggestions
+	(*RequestCharges)(nil),                                                        // 45: cognix.multi_agent.v1.RequestCharges
+	(*emptypb.Empty)(nil),                                                         // 46: google.protobuf.Empty
+	(*Task)(nil),                                                                  // 47: cognix.multi_agent.v1.Task
+	(*Message)(nil),                                                               // 48: cognix.multi_agent.v1.Message
+	(*fieldmaskpb.FieldMask)(nil),                                                 // 49: google.protobuf.FieldMask
 }
 var file_response_proto_depIdxs = []int32{
 	4,  // 0: cognix.multi_agent.v1.ResponseEvent.init:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamInit
 	5,  // 1: cognix.multi_agent.v1.ResponseEvent.client_actions:type_name -> cognix.multi_agent.v1.ResponseEvent.ClientActions
 	6,  // 2: cognix.multi_agent.v1.ResponseEvent.finished:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished
-	28, // 3: cognix.multi_agent.v1.ClientAction.create_task:type_name -> cognix.multi_agent.v1.ClientAction.CreateTask
-	31, // 4: cognix.multi_agent.v1.ClientAction.add_messages_to_task:type_name -> cognix.multi_agent.v1.ClientAction.AddMessagesToTask
-	32, // 5: cognix.multi_agent.v1.ClientAction.update_task_message:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskMessage
-	33, // 6: cognix.multi_agent.v1.ClientAction.append_to_message_content:type_name -> cognix.multi_agent.v1.ClientAction.AppendToMessageContent
-	40, // 7: cognix.multi_agent.v1.ClientAction.show_suggestions:type_name -> cognix.multi_agent.v1.Suggestions
-	34, // 8: cognix.multi_agent.v1.ClientAction.update_task_summary:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskSummary
-	30, // 9: cognix.multi_agent.v1.ClientAction.update_task_description:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskDescription
-	35, // 10: cognix.multi_agent.v1.ClientAction.begin_transaction:type_name -> cognix.multi_agent.v1.ClientAction.BeginTransaction
-	36, // 11: cognix.multi_agent.v1.ClientAction.commit_transaction:type_name -> cognix.multi_agent.v1.ClientAction.CommitTransaction
-	37, // 12: cognix.multi_agent.v1.ClientAction.rollback_transaction:type_name -> cognix.multi_agent.v1.ClientAction.RollbackTransaction
-	38, // 13: cognix.multi_agent.v1.ClientAction.start_new_conversation:type_name -> cognix.multi_agent.v1.ClientAction.StartNewConversation
-	29, // 14: cognix.multi_agent.v1.ClientAction.update_task_server_data:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskServerData
-	39, // 15: cognix.multi_agent.v1.ClientAction.move_messages_to_new_task:type_name -> cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask
+	32, // 3: cognix.multi_agent.v1.ClientAction.create_task:type_name -> cognix.multi_agent.v1.ClientAction.CreateTask
+	35, // 4: cognix.multi_agent.v1.ClientAction.add_messages_to_task:type_name -> cognix.multi_agent.v1.ClientAction.AddMessagesToTask
+	36, // 5: cognix.multi_agent.v1.ClientAction.update_task_message:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskMessage
+	37, // 6: cognix.multi_agent.v1.ClientAction.append_to_message_content:type_name -> cognix.multi_agent.v1.ClientAction.AppendToMessageContent
+	44, // 7: cognix.multi_agent.v1.ClientAction.show_suggestions:type_name -> cognix.multi_agent.v1.Suggestions
+	38, // 8: cognix.multi_agent.v1.ClientAction.update_task_summary:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskSummary
+	34, // 9: cognix.multi_agent.v1.ClientAction.update_task_description:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskDescription
+	39, // 10: cognix.multi_agent.v1.ClientAction.begin_transaction:type_name -> cognix.multi_agent.v1.ClientAction.BeginTransaction
+	40, // 11: cognix.multi_agent.v1.ClientAction.commit_transaction:type_name -> cognix.multi_agent.v1.ClientAction.CommitTransaction
+	41, // 12: cognix.multi_agent.v1.ClientAction.rollback_transaction:type_name -> cognix.multi_agent.v1.ClientAction.RollbackTransaction
+	42, // 13: cognix.multi_agent.v1.ClientAction.start_new_conversation:type_name -> cognix.multi_agent.v1.ClientAction.StartNewConversation
+	33, // 14: cognix.multi_agent.v1.ClientAction.update_task_server_data:type_name -> cognix.multi_agent.v1.ClientAction.UpdateTaskServerData
+	43, // 15: cognix.multi_agent.v1.ClientAction.move_messages_to_new_task:type_name -> cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask
 	3,  // 16: cognix.multi_agent.v1.ResponseEvent.ClientActions.actions:type_name -> cognix.multi_agent.v1.ClientAction
-	15, // 17: cognix.multi_agent.v1.ResponseEvent.StreamFinished.other:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.Other
-	16, // 18: cognix.multi_agent.v1.ResponseEvent.StreamFinished.done:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.Done
-	17, // 19: cognix.multi_agent.v1.ResponseEvent.StreamFinished.max_token_limit:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ReachedMaxTokenLimit
-	18, // 20: cognix.multi_agent.v1.ResponseEvent.StreamFinished.quota_limit:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.QuotaLimit
-	19, // 21: cognix.multi_agent.v1.ResponseEvent.StreamFinished.context_window_exceeded:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ContextWindowExceeded
-	20, // 22: cognix.multi_agent.v1.ResponseEvent.StreamFinished.llm_unavailable:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.LLMUnavailable
-	22, // 23: cognix.multi_agent.v1.ResponseEvent.StreamFinished.internal_error:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.InternalError
-	21, // 24: cognix.multi_agent.v1.ResponseEvent.StreamFinished.invalid_api_key:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey
-	14, // 25: cognix.multi_agent.v1.ResponseEvent.StreamFinished.token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.TokenUsage
-	13, // 26: cognix.multi_agent.v1.ResponseEvent.StreamFinished.request_cost:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.RequestCost
-	7,  // 27: cognix.multi_agent.v1.ResponseEvent.StreamFinished.conversation_usage_metadata:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata
-	41, // 28: cognix.multi_agent.v1.ResponseEvent.StreamFinished.request_charges:type_name -> cognix.multi_agent.v1.RequestCharges
-	8,  // 29: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
-	9,  // 30: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.tool_usage_metadata:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata
-	23, // 31: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.cognix_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry
-	24, // 32: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.byok_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry
-	25, // 33: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.custom_endpoint_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CustomEndpointTokenUsageEntry
-	26, // 34: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.context_window_segments:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegment
-	41, // 35: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.total_charges:type_name -> cognix.multi_agent.v1.RequestCharges
-	27, // 36: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.token_usage_by_category:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.TokenUsageByCategoryEntry
-	12, // 37: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.run_command_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.RunCommandStats
-	10, // 38: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_files_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	10, // 39: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.search_codebase_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	10, // 40: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.grep_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	10, // 41: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.file_glob_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	11, // 42: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.apply_file_diff_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ApplyFileDiffStats
-	10, // 43: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.write_to_long_running_shell_command_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	10, // 44: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_mcp_resource_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	10, // 45: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.call_mcp_tool_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	10, // 46: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.suggest_plan_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	10, // 47: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.suggest_create_plan_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	10, // 48: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_shell_command_output_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	10, // 49: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.use_computer_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
-	0,  // 50: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey.provider:type_name -> cognix.multi_agent.v1.LLMProvider
-	8,  // 51: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
-	8,  // 52: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
-	8,  // 53: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CustomEndpointTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
-	1,  // 54: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegment.segment_type:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegmentType
-	42, // 55: cognix.multi_agent.v1.ClientAction.CreateTask.task:type_name -> cognix.multi_agent.v1.Task
-	43, // 56: cognix.multi_agent.v1.ClientAction.AddMessagesToTask.messages:type_name -> cognix.multi_agent.v1.Message
-	43, // 57: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage.message:type_name -> cognix.multi_agent.v1.Message
-	44, // 58: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage.mask:type_name -> google.protobuf.FieldMask
-	43, // 59: cognix.multi_agent.v1.ClientAction.AppendToMessageContent.message:type_name -> cognix.multi_agent.v1.Message
-	44, // 60: cognix.multi_agent.v1.ClientAction.AppendToMessageContent.mask:type_name -> google.protobuf.FieldMask
-	42, // 61: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask.new_task:type_name -> cognix.multi_agent.v1.Task
-	43, // 62: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask.replacement_messages:type_name -> cognix.multi_agent.v1.Message
-	63, // [63:63] is the sub-list for method output_type
-	63, // [63:63] is the sub-list for method input_type
-	63, // [63:63] is the sub-list for extension type_name
-	63, // [63:63] is the sub-list for extension extendee
-	0,  // [0:63] is the sub-list for field type_name
+	16, // 17: cognix.multi_agent.v1.ResponseEvent.StreamFinished.other:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.Other
+	17, // 18: cognix.multi_agent.v1.ResponseEvent.StreamFinished.done:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.Done
+	18, // 19: cognix.multi_agent.v1.ResponseEvent.StreamFinished.max_token_limit:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ReachedMaxTokenLimit
+	19, // 20: cognix.multi_agent.v1.ResponseEvent.StreamFinished.quota_limit:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.QuotaLimit
+	20, // 21: cognix.multi_agent.v1.ResponseEvent.StreamFinished.context_window_exceeded:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ContextWindowExceeded
+	21, // 22: cognix.multi_agent.v1.ResponseEvent.StreamFinished.llm_unavailable:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.LLMUnavailable
+	23, // 23: cognix.multi_agent.v1.ResponseEvent.StreamFinished.internal_error:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.InternalError
+	22, // 24: cognix.multi_agent.v1.ResponseEvent.StreamFinished.invalid_api_key:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey
+	14, // 25: cognix.multi_agent.v1.ResponseEvent.StreamFinished.chatgpt_subscription_error:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError
+	15, // 26: cognix.multi_agent.v1.ResponseEvent.StreamFinished.token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.TokenUsage
+	13, // 27: cognix.multi_agent.v1.ResponseEvent.StreamFinished.request_cost:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.RequestCost
+	7,  // 28: cognix.multi_agent.v1.ResponseEvent.StreamFinished.conversation_usage_metadata:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata
+	45, // 29: cognix.multi_agent.v1.ResponseEvent.StreamFinished.request_charges:type_name -> cognix.multi_agent.v1.RequestCharges
+	8,  // 30: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
+	9,  // 31: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.tool_usage_metadata:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata
+	24, // 32: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.cognix_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry
+	25, // 33: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.byok_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry
+	26, // 34: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.custom_endpoint_token_usage:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CustomEndpointTokenUsageEntry
+	27, // 35: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.context_window_segments:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegment
+	45, // 36: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.total_charges:type_name -> cognix.multi_agent.v1.RequestCharges
+	28, // 37: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.token_usage_by_category:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage.TokenUsageByCategoryEntry
+	12, // 38: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.run_command_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.RunCommandStats
+	10, // 39: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_files_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 40: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.search_codebase_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 41: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.grep_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 42: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.file_glob_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	11, // 43: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.apply_file_diff_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ApplyFileDiffStats
+	10, // 44: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.write_to_long_running_shell_command_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 45: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_mcp_resource_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 46: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.call_mcp_tool_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 47: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.suggest_plan_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 48: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.suggest_create_plan_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 49: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.read_shell_command_output_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	10, // 50: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolUsageMetadata.use_computer_stats:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ToolCallStats
+	29, // 51: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.actions:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action
+	0,  // 52: cognix.multi_agent.v1.ResponseEvent.StreamFinished.InvalidApiKey.provider:type_name -> cognix.multi_agent.v1.LLMProvider
+	8,  // 53: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CognixTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
+	8,  // 54: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ByokTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
+	8,  // 55: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.CustomEndpointTokenUsageEntry.value:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ModelTokenUsage
+	1,  // 56: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegment.segment_type:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ConversationUsageMetadata.ContextWindowSegmentType
+	46, // 57: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action.retry:type_name -> google.protobuf.Empty
+	46, // 58: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action.continue_with_cognix_credits:type_name -> google.protobuf.Empty
+	30, // 59: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action.open_url:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action.OpenUrl
+	31, // 60: cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action.copy_text:type_name -> cognix.multi_agent.v1.ResponseEvent.StreamFinished.ChatGptSubscriptionError.Action.CopyText
+	47, // 61: cognix.multi_agent.v1.ClientAction.CreateTask.task:type_name -> cognix.multi_agent.v1.Task
+	48, // 62: cognix.multi_agent.v1.ClientAction.AddMessagesToTask.messages:type_name -> cognix.multi_agent.v1.Message
+	48, // 63: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage.message:type_name -> cognix.multi_agent.v1.Message
+	49, // 64: cognix.multi_agent.v1.ClientAction.UpdateTaskMessage.mask:type_name -> google.protobuf.FieldMask
+	48, // 65: cognix.multi_agent.v1.ClientAction.AppendToMessageContent.message:type_name -> cognix.multi_agent.v1.Message
+	49, // 66: cognix.multi_agent.v1.ClientAction.AppendToMessageContent.mask:type_name -> google.protobuf.FieldMask
+	47, // 67: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask.new_task:type_name -> cognix.multi_agent.v1.Task
+	48, // 68: cognix.multi_agent.v1.ClientAction.MoveMessagesToNewTask.replacement_messages:type_name -> cognix.multi_agent.v1.Message
+	69, // [69:69] is the sub-list for method output_type
+	69, // [69:69] is the sub-list for method input_type
+	69, // [69:69] is the sub-list for extension type_name
+	69, // [69:69] is the sub-list for extension extendee
+	0,  // [0:69] is the sub-list for field type_name
 }
 
 func init() { file_response_proto_init() }
@@ -5419,6 +6142,13 @@ func file_response_proto_init() {
 		(*responseEvent_StreamFinished_LlmUnavailable)(nil),
 		(*responseEvent_StreamFinished_InternalError_)(nil),
 		(*responseEvent_StreamFinished_InvalidApiKey_)(nil),
+		(*responseEvent_StreamFinished_ChatgptSubscriptionError)(nil),
+	}
+	file_response_proto_msgTypes[27].OneofWrappers = []any{
+		(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_Retry)(nil),
+		(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_ContinueWithCognixCredits)(nil),
+		(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_OpenUrl_)(nil),
+		(*responseEvent_StreamFinished_ChatGptSubscriptionError_Action_CopyText_)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -5426,7 +6156,7 @@ func file_response_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_response_proto_rawDesc), len(file_response_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   38,
+			NumMessages:   42,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

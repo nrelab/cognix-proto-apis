@@ -4,6 +4,7 @@ edition = "2023";
 package cognix.multi_agent.v1;
 
 import "google/protobuf/field_mask.proto";
+import "google/protobuf/empty.proto";
 import "google/protobuf/go_features.proto";
 
 import "options.proto";
@@ -69,6 +70,7 @@ message ResponseEvent {
       LLMUnavailable llm_unavailable = 6;
       InternalError internal_error = 7;
       InvalidApiKey invalid_api_key = 12;
+      ChatGptSubscriptionError chatgpt_subscription_error = 14;
     }
 
     // Internal-only field containing per-model token usage incurred in producing the response
@@ -198,6 +200,27 @@ message ResponseEvent {
     message RequestCost {
         // The exact, fractional cost of the request.
         float exact = 1;
+        float platform_credits = 2;
+    }
+
+    message ChatGptSubscriptionError {
+      string code = 1;
+      string title = 2;
+      string message = 3;
+      repeated Action actions = 4;
+
+      message Action {
+        string label = 1;
+        oneof kind {
+          google.protobuf.Empty retry = 2;
+          google.protobuf.Empty continue_with_cognix_credits = 3;
+          OpenUrl open_url = 4;
+          CopyText copy_text = 5;
+        }
+
+        message OpenUrl { string url = 1; }
+        message CopyText { string text = 1 [ (sensitive) = true ]; }
+      }
     }
 
     // We maintain this message type in addition to the more sparse ModelTokenUsage
@@ -358,4 +381,5 @@ enum LLMProvider {
   LLM_PROVIDER_XAI = 4;
   LLM_PROVIDER_OPENROUTER = 5;
   LLM_PROVIDER_AWS_BEDROCK = 6;
+  LLM_PROVIDER_GEMINI_ENTERPRISE = 7;
 }

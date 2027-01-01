@@ -22,6 +22,56 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type InputContext_Git_PullRequest_State int32
+
+const (
+	InputContext_Git_PullRequest_STATE_UNSPECIFIED InputContext_Git_PullRequest_State = 0
+	InputContext_Git_PullRequest_OPEN              InputContext_Git_PullRequest_State = 1
+	InputContext_Git_PullRequest_OPEN_DRAFT        InputContext_Git_PullRequest_State = 2
+	InputContext_Git_PullRequest_CLOSED            InputContext_Git_PullRequest_State = 3
+	InputContext_Git_PullRequest_MERGED            InputContext_Git_PullRequest_State = 4
+)
+
+// Enum value maps for InputContext_Git_PullRequest_State.
+var (
+	InputContext_Git_PullRequest_State_name = map[int32]string{
+		0: "STATE_UNSPECIFIED",
+		1: "OPEN",
+		2: "OPEN_DRAFT",
+		3: "CLOSED",
+		4: "MERGED",
+	}
+	InputContext_Git_PullRequest_State_value = map[string]int32{
+		"STATE_UNSPECIFIED": 0,
+		"OPEN":              1,
+		"OPEN_DRAFT":        2,
+		"CLOSED":            3,
+		"MERGED":            4,
+	}
+)
+
+func (x InputContext_Git_PullRequest_State) Enum() *InputContext_Git_PullRequest_State {
+	p := new(InputContext_Git_PullRequest_State)
+	*p = x
+	return p
+}
+
+func (x InputContext_Git_PullRequest_State) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (InputContext_Git_PullRequest_State) Descriptor() protoreflect.EnumDescriptor {
+	return file_input_context_proto_enumTypes[0].Descriptor()
+}
+
+func (InputContext_Git_PullRequest_State) Type() protoreflect.EnumType {
+	return &file_input_context_proto_enumTypes[0]
+}
+
+func (x InputContext_Git_PullRequest_State) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
 // Context that may be relevant to the input in a request.
 type InputContext struct {
 	state                               protoimpl.MessageState          `protogen:"opaque.v1"`
@@ -1203,9 +1253,11 @@ func (b0 InputContext_ProjectRules_builder) Build() *InputContext_ProjectRules {
 
 // Context about the repo in the user's working directory.
 type InputContext_Git struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Head        *string                `protobuf:"bytes,1,opt,name=head"`
-	xxx_hidden_Branch      *string                `protobuf:"bytes,2,opt,name=branch"`
+	state                  protoimpl.MessageState        `protogen:"opaque.v1"`
+	xxx_hidden_Head        *string                       `protobuf:"bytes,1,opt,name=head"`
+	xxx_hidden_Branch      *string                       `protobuf:"bytes,2,opt,name=branch"`
+	xxx_hidden_Repository  *InputContext_Git_Repository  `protobuf:"bytes,3,opt,name=repository"`
+	xxx_hidden_PullRequest *InputContext_Git_PullRequest `protobuf:"bytes,4,opt,name=pull_request,json=pullRequest"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
@@ -1257,14 +1309,36 @@ func (x *InputContext_Git) GetBranch() string {
 	return ""
 }
 
+func (x *InputContext_Git) GetRepository() *InputContext_Git_Repository {
+	if x != nil {
+		return x.xxx_hidden_Repository
+	}
+	return nil
+}
+
+func (x *InputContext_Git) GetPullRequest() *InputContext_Git_PullRequest {
+	if x != nil {
+		return x.xxx_hidden_PullRequest
+	}
+	return nil
+}
+
 func (x *InputContext_Git) SetHead(v string) {
 	x.xxx_hidden_Head = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
 }
 
 func (x *InputContext_Git) SetBranch(v string) {
 	x.xxx_hidden_Branch = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *InputContext_Git) SetRepository(v *InputContext_Git_Repository) {
+	x.xxx_hidden_Repository = v
+}
+
+func (x *InputContext_Git) SetPullRequest(v *InputContext_Git_PullRequest) {
+	x.xxx_hidden_PullRequest = v
 }
 
 func (x *InputContext_Git) HasHead() bool {
@@ -1281,6 +1355,20 @@ func (x *InputContext_Git) HasBranch() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
 }
 
+func (x *InputContext_Git) HasRepository() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Repository != nil
+}
+
+func (x *InputContext_Git) HasPullRequest() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_PullRequest != nil
+}
+
 func (x *InputContext_Git) ClearHead() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_Head = nil
@@ -1291,6 +1379,14 @@ func (x *InputContext_Git) ClearBranch() {
 	x.xxx_hidden_Branch = nil
 }
 
+func (x *InputContext_Git) ClearRepository() {
+	x.xxx_hidden_Repository = nil
+}
+
+func (x *InputContext_Git) ClearPullRequest() {
+	x.xxx_hidden_PullRequest = nil
+}
+
 type InputContext_Git_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
@@ -1298,7 +1394,9 @@ type InputContext_Git_builder struct {
 	Head *string
 	// The current branch name, populated only from `git symbolic-ref --short HEAD`.
 	// Empty/absent when in detached HEAD state.
-	Branch *string
+	Branch      *string
+	Repository  *InputContext_Git_Repository
+	PullRequest *InputContext_Git_PullRequest
 }
 
 func (b0 InputContext_Git_builder) Build() *InputContext_Git {
@@ -1306,13 +1404,15 @@ func (b0 InputContext_Git_builder) Build() *InputContext_Git {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Head != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 2)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
 		x.xxx_hidden_Head = b.Head
 	}
 	if b.Branch != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
 		x.xxx_hidden_Branch = b.Branch
 	}
+	x.xxx_hidden_Repository = b.Repository
+	x.xxx_hidden_PullRequest = b.PullRequest
 	return m0
 }
 
@@ -1434,11 +1534,328 @@ func (b0 InputContext_LspServersContext_builder) Build() *InputContext_LspServer
 	return m0
 }
 
+type InputContext_Git_Repository struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Name        *string                `protobuf:"bytes,1,opt,name=name"`
+	xxx_hidden_Owner       *string                `protobuf:"bytes,2,opt,name=owner"`
+	xxx_hidden_Host        *string                `protobuf:"bytes,3,opt,name=host"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *InputContext_Git_Repository) Reset() {
+	*x = InputContext_Git_Repository{}
+	mi := &file_input_context_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InputContext_Git_Repository) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InputContext_Git_Repository) ProtoMessage() {}
+
+func (x *InputContext_Git_Repository) ProtoReflect() protoreflect.Message {
+	mi := &file_input_context_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *InputContext_Git_Repository) GetName() string {
+	if x != nil {
+		if x.xxx_hidden_Name != nil {
+			return *x.xxx_hidden_Name
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *InputContext_Git_Repository) GetOwner() string {
+	if x != nil {
+		if x.xxx_hidden_Owner != nil {
+			return *x.xxx_hidden_Owner
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *InputContext_Git_Repository) GetHost() string {
+	if x != nil {
+		if x.xxx_hidden_Host != nil {
+			return *x.xxx_hidden_Host
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *InputContext_Git_Repository) SetName(v string) {
+	x.xxx_hidden_Name = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 3)
+}
+
+func (x *InputContext_Git_Repository) SetOwner(v string) {
+	x.xxx_hidden_Owner = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 3)
+}
+
+func (x *InputContext_Git_Repository) SetHost(v string) {
+	x.xxx_hidden_Host = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 3)
+}
+
+func (x *InputContext_Git_Repository) HasName() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *InputContext_Git_Repository) HasOwner() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *InputContext_Git_Repository) HasHost() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *InputContext_Git_Repository) ClearName() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Name = nil
+}
+
+func (x *InputContext_Git_Repository) ClearOwner() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Owner = nil
+}
+
+func (x *InputContext_Git_Repository) ClearHost() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Host = nil
+}
+
+type InputContext_Git_Repository_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Name  *string
+	Owner *string
+	Host  *string
+}
+
+func (b0 InputContext_Git_Repository_builder) Build() *InputContext_Git_Repository {
+	m0 := &InputContext_Git_Repository{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Name != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 3)
+		x.xxx_hidden_Name = b.Name
+	}
+	if b.Owner != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 3)
+		x.xxx_hidden_Owner = b.Owner
+	}
+	if b.Host != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 3)
+		x.xxx_hidden_Host = b.Host
+	}
+	return m0
+}
+
+type InputContext_Git_PullRequest struct {
+	state                  protoimpl.MessageState             `protogen:"opaque.v1"`
+	xxx_hidden_Number      int32                              `protobuf:"varint,1,opt,name=number"`
+	xxx_hidden_State       InputContext_Git_PullRequest_State `protobuf:"varint,2,opt,name=state,enum=cognix.multi_agent.v1.InputContext_Git_PullRequest_State"`
+	xxx_hidden_BaseBranch  *string                            `protobuf:"bytes,3,opt,name=base_branch,json=baseBranch"`
+	xxx_hidden_Url         *string                            `protobuf:"bytes,4,opt,name=url"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *InputContext_Git_PullRequest) Reset() {
+	*x = InputContext_Git_PullRequest{}
+	mi := &file_input_context_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InputContext_Git_PullRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InputContext_Git_PullRequest) ProtoMessage() {}
+
+func (x *InputContext_Git_PullRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_input_context_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *InputContext_Git_PullRequest) GetNumber() int32 {
+	if x != nil {
+		return x.xxx_hidden_Number
+	}
+	return 0
+}
+
+func (x *InputContext_Git_PullRequest) GetState() InputContext_Git_PullRequest_State {
+	if x != nil {
+		if protoimpl.X.Present(&(x.XXX_presence[0]), 1) {
+			return x.xxx_hidden_State
+		}
+	}
+	return InputContext_Git_PullRequest_STATE_UNSPECIFIED
+}
+
+func (x *InputContext_Git_PullRequest) GetBaseBranch() string {
+	if x != nil {
+		if x.xxx_hidden_BaseBranch != nil {
+			return *x.xxx_hidden_BaseBranch
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *InputContext_Git_PullRequest) GetUrl() string {
+	if x != nil {
+		if x.xxx_hidden_Url != nil {
+			return *x.xxx_hidden_Url
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *InputContext_Git_PullRequest) SetNumber(v int32) {
+	x.xxx_hidden_Number = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 4)
+}
+
+func (x *InputContext_Git_PullRequest) SetState(v InputContext_Git_PullRequest_State) {
+	x.xxx_hidden_State = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 4)
+}
+
+func (x *InputContext_Git_PullRequest) SetBaseBranch(v string) {
+	x.xxx_hidden_BaseBranch = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 4)
+}
+
+func (x *InputContext_Git_PullRequest) SetUrl(v string) {
+	x.xxx_hidden_Url = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 4)
+}
+
+func (x *InputContext_Git_PullRequest) HasNumber() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *InputContext_Git_PullRequest) HasState() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *InputContext_Git_PullRequest) HasBaseBranch() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *InputContext_Git_PullRequest) HasUrl() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *InputContext_Git_PullRequest) ClearNumber() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_Number = 0
+}
+
+func (x *InputContext_Git_PullRequest) ClearState() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_State = InputContext_Git_PullRequest_STATE_UNSPECIFIED
+}
+
+func (x *InputContext_Git_PullRequest) ClearBaseBranch() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_BaseBranch = nil
+}
+
+func (x *InputContext_Git_PullRequest) ClearUrl() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Url = nil
+}
+
+type InputContext_Git_PullRequest_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	Number     *int32
+	State      *InputContext_Git_PullRequest_State
+	BaseBranch *string
+	Url        *string
+}
+
+func (b0 InputContext_Git_PullRequest_builder) Build() *InputContext_Git_PullRequest {
+	m0 := &InputContext_Git_PullRequest{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.Number != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 4)
+		x.xxx_hidden_Number = *b.Number
+	}
+	if b.State != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 4)
+		x.xxx_hidden_State = *b.State
+	}
+	if b.BaseBranch != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 4)
+		x.xxx_hidden_BaseBranch = b.BaseBranch
+	}
+	if b.Url != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 4)
+		x.xxx_hidden_Url = b.Url
+	}
+	return m0
+}
+
 var File_input_context_proto protoreflect.FileDescriptor
 
 const file_input_context_proto_rawDesc = "" +
 	"\n" +
-	"\x13input_context.proto\x12\x15cognix.multi_agent.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a!google/protobuf/go_features.proto\x1a\x12file_content.proto\x1a\x10attachment.proto\x1a\roptions.proto\x1a\vskill.proto\x1a\tlsp.proto\"\xfa\x0f\n" +
+	"\x13input_context.proto\x12\x15cognix.multi_agent.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a!google/protobuf/go_features.proto\x1a\x12file_content.proto\x1a\x10attachment.proto\x1a\roptions.proto\x1a\vskill.proto\x1a\tlsp.proto\"\x83\x14\n" +
 	"\fInputContext\x12K\n" +
 	"\tdirectory\x18\x01 \x01(\v2-.cognix.multi_agent.v1.InputContext.DirectoryR\tdirectory\x12^\n" +
 	"\x10operating_system\x18\x02 \x01(\v23.cognix.multi_agent.v1.InputContext.OperatingSystemR\x0foperatingSystem\x12?\n" +
@@ -1477,58 +1894,89 @@ const file_input_context_proto_rawDesc = "" +
 	"\fProjectRules\x12\x1b\n" +
 	"\troot_path\x18\x01 \x01(\tR\brootPath\x12N\n" +
 	"\x11active_rule_files\x18\x02 \x03(\v2\".cognix.multi_agent.v1.FileContentR\x0factiveRuleFiles\x12;\n" +
-	"\x1aadditional_rule_file_paths\x18\x03 \x03(\tR\x17additionalRuleFilePaths\x1a=\n" +
+	"\x1aadditional_rule_file_paths\x18\x03 \x03(\tR\x17additionalRuleFilePaths\x1a\xc5\x04\n" +
 	"\x03Git\x12\x18\n" +
 	"\x04head\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\x04head\x12\x1c\n" +
-	"\x06branch\x18\x02 \x01(\tB\x04\x80\xb5\x18\x01R\x06branch\x1ab\n" +
+	"\x06branch\x18\x02 \x01(\tB\x04\x80\xb5\x18\x01R\x06branch\x12R\n" +
+	"\n" +
+	"repository\x18\x03 \x01(\v22.cognix.multi_agent.v1.InputContext.Git.RepositoryR\n" +
+	"repository\x12V\n" +
+	"\fpull_request\x18\x04 \x01(\v23.cognix.multi_agent.v1.InputContext.Git.PullRequestR\vpullRequest\x1aV\n" +
+	"\n" +
+	"Repository\x12\x18\n" +
+	"\x04name\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\x04name\x12\x1a\n" +
+	"\x05owner\x18\x02 \x01(\tB\x04\x80\xb5\x18\x01R\x05owner\x12\x12\n" +
+	"\x04host\x18\x03 \x01(\tR\x04host\x1a\x81\x02\n" +
+	"\vPullRequest\x12\x16\n" +
+	"\x06number\x18\x01 \x01(\x05R\x06number\x12O\n" +
+	"\x05state\x18\x02 \x01(\x0e29.cognix.multi_agent.v1.InputContext.Git.PullRequest.StateR\x05state\x12\x1f\n" +
+	"\vbase_branch\x18\x03 \x01(\tR\n" +
+	"baseBranch\x12\x16\n" +
+	"\x03url\x18\x04 \x01(\tB\x04\x80\xb5\x18\x01R\x03url\"P\n" +
+	"\x05State\x12\x15\n" +
+	"\x11STATE_UNSPECIFIED\x10\x00\x12\b\n" +
+	"\x04OPEN\x10\x01\x12\x0e\n" +
+	"\n" +
+	"OPEN_DRAFT\x10\x02\x12\n" +
+	"\n" +
+	"\x06CLOSED\x10\x03\x12\n" +
+	"\n" +
+	"\x06MERGED\x10\x04\x1ab\n" +
 	"\rSkillsContext\x12Q\n" +
 	"\x10available_skills\x18\x01 \x03(\v2&.cognix.multi_agent.v1.SkillDescriptorR\x0favailableSkills\x1am\n" +
 	"\x11LspServersContext\x12X\n" +
 	"\x15available_lsp_servers\x18\x01 \x03(\v2$.cognix.multi_agent.v1.LspDescriptorR\x13availableLspServersBKZAgithub.com/nrelab/cognix-proto-apis/apis/multi_agent/v1/gen/go;v1\x92\x03\x05\xd2>\x02\x10\x03b\beditionsp\xe8\a"
 
-var file_input_context_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_input_context_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_input_context_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_input_context_proto_goTypes = []any{
-	(*InputContext)(nil),                   // 0: cognix.multi_agent.v1.InputContext
-	(*InputContext_SelectedText)(nil),      // 1: cognix.multi_agent.v1.InputContext.SelectedText
-	(*InputContext_Directory)(nil),         // 2: cognix.multi_agent.v1.InputContext.Directory
-	(*InputContext_Shell)(nil),             // 3: cognix.multi_agent.v1.InputContext.Shell
-	(*InputContext_OperatingSystem)(nil),   // 4: cognix.multi_agent.v1.InputContext.OperatingSystem
-	(*InputContext_Image)(nil),             // 5: cognix.multi_agent.v1.InputContext.Image
-	(*InputContext_Codebase)(nil),          // 6: cognix.multi_agent.v1.InputContext.Codebase
-	(*InputContext_File)(nil),              // 7: cognix.multi_agent.v1.InputContext.File
-	(*InputContext_ProjectRules)(nil),      // 8: cognix.multi_agent.v1.InputContext.ProjectRules
-	(*InputContext_Git)(nil),               // 9: cognix.multi_agent.v1.InputContext.Git
-	(*InputContext_SkillsContext)(nil),     // 10: cognix.multi_agent.v1.InputContext.SkillsContext
-	(*InputContext_LspServersContext)(nil), // 11: cognix.multi_agent.v1.InputContext.LspServersContext
-	(*timestamppb.Timestamp)(nil),          // 12: google.protobuf.Timestamp
-	(*ExecutedShellCommand)(nil),           // 13: cognix.multi_agent.v1.ExecutedShellCommand
-	(*FileContent)(nil),                    // 14: cognix.multi_agent.v1.FileContent
-	(*SkillDescriptor)(nil),                // 15: cognix.multi_agent.v1.SkillDescriptor
-	(*LspDescriptor)(nil),                  // 16: cognix.multi_agent.v1.LspDescriptor
+	(InputContext_Git_PullRequest_State)(0), // 0: cognix.multi_agent.v1.InputContext.Git.PullRequest.State
+	(*InputContext)(nil),                    // 1: cognix.multi_agent.v1.InputContext
+	(*InputContext_SelectedText)(nil),       // 2: cognix.multi_agent.v1.InputContext.SelectedText
+	(*InputContext_Directory)(nil),          // 3: cognix.multi_agent.v1.InputContext.Directory
+	(*InputContext_Shell)(nil),              // 4: cognix.multi_agent.v1.InputContext.Shell
+	(*InputContext_OperatingSystem)(nil),    // 5: cognix.multi_agent.v1.InputContext.OperatingSystem
+	(*InputContext_Image)(nil),              // 6: cognix.multi_agent.v1.InputContext.Image
+	(*InputContext_Codebase)(nil),           // 7: cognix.multi_agent.v1.InputContext.Codebase
+	(*InputContext_File)(nil),               // 8: cognix.multi_agent.v1.InputContext.File
+	(*InputContext_ProjectRules)(nil),       // 9: cognix.multi_agent.v1.InputContext.ProjectRules
+	(*InputContext_Git)(nil),                // 10: cognix.multi_agent.v1.InputContext.Git
+	(*InputContext_SkillsContext)(nil),      // 11: cognix.multi_agent.v1.InputContext.SkillsContext
+	(*InputContext_LspServersContext)(nil),  // 12: cognix.multi_agent.v1.InputContext.LspServersContext
+	(*InputContext_Git_Repository)(nil),     // 13: cognix.multi_agent.v1.InputContext.Git.Repository
+	(*InputContext_Git_PullRequest)(nil),    // 14: cognix.multi_agent.v1.InputContext.Git.PullRequest
+	(*timestamppb.Timestamp)(nil),           // 15: google.protobuf.Timestamp
+	(*ExecutedShellCommand)(nil),            // 16: cognix.multi_agent.v1.ExecutedShellCommand
+	(*FileContent)(nil),                     // 17: cognix.multi_agent.v1.FileContent
+	(*SkillDescriptor)(nil),                 // 18: cognix.multi_agent.v1.SkillDescriptor
+	(*LspDescriptor)(nil),                   // 19: cognix.multi_agent.v1.LspDescriptor
 }
 var file_input_context_proto_depIdxs = []int32{
-	2,  // 0: cognix.multi_agent.v1.InputContext.directory:type_name -> cognix.multi_agent.v1.InputContext.Directory
-	4,  // 1: cognix.multi_agent.v1.InputContext.operating_system:type_name -> cognix.multi_agent.v1.InputContext.OperatingSystem
-	3,  // 2: cognix.multi_agent.v1.InputContext.shell:type_name -> cognix.multi_agent.v1.InputContext.Shell
-	12, // 3: cognix.multi_agent.v1.InputContext.current_time:type_name -> google.protobuf.Timestamp
-	6,  // 4: cognix.multi_agent.v1.InputContext.codebases:type_name -> cognix.multi_agent.v1.InputContext.Codebase
-	8,  // 5: cognix.multi_agent.v1.InputContext.project_rules:type_name -> cognix.multi_agent.v1.InputContext.ProjectRules
-	9,  // 6: cognix.multi_agent.v1.InputContext.git:type_name -> cognix.multi_agent.v1.InputContext.Git
-	10, // 7: cognix.multi_agent.v1.InputContext.updated_skills_context:type_name -> cognix.multi_agent.v1.InputContext.SkillsContext
-	11, // 8: cognix.multi_agent.v1.InputContext.updated_lsp_servers_context:type_name -> cognix.multi_agent.v1.InputContext.LspServersContext
-	13, // 9: cognix.multi_agent.v1.InputContext.executed_shell_commands:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
-	1,  // 10: cognix.multi_agent.v1.InputContext.selected_text:type_name -> cognix.multi_agent.v1.InputContext.SelectedText
-	5,  // 11: cognix.multi_agent.v1.InputContext.images:type_name -> cognix.multi_agent.v1.InputContext.Image
-	7,  // 12: cognix.multi_agent.v1.InputContext.files:type_name -> cognix.multi_agent.v1.InputContext.File
-	14, // 13: cognix.multi_agent.v1.InputContext.File.content:type_name -> cognix.multi_agent.v1.FileContent
-	14, // 14: cognix.multi_agent.v1.InputContext.ProjectRules.active_rule_files:type_name -> cognix.multi_agent.v1.FileContent
-	15, // 15: cognix.multi_agent.v1.InputContext.SkillsContext.available_skills:type_name -> cognix.multi_agent.v1.SkillDescriptor
-	16, // 16: cognix.multi_agent.v1.InputContext.LspServersContext.available_lsp_servers:type_name -> cognix.multi_agent.v1.LspDescriptor
-	17, // [17:17] is the sub-list for method output_type
-	17, // [17:17] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	3,  // 0: cognix.multi_agent.v1.InputContext.directory:type_name -> cognix.multi_agent.v1.InputContext.Directory
+	5,  // 1: cognix.multi_agent.v1.InputContext.operating_system:type_name -> cognix.multi_agent.v1.InputContext.OperatingSystem
+	4,  // 2: cognix.multi_agent.v1.InputContext.shell:type_name -> cognix.multi_agent.v1.InputContext.Shell
+	15, // 3: cognix.multi_agent.v1.InputContext.current_time:type_name -> google.protobuf.Timestamp
+	7,  // 4: cognix.multi_agent.v1.InputContext.codebases:type_name -> cognix.multi_agent.v1.InputContext.Codebase
+	9,  // 5: cognix.multi_agent.v1.InputContext.project_rules:type_name -> cognix.multi_agent.v1.InputContext.ProjectRules
+	10, // 6: cognix.multi_agent.v1.InputContext.git:type_name -> cognix.multi_agent.v1.InputContext.Git
+	11, // 7: cognix.multi_agent.v1.InputContext.updated_skills_context:type_name -> cognix.multi_agent.v1.InputContext.SkillsContext
+	12, // 8: cognix.multi_agent.v1.InputContext.updated_lsp_servers_context:type_name -> cognix.multi_agent.v1.InputContext.LspServersContext
+	16, // 9: cognix.multi_agent.v1.InputContext.executed_shell_commands:type_name -> cognix.multi_agent.v1.ExecutedShellCommand
+	2,  // 10: cognix.multi_agent.v1.InputContext.selected_text:type_name -> cognix.multi_agent.v1.InputContext.SelectedText
+	6,  // 11: cognix.multi_agent.v1.InputContext.images:type_name -> cognix.multi_agent.v1.InputContext.Image
+	8,  // 12: cognix.multi_agent.v1.InputContext.files:type_name -> cognix.multi_agent.v1.InputContext.File
+	17, // 13: cognix.multi_agent.v1.InputContext.File.content:type_name -> cognix.multi_agent.v1.FileContent
+	17, // 14: cognix.multi_agent.v1.InputContext.ProjectRules.active_rule_files:type_name -> cognix.multi_agent.v1.FileContent
+	13, // 15: cognix.multi_agent.v1.InputContext.Git.repository:type_name -> cognix.multi_agent.v1.InputContext.Git.Repository
+	14, // 16: cognix.multi_agent.v1.InputContext.Git.pull_request:type_name -> cognix.multi_agent.v1.InputContext.Git.PullRequest
+	18, // 17: cognix.multi_agent.v1.InputContext.SkillsContext.available_skills:type_name -> cognix.multi_agent.v1.SkillDescriptor
+	19, // 18: cognix.multi_agent.v1.InputContext.LspServersContext.available_lsp_servers:type_name -> cognix.multi_agent.v1.LspDescriptor
+	0,  // 19: cognix.multi_agent.v1.InputContext.Git.PullRequest.state:type_name -> cognix.multi_agent.v1.InputContext.Git.PullRequest.State
+	20, // [20:20] is the sub-list for method output_type
+	20, // [20:20] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_input_context_proto_init() }
@@ -1546,13 +1994,14 @@ func file_input_context_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_input_context_proto_rawDesc), len(file_input_context_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   12,
+			NumEnums:      1,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_input_context_proto_goTypes,
 		DependencyIndexes: file_input_context_proto_depIdxs,
+		EnumInfos:         file_input_context_proto_enumTypes,
 		MessageInfos:      file_input_context_proto_msgTypes,
 	}.Build()
 	File_input_context_proto = out.File
