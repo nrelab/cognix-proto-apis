@@ -1,5 +1,7 @@
+from google.protobuf import go_features_pb2 as _go_features_pb2
 from google.protobuf import empty_pb2 as _empty_pb2
 import file_content_pb2 as _file_content_pb2
+import options_pb2 as _options_pb2
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Mapping as _Mapping
@@ -8,7 +10,7 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class SkillDescriptor(_message.Message):
-    __slots__ = ("path", "bundled_skill_id", "name", "description", "provider", "scope")
+    __slots__ = ("path", "bundled_skill_id", "name", "description", "provider", "scope", "referenced_source")
     class Provider(_message.Message):
         __slots__ = ("cognix", "agents", "claude", "codex", "cursor", "gemini", "copilot", "droid", "github", "open_code")
         COGNIX_FIELD_NUMBER: _ClassVar[int]
@@ -47,13 +49,29 @@ class SkillDescriptor(_message.Message):
     DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
     PROVIDER_FIELD_NUMBER: _ClassVar[int]
     SCOPE_FIELD_NUMBER: _ClassVar[int]
+    REFERENCED_SOURCE_FIELD_NUMBER: _ClassVar[int]
     path: str
     bundled_skill_id: str
     name: str
     description: str
     provider: SkillDescriptor.Provider
     scope: SkillDescriptor.Scope
-    def __init__(self, path: _Optional[str] = ..., bundled_skill_id: _Optional[str] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., provider: _Optional[_Union[SkillDescriptor.Provider, _Mapping]] = ..., scope: _Optional[_Union[SkillDescriptor.Scope, _Mapping]] = ...) -> None: ...
+    referenced_source: ReferencedSkillSource
+    def __init__(self, path: _Optional[str] = ..., bundled_skill_id: _Optional[str] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., provider: _Optional[_Union[SkillDescriptor.Provider, _Mapping]] = ..., scope: _Optional[_Union[SkillDescriptor.Scope, _Mapping]] = ..., referenced_source: _Optional[_Union[ReferencedSkillSource, _Mapping]] = ...) -> None: ...
+
+class ReferencedSkillSource(_message.Message):
+    __slots__ = ("code_forge", "owner", "repo", "path", "resolved_sha")
+    CODE_FORGE_FIELD_NUMBER: _ClassVar[int]
+    OWNER_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    PATH_FIELD_NUMBER: _ClassVar[int]
+    RESOLVED_SHA_FIELD_NUMBER: _ClassVar[int]
+    code_forge: str
+    owner: str
+    repo: str
+    path: str
+    resolved_sha: str
+    def __init__(self, code_forge: _Optional[str] = ..., owner: _Optional[str] = ..., repo: _Optional[str] = ..., path: _Optional[str] = ..., resolved_sha: _Optional[str] = ...) -> None: ...
 
 class SkillRef(_message.Message):
     __slots__ = ("path", "bundled_skill_id")

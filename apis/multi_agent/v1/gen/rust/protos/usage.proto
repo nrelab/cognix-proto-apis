@@ -1,0 +1,64 @@
+edition = "2023";
+
+package cognix.multi_agent.v1;
+
+import "google/protobuf/go_features.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/nrelab/cognix-proto-apis/apis/multi_agent/v1/gen/go;v1";
+option features.(pb.go).api_level = API_OPAQUE;
+
+message TimeSpan {
+  google.protobuf.Timestamp started_at = 1;
+  google.protobuf.Timestamp ended_at = 2;
+}
+
+message RequestTiming {
+  TimeSpan request_timespan = 1;
+  google.protobuf.Timestamp first_token_at = 2;
+  repeated TimeSpan llm_generation_timespans = 3;
+}
+
+message RequestCharges {
+  map<string, ChargedUsage> usage_by_category = 1;
+}
+
+message ChargedUsage {
+  map<string, InferenceUsage> direct_api_inference_usage = 1;
+  map<string, InferenceUsage> byok_inference_usage = 2;
+  map<string, InferenceUsage> claude_linked_billing_inference_usage = 3;
+  map<string, InferenceUsage> custom_endpoint_inference_usage = 4;
+  float platform_usage_in_cents = 5;
+  google.protobuf.Duration platform_usage_duration = 6;
+  float platform_usage_in_credits = 7;
+}
+
+message InferenceUsage {
+  TokenCount token_count = 1;
+  oneof cost {
+    TokenCost token_cost = 2;
+    TokenCost estimated_token_cost = 3;
+  }
+  uint32 web_search_count = 4;
+  float web_search_cost_in_cents = 5;
+  float web_search_cost_in_credits = 6;
+}
+
+message TokenCount {
+  uint64 input = 1;
+  uint64 output = 2;
+  uint64 input_cache_read = 3;
+  uint64 input_cache_write = 4;
+}
+
+message TokenCost {
+  float input_cost_in_cents = 1;
+  float output_cost_in_cents = 2;
+  float input_cache_read_cost_in_cents = 3;
+  float input_cache_write_cost_in_cents = 4;
+  float input_cost_in_credits = 5;
+  float output_cost_in_credits = 6;
+  float input_cache_read_cost_in_credits = 7;
+  float input_cache_write_cost_in_credits = 8;
+}

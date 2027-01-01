@@ -101,6 +101,29 @@ message InputContext {
     // The current branch name, populated only from `git symbolic-ref --short HEAD`.
     // Empty/absent when in detached HEAD state.
     string branch = 2 [ (sensitive) = true ];
+    Repository repository = 3;
+    PullRequest pull_request = 4;
+
+    message Repository {
+      string name = 1 [ (sensitive) = true ];
+      string owner = 2 [ (sensitive) = true ];
+      string host = 3;
+    }
+
+    message PullRequest {
+      int32 number = 1;
+      State state = 2;
+      string base_branch = 3;
+      string url = 4 [ (sensitive) = true ];
+
+      enum State {
+        STATE_UNSPECIFIED = 0;
+        OPEN = 1;
+        OPEN_DRAFT = 2;
+        CLOSED = 3;
+        MERGED = 4;
+      }
+    }
   }
 
   message SkillsContext {

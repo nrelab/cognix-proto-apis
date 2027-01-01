@@ -4,11 +4,13 @@ edition = "2023";
 package cognix.multi_agent.v1;
 
 import "google/protobuf/field_mask.proto";
+import "google/protobuf/empty.proto";
 import "google/protobuf/go_features.proto";
 
 import "options.proto";
 import "suggestions.proto";
 import "task.proto";
+import "usage.proto";
 
 option go_package = "github.com/nrelab/cognix-proto-apis/apis/multi_agent/v1/gen/go;v1";
 option features.(pb.go).api_level = API_OPAQUE;
@@ -68,6 +70,7 @@ message ResponseEvent {
       LLMUnavailable llm_unavailable = 6;
       InternalError internal_error = 7;
       InvalidApiKey invalid_api_key = 12;
+      ChatGptSubscriptionError chatgpt_subscription_error = 14;
     }
 
     // Internal-only field containing per-model token usage incurred in producing the response
@@ -83,6 +86,9 @@ message ResponseEvent {
 
     // Aggregated usage metadata for a given conversation.
     ConversationUsageMetadata conversation_usage_metadata = 11;
+
+    // The charges incurred by this request.
+    RequestCharges request_charges = 13;
 
     message ConversationUsageMetadata {
       // The fraction of the base model's context window that is used in the current conversation (i.e. total tokens / model context window).
@@ -106,6 +112,33 @@ message ResponseEvent {
 
       // Token usage using a user's API key.
       map<string, ModelTokenUsage> byok_token_usage = 7;
+
+      // Token usage using a user's custom inference endpoint.
+      map<string, ModelTokenUsage> custom_endpoint_token_usage = 8;
+
+      // Breakdown of the context window by content category.
+      repeated ContextWindowSegment context_window_segments = 9;
+
+      // Cumulative charges across the conversation.
+      RequestCharges total_charges = 10;
+
+      uint64 total_input_tokens = 11;
+      float platform_credits_spent = 12;
+
+      message ContextWindowSegment {
+        ContextWindowSegmentType segment_type = 1;
+        uint32 token_count = 2;
+      }
+
+      enum ContextWindowSegmentType {
+        UNKNOWN = 0;
+        SYSTEM_PROMPT = 1;
+        TOOL_DEFINITIONS = 2;
+        CONVERSATION_HISTORY = 3;
+        LATEST_INPUT = 4;
+        IMAGES = 5;
+        OTHER = 6;
+      }
     }
 
     // Token usage by model.
@@ -118,10 +151,10 @@ message ResponseEvent {
       string model_id = 1 [deprecated = true];
 
       // The total tokens that we have used with the given model in this conversation.
-      uint32 total_tokens = 2;
+      uint64 total_tokens = 2;
 
       // Breakdown of total_tokens by usage category (e.g. "primary_agent", "compaction", etc.).
-      map<string, uint32> token_usage_by_category = 3;
+      map<string, uint64> token_usage_by_category = 3;
     }
 
     // Tool usage by tool.
@@ -167,6 +200,27 @@ message ResponseEvent {
     message RequestCost {
         // The exact, fractional cost of the request.
         float exact = 1;
+        float platform_credits = 2;
+    }
+
+    message ChatGptSubscriptionError {
+      string code = 1;
+      string title = 2;
+      string message = 3;
+      repeated Action actions = 4;
+
+      message Action {
+        string label = 1;
+        oneof kind {
+          google.protobuf.Empty retry = 2;
+          google.protobuf.Empty continue_with_cognix_credits = 3;
+          OpenUrl open_url = 4;
+          CopyText copy_text = 5;
+        }
+
+        message OpenUrl { string url = 1; }
+        message CopyText { string text = 1 [ (sensitive) = true ]; }
+      }
     }
 
     // We maintain this message type in addition to the more sparse ModelTokenUsage
@@ -327,4 +381,5 @@ enum LLMProvider {
   LLM_PROVIDER_XAI = 4;
   LLM_PROVIDER_OPENROUTER = 5;
   LLM_PROVIDER_AWS_BEDROCK = 6;
+  LLM_PROVIDER_GEMINI_ENTERPRISE = 7;
 }
